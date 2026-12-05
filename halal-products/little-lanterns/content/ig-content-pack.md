@@ -8,7 +8,7 @@
 
 ## 1. Account setup (do this first)
 
-**Handle:** `@littlelanterns` (check availability — backups: `@littlelanterns.co`, `@little.lanterns`, `@littlelanternskids`)
+**Handle:** `@littlelanternsau` (check availability — backups: `@littlelanterns.co`, `@little.lanterns`, `@littlelanternskids`)
 
 **Name field (searchable!):** `Little Lanterns · Muslim Kids Printables`
 

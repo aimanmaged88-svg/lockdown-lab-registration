@@ -22,7 +22,7 @@ Built on branch `claude/halal-product-market-research-c381ql`. Ramadan 2027 ≈ 
 - Expand later: Eid pack, Hajj pack, Arabic alphabet pack, year-round bundle, memberships.
 
 ## 🚦 Go-live checklist — the 3 things only YOU can do
-1. **Grab the Instagram handle** `@littlelanterns` (or a backup) + set the bio from `content/ig-content-pack.md`.
+1. **Grab the Instagram handle** `@littlelanternsau` (or a backup) + set the bio from `content/ig-content-pack.md`.
 2. **Create the Gumroad product** (free account): upload the PDF, price $9, copy the product URL,
    and paste it into `site/index.html` where it says `GUMROAD_PRODUCT_URL`. *(This is the payment
    account — I can't create it or move your money.)*
