@@ -1,0 +1,161 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Hand';src:url('../fonts/PatrickHand.ttf');}
+@font-face{font-family:'Body';src:url('../fonts/Nunito.ttf');font-weight:100 900;}
+@font-face{font-family:'Ar';src:url('../fonts/Amiri.ttf');}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:1280px;height:720px;overflow:hidden;}
+#cov{position:relative;width:1280px;height:720px;
+  background:radial-gradient(130% 90% at 18% 8%,#2a3570 0%,#1a2149 48%,#0f1536 100%);
+  font-family:'Body',sans-serif;color:#fff;}
+.bg{position:absolute;inset:0;}
+/* ---- left text column ---- */
+.L{position:absolute;left:72px;top:120px;width:620px;}
+.ey{font-family:'Body';font-weight:800;letter-spacing:.22em;font-size:17px;color:#f2c14e;
+  text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.ey .dot{width:7px;height:7px;border-radius:50%;background:#2fa39b;box-shadow:0 0 10px #2fa39b;}
+.t1{font-family:'Hand';font-size:60px;line-height:.98;color:#f2c14e;}
+.t2{font-family:'Hand';font-size:84px;line-height:.9;color:#fff;margin:2px 0 12px;
+  text-shadow:0 2px 24px rgba(242,193,78,.25);}
+.sub{font-family:'Body';font-weight:600;font-size:23px;line-height:1.38;color:#cdd6f5;max-width:560px;}
+.pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;max-width:580px;}
+.pill{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(242,193,78,.32);border-radius:40px;padding:11px 18px 11px 14px;
+  font-family:'Body';font-weight:700;font-size:18px;color:#fff;}
+.pill .ic{font-size:22px;}
+.foot{display:flex;align-items:center;gap:16px;margin-top:30px;}
+.foot .txt{font-family:'Body';font-weight:700;font-size:19px;color:#aeb8de;}
+.price{font-family:'Hand';font-size:40px;color:#0f1536;background:#f2c14e;
+  border-radius:16px;padding:4px 20px 8px;line-height:1;box-shadow:0 8px 26px rgba(242,193,78,.4);}
+/* ---- phone mockup ---- */
+.phone{position:absolute;right:92px;top:88px;width:300px;height:560px;border-radius:44px;
+  background:linear-gradient(170deg,#141a38,#232c57 72%,#2d376b);
+  border:7px solid #0b0f26;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 2px rgba(242,193,78,.25);
+  overflow:hidden;}
+.notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:96px;height:20px;
+  border-radius:12px;background:#0b0f26;z-index:3;}
+.pscene{position:absolute;top:0;left:0;width:100%;}
+.phd{position:absolute;top:52px;left:0;width:100%;text-align:center;z-index:2;}
+.phd .e{font-family:'Body';font-weight:800;letter-spacing:.12em;font-size:11px;color:#f2c14e;text-transform:uppercase;}
+.phd .h{font-family:'Hand';font-size:27px;color:#fff;margin-top:2px;}
+.ring{position:absolute;top:196px;left:50%;transform:translateX(-50%);width:186px;height:186px;z-index:2;}
+.ring .ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring .big{font-family:'Hand';font-size:40px;color:#fff;line-height:1;}
+.ring .lb{font-family:'Body';font-weight:700;font-size:13px;color:#8be0d6;margin-top:4px;}
+.prow{position:absolute;left:26px;right:26px;z-index:2;display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,.06);border:1px solid rgba(242,193,78,.2);border-radius:14px;padding:9px 14px;
+  font-family:'Body';font-weight:700;font-size:15px;color:#fff;}
+.prow .tm{color:#f2c14e;font-family:'Hand';font-size:19px;}
+.prow .done{color:#2fe0b0;}
+</style></head>
+<body>
+<div id="cov">
+  <!-- background night scene -->
+  <svg class="bg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="lantG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#e0932b"/></linearGradient>
+      <linearGradient id="lantT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe3d8"/><stop offset="1" stop-color="#2a9b92"/></linearGradient>
+      <linearGradient id="domeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3570" stop-opacity=".9"/><stop offset="1" stop-color="#141a38" stop-opacity=".9"/></linearGradient>
+      <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <mask id="cres"><circle cx="92" cy="72" r="38" fill="#fff"/><circle cx="104" cy="63" r="33" fill="#000"/></mask>
+    </defs>
+    <!-- stars -->
+    <g fill="#fff">
+      <circle cx="300" cy="80" r="2.4" opacity=".8"/><circle cx="430" cy="52" r="1.6" opacity=".6"/>
+      <circle cx="560" cy="110" r="2.2" opacity=".7"/><circle cx="760" cy="60" r="2" opacity=".7"/>
+      <circle cx="930" cy="150" r="1.8" opacity=".6"/><circle cx="1120" cy="80" r="2.4" opacity=".8"/>
+      <circle cx="1200" cy="200" r="1.6" opacity=".5"/><circle cx="250" cy="300" r="1.6" opacity=".5"/>
+      <circle cx="660" cy="200" r="1.6" opacity=".55"/><circle cx="1050" cy="300" r="1.8" opacity=".5"/>
+    </g>
+    <path d="M1150 140 l2.4 6.3 6.6.5-5.1 4.3 1.7 6.5-5.6-3.6-5.6 3.6 1.7-6.5-5.1-4.3 6.6-.5z" fill="#f2c14e" opacity=".9"/>
+    <!-- crescent (logo-mark, top-left corner, clear of the title) -->
+    <g filter="url(#soft)"><circle cx="92" cy="72" r="38" fill="#f2c14e" mask="url(#cres)"/></g>
+    <!-- hanging lanterns in the sky gap between the text and the phone -->
+    <g class="l1">
+      <line x1="560" y1="0" x2="560" y2="46" stroke="#5a6196" stroke-width="2"/>
+      <rect x="554" y="42" width="12" height="7" rx="3" fill="#caa23a"/>
+      <path d="M542 54 Q542 98 560 110 Q578 98 578 54 Q560 44 542 54 Z" fill="url(#lantG)" filter="url(#soft)"/>
+      <circle cx="560" cy="78" r="10" fill="#fff7db" opacity=".5"/>
+      <rect x="554" y="108" width="12" height="9" rx="3" fill="#caa23a"/>
+    </g>
+    <g class="l2">
+      <line x1="680" y1="0" x2="680" y2="70" stroke="#5a6196" stroke-width="2"/>
+      <rect x="674" y="66" width="12" height="7" rx="3" fill="#2a8c84"/>
+      <path d="M664 78 Q664 118 680 128 Q696 118 696 78 Q680 70 664 78 Z" fill="url(#lantT)" filter="url(#soft)"/>
+      <circle cx="680" cy="100" r="8" fill="#e8fffb" opacity=".45"/>
+      <rect x="674" y="126" width="12" height="9" rx="3" fill="#2a8c84"/>
+    </g>
+    <g class="l3">
+      <line x1="800" y1="0" x2="800" y2="36" stroke="#5a6196" stroke-width="2"/>
+      <rect x="794" y="32" width="12" height="7" rx="3" fill="#caa23a"/>
+      <path d="M784 44 Q784 82 800 92 Q816 82 816 44 Q800 36 784 44 Z" fill="url(#lantG)" filter="url(#soft)"/>
+      <circle cx="800" cy="66" r="8" fill="#fff7db" opacity=".45"/>
+      <rect x="794" y="90" width="12" height="9" rx="3" fill="#caa23a"/>
+    </g>
+    <!-- mosque skyline along the bottom (subtle) -->
+    <g fill="url(#domeG)">
+      <rect x="0" y="560" width="150" height="160"/><rect x="150" y="600" width="80" height="120"/>
+      <rect x="1120" y="540" width="160" height="180"/><rect x="1040" y="604" width="80" height="116"/>
+      <path d="M420 566 C444 566 456 590 456 606 L384 606 C384 590 396 566 420 566 Z"/><rect x="386" y="602" width="68" height="118"/>
+      <path d="M880 566 C904 566 916 590 916 606 L844 606 C844 590 856 566 880 566 Z"/><rect x="846" y="602" width="68" height="118"/>
+      <rect x="548" y="548" width="200" height="172" rx="4"/>
+      <path d="M648 452 C682 486 710 520 706 566 C706 572 700 574 690 574 L606 574 C600 574 594 572 594 566 C590 520 614 486 648 452 Z"/>
+      <rect x="642" y="430" width="12" height="26" rx="6"/>
+      <rect x="536" y="498" width="16" height="222" rx="5"/><rect x="744" y="498" width="16" height="222" rx="5"/>
+      <circle cx="544" cy="492" r="12"/><circle cx="752" cy="492" r="12"/>
+    </g>
+    <path d="M648 404 a16 16 0 1 0 9 27 a21 21 0 1 1 -9 -27 Z" fill="#f2c14e" opacity=".85"/>
+  </svg>
+
+  <!-- left text -->
+  <div class="L">
+    <div class="ey"><span class="dot"></span>Ramadan 2026 · Ages 4–11</div>
+    <div class="t1">Little Lanterns</div>
+    <div class="t2">The Ramadan Game</div>
+    <div class="sub">Pray, fast, learn &amp; play — a festive Ramadan adventure kids actually want to open every day.</div>
+    <div class="pills">
+      <div class="pill"><span class="ic">⏱️</span>Prayer timers</div>
+      <div class="pill"><span class="ic">🌙</span>Fast countdown</div>
+      <div class="pill"><span class="ic">📖</span>Stories &amp; 10 companions</div>
+      <div class="pill"><span class="ic">⭐</span>30-day journey &amp; badges</div>
+    </div>
+    <div class="foot">
+      <span class="price">$10</span>
+      <span class="txt">Plays on any phone — nothing to install</span>
+    </div>
+  </div>
+
+  <!-- phone mockup -->
+  <div class="phone">
+    <div class="notch"></div>
+    <svg class="pscene" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+      <defs><mask id="cres2"><circle cx="54" cy="150" r="22" fill="#fff"/><circle cx="64" cy="144" r="19" fill="#000"/></mask></defs>
+      <g fill="#fff">
+        <circle cx="120" cy="40" r="1.6" opacity=".7"/><circle cx="180" cy="26" r="1.2" opacity=".5"/>
+        <circle cx="236" cy="52" r="1.6" opacity=".7"/><circle cx="262" cy="30" r="1.1" opacity=".5"/>
+      </g>
+      <g filter="url(#soft)"><circle cx="54" cy="150" r="22" fill="#f2c14e" mask="url(#cres2)"/></g>
+      <g>
+        <line x1="210" y1="0" x2="210" y2="20" stroke="#5a6196" stroke-width="1.4"/>
+        <path d="M202 24 Q202 44 210 50 Q218 44 218 24 Q210 20 202 24 Z" fill="url(#lantG)"/>
+        <rect x="207" y="49" width="6" height="4" rx="1.5" fill="#caa23a"/>
+      </g>
+      <g>
+        <line x1="242" y1="0" x2="242" y2="30" stroke="#5a6196" stroke-width="1.4"/>
+        <path d="M235 34 Q235 51 242 56 Q249 51 249 34 Q242 30 235 34 Z" fill="url(#lantT)"/>
+        <rect x="239" y="55" width="6" height="4" rx="1.5" fill="#2a8c84"/>
+      </g>
+    </svg>
+    <div class="phd"><div class="e">✦ Little Lanterns</div><div class="h">The Ramadan Game</div></div>
+    <svg class="ring" viewBox="0 0 186 186" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c14e"/><stop offset="1" stop-color="#2fa39b"/></linearGradient></defs>
+      <circle cx="93" cy="93" r="80" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/>
+      <circle cx="93" cy="93" r="80" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round"
+        stroke-dasharray="502" stroke-dashoffset="166" transform="rotate(-90 93 93)"/>
+    </svg>
+    <div class="ring ct" style="top:196px"><div class="big">2h 41m</div><div class="lb">until iftar 🌙</div></div>
+    <div class="prow" style="top:420px"><span>🕌 Dhuhr</span><span class="tm done">✓ prayed</span></div>
+    <div class="prow" style="top:470px"><span>🕌 Asr</span><span class="tm">3:48 pm</span></div>
+  </div>
+</div>
+</body></html>
