@@ -13,17 +13,24 @@ Two layers, because a PDF file can never be truly locked:
      key with Gumroad and binds it to the FIRST device that uses it.
      A shared key won't open on any second device.
 
+## Status
+
+- ✅ DEPLOYED to the `lockdown-lab` Supabase project (`ymuwuhvqqftgpxwhzoub`):
+  table `ll_licenses` + edge function `ll-license` (verify_jwt off).
+- Currently INERT: `LL_PRODUCT_ID` is unset, so every claim returns
+  `notconfigured`. No buyers yet, so that's fine.
+
 ## To go live (once the product is published)
 
-Need from Aiman: the **Gumroad product ID** (and confirm license keys are ON).
+Need from Aiman: the **Gumroad product ID** (not a secret — fine to paste in
+chat; it shows in Gumroad URLs) and confirmation that license keys are ON.
 
 Then:
-1. `supabase/migrations` → apply `migrations/ll_licenses.sql`.
-2. Deploy `ll-license/index.ts` as an Edge Function.
-3. Set function secrets:
-   - `LL_PRODUCT_ID` = the Gumroad product ID
-   - `LL_ADMIN_PIN`  = a private PIN for resetting a key when a buyer
-     switches phones (strict 1-device means legit phone-swaps need a reset)
+1. ~~apply migration~~ (done) / ~~deploy function~~ (done).
+2. Bake the product ID in: redeploy `ll-license` with `LL_PRODUCT_ID` set
+   (or set it as a function secret). The product ID is safe in code; the repo
+   is public, so the ADMIN PIN must NOT be — keep it as a secret only.
+3. Set function secret `LL_ADMIN_PIN` (dashboard) for the reset path.
 4. Swap the game gate (`site/play.html`) from the static launch code to
    license-key mode (asks for the key, posts `{action:'claim', key, device}`
    to the function, stores `ll_play_device`), and re-render the PDF so new
