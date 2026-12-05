@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<style>
+@font-face{font-family:'Baloo';src:url('../../fonts/Baloo2.ttf');font-weight:100 900;}
+@font-face{font-family:'Nunito';src:url('../../fonts/Nunito.ttf');font-weight:100 900;}
+:root{--navy:#182043;--navy2:#2a3466;--gold:#f2c14e;--gold-d:#d9a330;--teal:#2fa39b;--coral:#ef8a6a;--cream:#fdf7ec;--ink:#1f2750;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:#555;}
+.shot{margin:14px;}
+.disp{font-family:'Baloo',sans-serif;font-weight:800;}
+/* post slides 1080x1350 */
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:96px 90px;color:#fff;}
+.navy{background:linear-gradient(165deg,#141a38,#232c57 60%,#2d376b);}
+.cream{background:var(--cream);color:var(--ink);}
+.goldbg{background:linear-gradient(165deg,#f2c14e,#e2a93a);color:var(--navy);}
+.eyebrow{font-family:'Baloo';letter-spacing:.22em;text-transform:uppercase;font-size:30px;font-weight:700;}
+.slide .big{font-family:'Baloo';font-weight:800;font-size:112px;line-height:1.02;letter-spacing:-.5px;}
+.slide .big.sm{font-size:86px;}
+.slide .sub{font-size:40px;line-height:1.4;font-weight:600;}
+.hl{color:var(--gold);}
+.cream .hl{color:var(--gold-d);}
+.spacer{flex:1;}
+.dots{display:flex;gap:12px;}
+.dots i{width:16px;height:16px;border-radius:50%;background:currentColor;opacity:.3;}
+.dots i.on{opacity:1;}
+.swipe{font-family:'Baloo';font-size:30px;font-weight:700;letter-spacing:.1em;display:flex;align-items:center;gap:14px;}
+.foot-h{font-family:'Baloo';letter-spacing:.2em;font-size:26px;opacity:.85;}
+.star{position:absolute;}
+.cov{width:560px;border-radius:22px;box-shadow:0 40px 80px rgba(0,0,0,.5);border:4px solid rgba(242,193,78,.5);align-self:center;}
+.pill{display:inline-block;background:var(--gold);color:var(--navy);font-family:'Baloo';font-weight:800;font-size:34px;padding:18px 44px;border-radius:60px;}
+/* icon 1080 */
+.icon{width:1080px;height:1080px;background:radial-gradient(circle at 50% 38%,#2a3466,#141a38 75%);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.icon .ring{position:absolute;width:760px;height:760px;border:6px solid rgba(242,193,78,.25);border-radius:50%;}
+.icon svg{width:360px;height:600px;filter:drop-shadow(0 0 40px rgba(242,193,78,.5));}
+.icon .wm{position:absolute;bottom:120px;font-family:'Baloo';font-weight:800;letter-spacing:.18em;color:var(--gold);font-size:52px;}
+.lineg{stroke:#f2c14e;stroke-width:5;fill:none;stroke-linejoin:round;stroke-linecap:round;}
+</style></head><body>
+
+<svg width="0" height="0"><defs>
+  <symbol id="lantern" viewBox="0 0 120 200">
+    <path d="M48 10 h24 v10 h-24 z"/><path d="M44 20 h32 l-4 10 h-24 z"/>
+    <path d="M40 30 q20 -8 40 0 l6 90 q-26 14 -52 0 z"/>
+    <path d="M60 30 v110 M46 46 q14 -6 28 0 M44 120 q16 7 32 0" stroke-width="3"/>
+    <path d="M40 120 q20 10 40 0 l-3 22 q-17 9 -34 0 z"/>
+    <path d="M52 152 h16 v10 h-16 z M56 162 l-3 18 M64 162 l3 18 M60 162 v22" stroke-width="3"/>
+  </symbol>
+  <symbol id="crescent" viewBox="0 0 100 100"><path d="M70 12 A42 42 0 1 0 70 88 A33 33 0 1 1 70 12 Z"/></symbol>
+  <symbol id="star5" viewBox="0 0 100 100"><path d="M50 4 61 36 95 36 67 57 78 92 50 70 22 92 33 57 5 36 39 36 Z"/></symbol>
+</defs></svg>
+
+<!-- ICON -->
+<div class="shot"><div class="icon" id="icon">
+  <div class="ring"></div>
+  <svg viewBox="0 0 120 200"><use href="#lantern" class="lineg"/></svg>
+  <svg style="position:absolute;top:150px;right:230px;width:70px;height:70px"><use href="#crescent" fill="#f2c14e"/></svg>
+  <svg style="position:absolute;top:360px;left:250px;width:36px;height:36px"><use href="#star5" fill="#2fa39b"/></svg>
+  <div class="wm">LITTLE LANTERNS</div>
+</div></div>
+
+<!-- SLIDE 1 -->
+<div class="shot"><div class="slide navy" id="s1">
+  <svg class="star" style="top:120px;right:120px;width:130px;height:130px"><use href="#crescent" fill="#f2c14e"/></svg>
+  <svg class="star" style="top:300px;left:110px;width:44px;height:44px"><use href="#star5" fill="#f2c14e"/></svg>
+  <div class="eyebrow hl">Let's talk 🌙</div>
+  <div class="spacer"></div>
+  <div class="big">Non-Muslim kids get a whole <span class="hl">season</span> of magic.</div>
+  <div class="spacer"></div>
+  <div class="swipe">Swipe <span style="font-size:40px">→</span></div>
+</div></div>
+
+<!-- SLIDE 2 -->
+<div class="shot"><div class="slide navy" id="s2">
+  <div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="spacer"></div>
+  <div class="big sm">Advent calendars. Countdowns. Crafts.</div>
+  <div style="height:34px"></div>
+  <div class="sub" style="color:#cdd3ef">A whole feeling that <span class="hl">this time of year is theirs.</span></div>
+  <div class="spacer"></div>
+  <div class="swipe">Swipe <span style="font-size:40px">→</span></div>
+</div></div>
+
+<!-- SLIDE 3 -->
+<div class="shot"><div class="slide cream" id="s3">
+  <svg class="star" style="top:110px;right:120px;width:120px;height:120px"><use href="#crescent" fill="#f6dda6"/></svg>
+  <div class="dots" style="color:var(--navy)"><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="spacer"></div>
+  <div class="big" style="color:var(--navy)">Our kids deserve to feel that about <span class="hl">Ramadan.</span></div>
+  <div style="height:30px"></div>
+  <div class="sub" style="color:#5c6076">The best month of the whole year. 🌙</div>
+  <div class="spacer"></div>
+  <div class="swipe" style="color:var(--gold-d)">Swipe <span style="font-size:40px">→</span></div>
+</div></div>
+
+<!-- SLIDE 4 -->
+<div class="shot"><div class="slide cream" id="s4">
+  <div class="dots" style="color:var(--navy)"><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
+  <div class="spacer"></div>
+  <div class="big" style="color:var(--navy)">Not "the month we don't eat."</div>
+  <div style="height:30px"></div>
+  <div class="big sm hl">The month they can't WAIT for.</div>
+  <div class="spacer"></div>
+  <div class="swipe" style="color:var(--gold-d)">Swipe <span style="font-size:40px">→</span></div>
+</div></div>
+
+<!-- SLIDE 5 -->
+<div class="shot"><div class="slide navy" id="s5" style="padding-top:80px">
+  <div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
+  <div style="text-align:center;margin-top:10px"><div class="eyebrow hl">So I made this</div></div>
+  <div style="height:24px"></div>
+  <img class="cov" src="../../site/img/cover-01.png">
+  <div class="spacer"></div>
+  <div class="sub" style="text-align:center;color:#cdd3ef">A <b style="color:#fff">20-page Ramadan Activity Pack</b> — good deeds, salah, dua cards & fun, for ages 4–11.</div>
+  <div class="spacer"></div>
+  <div class="swipe" style="justify-content:center">Swipe <span style="font-size:40px">→</span></div>
+</div></div>
+
+<!-- SLIDE 6 -->
+<div class="shot"><div class="slide goldbg" id="s6">
+  <svg class="star" style="top:120px;right:130px;width:120px;height:120px"><use href="#crescent" fill="#fff" opacity=".6"/></svg>
+  <div class="dots" style="color:var(--navy)"><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div>
+  <div class="spacer"></div>
+  <div class="big" style="color:var(--navy)">Give them a Ramadan they'll never forget.</div>
+  <div style="height:40px"></div>
+  <div class="sub" style="color:var(--navy);font-weight:800">🔖 Save this · full pack in bio</div>
+  <div class="spacer"></div>
+  <div class="foot-h" style="color:var(--navy)">✦ @littlelanterns</div>
+</div></div>
+
+</body></html>
