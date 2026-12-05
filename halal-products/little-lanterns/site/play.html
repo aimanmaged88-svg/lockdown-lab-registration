@@ -9,6 +9,7 @@
 <style>
 @font-face{font-family:'Hand';src:url('fonts/PatrickHand.ttf');}
 @font-face{font-family:'Body';src:url('fonts/Nunito.ttf');font-weight:100 900;}
+@font-face{font-family:'Ar';src:url('fonts/Amiri.ttf');font-weight:400;}
 :root{--navy:#182043;--navy2:#232c57;--gold:#f2c14e;--gold-d:#d9a330;--teal:#2fa39b;--coral:#ef8a6a;--cream:#fdf7ec;}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;}
@@ -61,12 +62,46 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
 .win .big{font-size:54px;display:block;}
 .foot{text-align:center;margin-top:24px;color:#8a93c0;font-size:14px;}
 .foot a{color:var(--gold);text-decoration:none;font-family:'Hand';font-size:18px;}
+/* dua of the day */
+.dua{text-align:center;}
+.dua .tag{display:inline-block;font-family:'Hand';background:var(--teal);color:#fff;padding:5px 16px;border-radius:30px;font-size:17px;}
+.dua .ar{font-family:'Ar',serif;direction:rtl;font-size:30px;line-height:1.9;color:#fff;margin:16px 6px 10px;}
+.dua .tl{font-style:italic;color:var(--gold);font-weight:700;font-size:16px;}
+.dua .en{color:#cdd3ef;font-size:15px;margin-top:10px;line-height:1.5;}
+/* pack link banner */
+.packlink{margin-top:14px;background:rgba(242,193,78,.12);border:1px solid rgba(242,193,78,.3);border-radius:16px;padding:12px 16px;text-align:center;font-size:13.5px;color:#cdd3ef;}
+.packlink b{color:var(--gold);font-family:'Hand';font-size:16px;}
+.doneline{margin-top:12px;background:rgba(47,163,155,.18);border:1px solid var(--teal);border-radius:14px;padding:10px 14px;font-family:'Hand';font-size:17px;color:#fff;display:none;}
+/* gate / lock screen */
+.gate{position:fixed;inset:0;background:linear-gradient(170deg,#141a38,#232c57 70%,#2d376b);z-index:100;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;text-align:center;}
+.gate .lk{font-size:60px;}
+.gate h2{font-family:'Hand';font-size:36px;color:var(--gold);margin-top:6px;}
+.gate p{color:#cdd3ef;font-size:15px;max-width:340px;margin-top:10px;line-height:1.55;}
+.gate input{font-family:'Hand';font-size:24px;text-align:center;letter-spacing:.14em;text-transform:uppercase;
+  margin-top:20px;width:100%;max-width:300px;padding:14px;border-radius:16px;border:2px solid rgba(242,193,78,.4);
+  background:rgba(255,255,255,.07);color:#fff;}
+.gate input::placeholder{color:#6b7299;letter-spacing:.1em;}
+.gate .err{color:var(--coral);font-family:'Hand';font-size:17px;margin-top:10px;min-height:20px;}
+.gate small{color:#8a93c0;font-size:12.5px;margin-top:16px;max-width:320px;line-height:1.5;}
 .confetti{position:fixed;top:-40px;font-size:26px;pointer-events:none;z-index:50;animation:fall linear forwards;}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.9;}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition:none !important;}}
 </style>
 </head>
 <body>
+
+<!-- LOCK SCREEN (buyers only) -->
+<div class="gate" id="gate" style="display:none">
+  <div class="lk">🏮</div>
+  <h2>Little Lanterns · Play Along</h2>
+  <p>This is the digital part of your Ramadan Activity Pack. Pop in the unlock code from the <b>Play Along</b> page of your pack to come in.</p>
+  <input id="gateCode" placeholder="your code" autocomplete="off" autocapitalize="characters">
+  <div class="err" id="gateErr"></div>
+  <button class="btn" id="gateBtn" style="max-width:300px;width:100%;">Unlock the game 🌙</button>
+  <small>Don't have the pack yet? Get it at little-lanterns-tnxx.netlify.app — your code comes inside it.</small>
+</div>
+
 <div class="wrap">
   <div class="top">
     <div class="brand">✦ Little Lanterns</div>
@@ -82,7 +117,8 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
 
   <div class="tabs">
     <div class="tab on" data-t="spin">🎡 Good Deed</div>
-    <div class="tab" data-t="match">🧩 Memory Match</div>
+    <div class="tab" data-t="dua">🤲 Dua</div>
+    <div class="tab" data-t="match">🧩 Match</div>
   </div>
 
   <!-- SPINNER -->
@@ -93,10 +129,19 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
       <button class="btn" id="spinBtn">Spin my good deed ✨</button>
       <button class="btn ghost" id="hearBtn" style="display:none">🔊 Hear it</button>
       <button class="btn ghost" id="didBtn" style="display:none">I did it! +1 star ⭐</button>
+      <div class="doneline" id="doneLine">⭐ Now go colour today's star in your <b>30 Good Deeds Tracker</b> in the pack!</div>
       <div class="stars">You've earned <b id="starN">0</b> stars this month ⭐
         <div class="starbar"><i id="starFill"></i></div>
       </div>
     </div>
+  </div>
+
+  <!-- DUA OF THE DAY -->
+  <div class="view card" id="dua">
+    <div class="dua" id="duaBody"></div>
+    <button class="btn ghost" id="duaHear" style="margin-top:16px">🔊 Hear the meaning</button>
+    <button class="btn ghost" id="duaNext">Another dua 🔄</button>
+    <div class="packlink">These are the same duas on your <b>Little Dua Cards</b> page — cut them out and stick them up! 🌙</div>
   </div>
 
   <!-- MEMORY MATCH -->
@@ -113,6 +158,28 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
 </div>
 
 <script>
+// ---------- unlock gate (buyers only) ----------
+(function(){
+  var CODE='LANTERN2027';
+  var norm=function(s){return (s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');};
+  var gate=document.getElementById('gate');
+  function open(){ gate.style.display='none'; document.body.style.overflow=''; }
+  function unlock(){ try{localStorage.setItem('ll_play_unlocked','1');}catch(e){} open(); }
+  var already=false; try{ already=localStorage.getItem('ll_play_unlocked')==='1'; }catch(e){}
+  var qp=new URLSearchParams(location.search);
+  var key=norm(qp.get('key')||qp.get('code')||'');
+  if(already){ open(); }
+  else if(key===norm(CODE)){ unlock(); try{history.replaceState({},'',location.pathname);}catch(e){} }
+  else { gate.style.display='flex'; document.body.style.overflow='hidden'; }
+  function tryCode(){
+    var v=norm(document.getElementById('gateCode').value);
+    if(v===norm(CODE)){ document.getElementById('gateErr').textContent=''; unlock(); }
+    else { document.getElementById('gateErr').textContent="That code didn't match — check your pack 🌙"; }
+  }
+  document.getElementById('gateBtn').onclick=tryCode;
+  document.getElementById('gateCode').addEventListener('keydown',function(e){ if(e.key==='Enter') tryCode(); });
+})();
+
 // ---------- tabs ----------
 document.querySelectorAll('.tab').forEach(function(t){
   t.onclick=function(){
@@ -210,7 +277,8 @@ spinBtn.onclick=function(){
       showDeed(final); curDeed=final[1];
       deedEl.classList.remove('spinning');
       spinBtn.disabled=false; spinBtn.textContent='Spin again 🔄';
-      didBtn.style.display='block'; hearBtn.style.display='block'; buzz([30,40,30]);
+      didBtn.style.display='block'; hearBtn.style.display='block';
+      document.getElementById('doneLine').style.display='none'; buzz([30,40,30]);
       if(BAND==='little') speak(curDeed);   // read it out for the littlest ones
     }
   },70);
@@ -219,7 +287,27 @@ didBtn.onclick=function(){
   if(claimed) return; claimed=true;
   stars++; localStorage.setItem('ll_play_stars',stars); paintStars();
   confetti(); buzz(60); didBtn.style.display='none';
+  document.getElementById('doneLine').style.display='block';  // nudge back to the printed pack
 };
+
+// ---------- dua of the day ----------
+var DUAS=[
+ ["Before I eat","بِسْمِ اللَّهِ","Bismillah","In the name of Allah."],
+ ["When I open my fast","اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ","Allahumma laka sumtu wa 'ala rizqika aftartu","O Allah, for You I fasted, and with Your food I open my fast."],
+ ["Before I sleep","بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","Bismika-llahumma amootu wa ahya","In Your name, O Allah, I die and I live."],
+ ["For my mum & dad","رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا","Rabbi-rhamhuma kama rabbayani saghira","My Lord, be kind to them as they cared for me when I was little."],
+ ["To thank Allah","الْحَمْدُ لِلَّهِ","Alhamdulillah","All praise belongs to Allah."],
+ ["When I wake up","الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا","Alhamdulillahil-lathee ahyana","All praise to Allah, who gave me life today."]
+];
+var duaBody=document.getElementById('duaBody');
+var duaIx=(new Date().getDate())%DUAS.length;
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function paintDua(){ var d=DUAS[duaIx];
+  duaBody.innerHTML='<div class="tag">'+esc(d[0])+'</div><div class="ar">'+esc(d[1])+'</div><div class="tl">'+esc(d[2])+'</div><div class="en">“'+esc(d[3])+'”</div>';
+}
+document.getElementById('duaNext').onclick=function(){ duaIx=(duaIx+1)%DUAS.length; paintDua(); buzz(15); };
+document.getElementById('duaHear').onclick=function(){ var d=DUAS[duaIx]; speak(d[2]+'. '+d[3]); };
+paintDua();
 
 // ---------- memory match ----------
 var ICONS=['🌙','🕌','🏮','⭐','📖','🤲','🧕','🕋'];
@@ -276,6 +364,7 @@ function resetSpinner(){
   deedEl.innerHTML='<span><span class="ico">🎡</span>Tap the button for your good deed!</span>';
   spinBtn.textContent='Spin my good deed ✨'; spinBtn.disabled=false;
   didBtn.style.display='none'; hearBtn.style.display='none'; claimed=false; curDeed='';
+  var dl=document.getElementById('doneLine'); if(dl) dl.style.display='none';
 }
 document.querySelectorAll('.age').forEach(function(a){
   a.onclick=function(){

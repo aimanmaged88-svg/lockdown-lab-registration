@@ -11,7 +11,7 @@ Little Lanterns · Ramadan Activity Pack for Muslim Kids (20 Pages, Printable)
 
 ## PRICE
 ```
-$9 USD
+$10 USD
 ```
 *(Set "Suggested amount" to 9. Leave "pay what you want" OFF — fixed price converts better.)*
 
@@ -83,7 +83,7 @@ Have a beautiful Ramadan 💛
 
 ## SETTINGS CHECKLIST (Gumroad)
 - ✅ Product type: **Digital product** → file upload
-- ✅ **Fixed price** $9 (not pay-what-you-want)
+- ✅ **Fixed price** $10 (not pay-what-you-want)
 - ✅ Call-to-action button: **"I want this!"** (default is fine) or **"Buy now"**
 - ✅ Turn **"Generate a unique licence key"** OFF (not needed for a PDF)
 - ✅ Under Settings → turn on **"Send customers a receipt"**
