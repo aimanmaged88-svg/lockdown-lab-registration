@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<style>
+@font-face{font-family:'Baloo';src:url('../../fonts/PatrickHand.ttf');}
+@font-face{font-family:'Nunito';src:url('../../fonts/Nunito.ttf');font-weight:100 900;}
+:root{--navy:#182043;--gold:#f2c14e;--cream:#fdf7ec;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#555;font-family:'Nunito',sans-serif;}
+.shot{margin:16px;}
+.lineg{stroke:#f2c14e;stroke-width:5;fill:none;stroke-linejoin:round;stroke-linecap:round;}
+/* OG share card 1200x630 */
+#og{width:1200px;height:630px;background:linear-gradient(150deg,#141a38,#232c57 65%,#2d376b);display:flex;align-items:center;padding:70px 80px;color:#fff;position:relative;overflow:hidden;}
+#og .ring{position:absolute;left:60px;top:50%;transform:translateY(-50%);width:430px;height:430px;border:5px solid rgba(242,193,78,.2);border-radius:50%;}
+#og .lan{width:300px;flex:0 0 auto;display:flex;justify-content:center;filter:drop-shadow(0 0 30px rgba(242,193,78,.4));}
+#og .txt{padding-left:40px;}
+#og .brand{font-family:'Baloo';font-size:74px;line-height:1;}
+#og .ttl{font-family:'Baloo';font-size:52px;color:var(--gold);margin-top:10px;line-height:1.05;}
+#og .meta{font-size:30px;color:#cdd3ef;margin-top:18px;font-weight:600;}
+#og .price{font-family:'Baloo';font-size:40px;margin-top:22px;}
+#og .price b{color:var(--gold);}
+#og .hand{position:absolute;right:70px;bottom:46px;font-family:'Baloo';font-size:30px;color:#8a93c0;letter-spacing:.08em;}
+#og .cr{position:absolute;top:70px;right:90px;width:120px;height:120px;}
+/* favicon / app icon 512 */
+#fav{width:512px;height:512px;background:radial-gradient(circle at 50% 40%,#2a3466,#141a38 76%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+#fav .lan{width:230px;filter:drop-shadow(0 0 26px rgba(242,193,78,.5));}
+#fav .ring{position:absolute;width:420px;height:420px;border:7px solid rgba(242,193,78,.22);border-radius:50%;}
+</style></head><body>
+<svg width="0" height="0"><defs>
+  <symbol id="lantern" viewBox="0 0 120 200">
+    <path d="M48 10 h24 v10 h-24 z"/><path d="M44 20 h32 l-4 10 h-24 z"/>
+    <path d="M40 30 q20 -8 40 0 l6 90 q-26 14 -52 0 z"/>
+    <path d="M60 30 v110 M46 46 q14 -6 28 0 M44 120 q16 7 32 0" stroke-width="3"/>
+    <path d="M40 120 q20 10 40 0 l-3 22 q-17 9 -34 0 z"/>
+    <path d="M52 152 h16 v10 h-16 z M56 162 l-3 18 M64 162 l3 18 M60 162 v22" stroke-width="3"/>
+  </symbol>
+  <symbol id="crescent" viewBox="0 0 100 100"><path d="M70 12 A42 42 0 1 0 70 88 A33 33 0 1 1 70 12 Z"/></symbol>
+</defs></svg>
+
+<div class="shot"><div id="og">
+  <div class="ring"></div>
+  <svg class="cr" viewBox="0 0 100 100"><use href="#crescent" fill="#f2c14e"/></svg>
+  <div class="lan"><svg viewBox="0 0 120 200" style="width:300px;height:500px"><use href="#lantern" class="lineg"/></svg></div>
+  <div class="txt">
+    <div class="brand">Little Lanterns</div>
+    <div class="ttl">The Ramadan Activity Pack</div>
+    <div class="meta">20 printable pages for Muslim kids · ages 4–11</div>
+    <div class="price">Instant download · <b>$9</b></div>
+  </div>
+  <div class="hand">@littlelanternsau</div>
+</div></div>
+
+<div class="shot"><div id="fav">
+  <div class="ring"></div>
+  <div class="lan"><svg viewBox="0 0 120 200" style="width:230px;height:383px"><use href="#lantern" class="lineg"/></svg></div>
+</div></div>
+
+</body></html>

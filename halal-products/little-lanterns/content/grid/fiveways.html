@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<style>
+/* brand display = Patrick Hand */
+@font-face{font-family:'Baloo';src:url('../../fonts/PatrickHand.ttf');}
+@font-face{font-family:'Nunito';src:url('../../fonts/Nunito.ttf');font-weight:100 900;}
+:root{--navy:#182043;--gold:#f2c14e;--gold-d:#d9a330;--teal:#2fa39b;--coral:#ef8a6a;--cream:#fdf7ec;--ink:#1f2750;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:#555;}
+.shot{margin:16px;}
+.t{width:1080px;height:1080px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:96px 92px;color:#fff;}
+.navy{background:linear-gradient(165deg,#141a38,#232c57 62%,#2d376b);}
+.cream{background:var(--cream);color:var(--ink);}
+.gold{background:linear-gradient(165deg,#f3c452,#e2a638);color:var(--navy);}
+.eyebrow{font-family:'Baloo';letter-spacing:.14em;text-transform:uppercase;font-size:30px;font-weight:700;}
+.big{font-family:'Baloo';font-size:88px;line-height:1.04;}
+.big.sm{font-size:74px;}
+.sub{font-family:'Baloo';font-size:46px;line-height:1.3;}
+.hl{color:var(--gold);}.cream .hl{color:var(--gold-d);}.gold .hl{color:#fff;}
+.spacer{flex:1;}
+.foot{font-family:'Baloo';letter-spacing:.1em;font-size:32px;opacity:.9;}
+.cream .foot,.gold .foot{color:var(--navy);}
+.star{position:absolute;}
+.lineg{stroke:#f2c14e;stroke-width:5;fill:none;stroke-linejoin:round;stroke-linecap:round;}
+.numrow{display:flex;align-items:center;gap:30px;}
+.num{font-family:'Baloo';font-size:150px;line-height:.8;color:var(--gold);}
+.cream .num{color:var(--gold-d);}.gold .num{color:#fff;}
+.swipe{font-family:'Baloo';font-size:34px;font-weight:700;}
+</style></head><body>
+<svg width="0" height="0"><defs>
+  <symbol id="lantern" viewBox="0 0 120 200">
+    <path d="M48 10 h24 v10 h-24 z"/><path d="M44 20 h32 l-4 10 h-24 z"/>
+    <path d="M40 30 q20 -8 40 0 l6 90 q-26 14 -52 0 z"/>
+    <path d="M60 30 v110 M46 46 q14 -6 28 0 M44 120 q16 7 32 0" stroke-width="3"/>
+    <path d="M40 120 q20 10 40 0 l-3 22 q-17 9 -34 0 z"/>
+    <path d="M52 152 h16 v10 h-16 z M56 162 l-3 18 M64 162 l3 18 M60 162 v22" stroke-width="3"/>
+  </symbol>
+  <symbol id="crescent" viewBox="0 0 100 100"><path d="M70 12 A42 42 0 1 0 70 88 A33 33 0 1 1 70 12 Z"/></symbol>
+  <symbol id="star5" viewBox="0 0 100 100"><path d="M50 4 61 36 95 36 67 57 78 92 50 70 22 92 33 57 5 36 39 36 Z"/></symbol>
+</defs></svg>
+
+<!-- COVER -->
+<div class="shot"><div class="t gold" id="s1">
+  <svg class="star" style="top:92px;right:104px;width:120px;height:120px"><use href="#crescent" fill="#fff" opacity=".6"/></svg>
+  <div class="eyebrow">Save this 🔖</div>
+  <div class="spacer"></div>
+  <div class="big">5 little ways to make Ramadan magical for the kids</div>
+  <div style="height:30px"></div>
+  <div class="swipe">Swipe through →</div>
+  <div class="spacer"></div>
+  <div class="foot">@littlelanternsau</div>
+</div></div>
+
+<!-- 1 -->
+<div class="shot"><div class="t navy" id="s2">
+  <svg class="star" style="top:100px;right:110px;width:70px;height:70px"><use href="#star5" fill="#2fa39b"/></svg>
+  <div class="spacer"></div>
+  <div class="numrow"><div class="num">1</div><div class="big sm">Decorate together</div></div>
+  <div style="height:30px"></div>
+  <div class="sub" style="color:#cdd3ef">Even one string of lights turns the whole month into <span class="hl">an event</span> they can see.</div>
+  <div class="spacer"></div>
+  <div class="foot">@littlelanternsau</div>
+</div></div>
+
+<!-- 2 -->
+<div class="shot"><div class="t cream" id="s3">
+  <div class="spacer"></div>
+  <div class="numrow"><div class="num">2</div><div class="big sm" style="color:var(--navy)">Give them a job at iftar</div></div>
+  <div style="height:30px"></div>
+  <div class="sub" style="color:#5c6076">Pouring the water, setting the table — little jobs that make them feel part of it.</div>
+  <div class="spacer"></div>
+  <div class="foot">@littlelanternsau</div>
+</div></div>
+
+<!-- 3 -->
+<div class="shot"><div class="t navy" id="s4">
+  <svg class="star" style="top:120px;right:120px;width:90px;height:90px"><use href="#star5" fill="#f2c14e"/></svg>
+  <div class="spacer"></div>
+  <div class="numrow"><div class="num">3</div><div class="big sm">A good-deed tracker</div></div>
+  <div style="height:30px"></div>
+  <div class="sub" style="color:#cdd3ef">Kids love watching it fill up. One star a day. <span class="hl">(There's one in the pack 😉)</span></div>
+  <div class="spacer"></div>
+  <div class="foot">@littlelanternsau</div>
+</div></div>
+
+<!-- 4 -->
+<div class="shot"><div class="t cream" id="s5">
+  <div class="spacer"></div>
+  <div class="numrow"><div class="num">4</div><div class="big sm" style="color:var(--navy)">A "last 10 nights" box</div></div>
+  <div style="height:30px"></div>
+  <div class="sub" style="color:#5c6076">Quiet colouring + activities saved for the most special nights of the year.</div>
+  <div class="spacer"></div>
+  <div class="foot">@littlelanternsau</div>
+</div></div>
+
+<!-- 5 -->
+<div class="shot"><div class="t gold" id="s6">
+  <svg class="star" style="top:98px;right:112px;width:110px;height:110px"><use href="#crescent" fill="#fff" opacity=".6"/></svg>
+  <div class="spacer"></div>
+  <div class="numrow"><div class="num">5</div><div class="big sm">Let them give</div></div>
+  <div style="height:30px"></div>
+  <div class="sub" style="font-weight:600">Their own little sadaqah to hand over — generosity they can actually feel.</div>
+  <div class="spacer"></div>
+  <div class="foot">@littlelanternsau</div>
+</div></div>
+
+<!-- CTA -->
+<div class="shot"><div class="t navy" id="s7">
+  <div class="spacer"></div>
+  <div class="lanternwrap" style="align-self:center"><svg viewBox="0 0 120 200" style="width:150px;height:250px"><use href="#lantern" class="lineg"/></svg></div>
+  <div style="height:30px"></div>
+  <div class="big sm" style="text-align:center">Which one are you trying this year? 👇</div>
+  <div style="height:24px"></div>
+  <div class="sub" style="text-align:center;color:#cdd3ef">The full Ramadan pack is in our bio. 🌙</div>
+  <div class="spacer"></div>
+  <div class="foot" style="text-align:center">@littlelanternsau</div>
+</div></div>
+
+</body></html>
