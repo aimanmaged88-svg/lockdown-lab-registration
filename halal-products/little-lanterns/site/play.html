@@ -3,294 +3,470 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Little Lanterns — Play Along 🌙</title>
+<title>Little Lanterns — The Ramadan Game 🌙</title>
 <meta name="theme-color" content="#182043">
-<meta name="description" content="A free digital companion for the Little Lanterns Ramadan Activity Pack — spin a good deed and play Ramadan memory match.">
+<meta name="description" content="Little Lanterns — a 30-day Ramadan game for Muslim kids: light a lantern a day, play, learn duas and Allah's names, and earn your certificate.">
+<link rel="icon" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <style>
 @font-face{font-family:'Hand';src:url('fonts/PatrickHand.ttf');}
 @font-face{font-family:'Body';src:url('fonts/Nunito.ttf');font-weight:100 900;}
 @font-face{font-family:'Ar';src:url('fonts/Amiri.ttf');font-weight:400;}
-:root{--navy:#182043;--navy2:#232c57;--gold:#f2c14e;--gold-d:#d9a330;--teal:#2fa39b;--coral:#ef8a6a;--cream:#fdf7ec;}
+:root{--navy:#182043;--navy2:#232c57;--gold:#f2c14e;--gold-d:#d9a330;--teal:#2fa39b;--coral:#ef8a6a;--cream:#fdf7ec;--ink:#1f2750;}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;}
 body{font-family:'Body',sans-serif;background:linear-gradient(170deg,#141a38,#232c57 70%,#2d376b);color:#fff;min-height:100%;
-  display:flex;flex-direction:column;align-items:center;padding:22px 16px 40px;overflow-x:hidden;}
+  display:flex;flex-direction:column;align-items:center;padding:20px 16px 110px;overflow-x:hidden;}
 h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
-.wrap{width:100%;max-width:460px;}
-.top{text-align:center;margin-bottom:14px;}
-.brand{font-family:'Hand';font-size:30px;color:var(--gold);letter-spacing:.02em;}
-.top h1{font-size:46px;line-height:1;margin-top:2px;}
-.top p{color:#cdd3ef;font-size:16px;margin-top:8px;font-weight:600;}
-.ages{display:flex;gap:7px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
-.agelbl{width:100%;text-align:center;font-family:'Hand';color:#8a93c0;font-size:14px;margin-bottom:-2px;}
-.age{font-family:'Hand';font-size:16px;padding:8px 13px;border-radius:40px;background:rgba(255,255,255,.07);
+.wrap{width:100%;max-width:470px;}
+.top{text-align:center;margin-bottom:12px;}
+.brand{font-family:'Hand';font-size:26px;color:var(--gold);letter-spacing:.02em;}
+.top h1{font-size:40px;line-height:1;margin-top:2px;}
+.greet{color:#cdd3ef;font-size:16px;margin-top:8px;font-weight:700;}
+.ages{display:flex;gap:7px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
+.agelbl{width:100%;text-align:center;font-family:'Hand';color:#8a93c0;font-size:14px;margin-bottom:0;}
+.age{font-family:'Hand';font-size:15px;padding:7px 12px;border-radius:40px;background:rgba(255,255,255,.07);
   color:#cdd3ef;border:2px solid transparent;cursor:pointer;transition:.15s;}
 .age.on{background:rgba(242,193,78,.18);color:var(--gold);border-color:var(--gold);}
-.tabs{display:flex;gap:10px;margin:18px 0 16px;}
-.tab{flex:1;font-family:'Hand';font-size:22px;padding:14px 8px;border-radius:16px;background:rgba(255,255,255,.07);
-  color:#fff;border:2px solid transparent;text-align:center;cursor:pointer;transition:.15s;}
-.tab.on{background:var(--gold);color:var(--navy);border-color:var(--gold);}
-.card{background:rgba(255,255,255,.05);border:1px solid rgba(242,193,78,.25);border-radius:22px;padding:24px 20px;}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(242,193,78,.25);border-radius:22px;padding:22px 18px;}
 .view{display:none;} .view.on{display:block;animation:fade .25s ease;}
 @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
-/* spinner */
-.spinwrap{text-align:center;}
-.deed{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;
-  font-family:'Hand';font-size:34px;line-height:1.15;padding:10px 6px;color:#fff;}
-.deed .ico{font-size:58px;display:block;margin-bottom:10px;}
-.deed.spinning{opacity:.6;}
-.eyebrow{font-family:'Hand';color:var(--gold);font-size:22px;letter-spacing:.04em;}
-.btn{font-family:'Hand';font-size:26px;border:none;border-radius:50px;padding:16px 10px;width:100%;cursor:pointer;margin-top:16px;
+.eyebrow{font-family:'Hand';color:var(--gold);font-size:22px;letter-spacing:.03em;text-align:center;}
+.sub{color:#aeb6e0;font-size:13.5px;text-align:center;margin-top:4px;}
+.btn{font-family:'Hand';font-size:24px;border:none;border-radius:50px;padding:15px 10px;width:100%;cursor:pointer;margin-top:14px;
   background:var(--gold);color:var(--navy);box-shadow:0 10px 24px rgba(217,163,48,.35);transition:transform .12s;}
 .btn:active{transform:scale(.97);}
 .btn.ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:none;margin-top:10px;}
-.stars{margin-top:18px;text-align:center;font-family:'Hand';font-size:24px;color:#fff;}
+.btn:disabled{opacity:.55;}
+
+/* ---------- Journey board ---------- */
+.jhead{text-align:center;margin-bottom:12px;}
+.lantbig{font-size:40px;}
+.prog{margin:10px 0 2px;font-family:'Hand';font-size:20px;color:#fff;}
+.prog b{color:var(--gold);}
+.pbar{height:14px;background:rgba(255,255,255,.12);border-radius:10px;overflow:hidden;margin-top:6px;}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffd77a);width:0;transition:width .6s;}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:16px;}
+.lant{aspect-ratio:1;border-radius:14px;background:rgba(255,255,255,.06);border:2px solid rgba(242,193,78,.18);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s,background .2s;position:relative;}
+.lant:active{transform:scale(.93);}
+.lant .d{font-family:'Hand';font-size:16px;color:#8a93c0;}
+.lant .ic{font-size:22px;filter:grayscale(1) opacity(.5);transition:.25s;}
+.lant.lit{background:rgba(242,193,78,.16);border-color:var(--gold);box-shadow:0 0 14px rgba(242,193,78,.25);}
+.lant.lit .ic{filter:none;}
+.lant.lit .d{color:var(--gold);}
+.lant.today{border-color:var(--teal);box-shadow:0 0 0 2px rgba(47,163,155,.35);}
+
+/* ---------- Games menu ---------- */
+.gmenu{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.gtile{background:rgba(255,255,255,.05);border:1px solid rgba(242,193,78,.25);border-radius:18px;padding:18px 12px;text-align:center;cursor:pointer;transition:transform .15s;}
+.gtile:active{transform:scale(.96);}
+.gtile .gi{font-size:38px;}
+.gtile .gn{font-family:'Hand';font-size:20px;margin-top:6px;}
+.gtile .gd{font-size:11.5px;color:#aeb6e0;margin-top:3px;line-height:1.3;}
+.back{font-family:'Hand';font-size:18px;color:var(--gold);background:none;border:none;cursor:pointer;margin-bottom:10px;display:inline-flex;align-items:center;gap:5px;}
+.gpanel{display:none;} .gpanel.on{display:block;animation:fade .2s ease;}
+
+/* ---------- Spinner ---------- */
+.deed{min-height:140px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:'Hand';font-size:30px;line-height:1.15;padding:10px 6px;color:#fff;}
+.deed .ico{font-size:52px;display:block;margin-bottom:8px;}
+.deed.spinning{opacity:.6;}
+.stars{margin-top:16px;text-align:center;font-family:'Hand';font-size:22px;color:#fff;}
 .stars b{color:var(--gold);}
-.starbar{height:14px;background:rgba(255,255,255,.12);border-radius:10px;overflow:hidden;margin-top:8px;}
-.starbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffd77a);width:0;transition:width .5s;}
-/* memory */
+.doneline{margin-top:12px;background:rgba(47,163,155,.18);border:1px solid var(--teal);border-radius:14px;padding:10px 14px;font-family:'Hand';font-size:16px;color:#fff;display:none;}
+
+/* ---------- Memory match ---------- */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px;}
 .mc{aspect-ratio:1;border-radius:14px;background:rgba(255,255,255,.08);border:2px solid rgba(242,193,78,.25);
-  display:flex;align-items:center;justify-content:center;font-size:34px;cursor:pointer;user-select:none;
-  transition:transform .18s,background .18s;transform:rotateY(0);}
+  display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer;user-select:none;transition:transform .18s,background .18s;}
 .mc .f{opacity:0;transition:opacity .12s;}
 .mc.up{background:var(--cream);} .mc.up .f{opacity:1;}
 .mc.done{background:rgba(47,163,155,.3);border-color:var(--teal);}
-.mstat{display:flex;justify-content:space-between;font-family:'Hand';font-size:22px;margin-bottom:12px;color:#cdd3ef;}
+.mstat{display:flex;justify-content:space-between;font-family:'Hand';font-size:20px;margin-bottom:12px;color:#cdd3ef;}
 .mstat b{color:var(--gold);}
-.win{text-align:center;font-family:'Hand';font-size:34px;color:var(--gold);padding:30px 6px;}
-.win .big{font-size:54px;display:block;}
-.foot{text-align:center;margin-top:24px;color:#8a93c0;font-size:14px;}
-.foot a{color:var(--gold);text-decoration:none;font-family:'Hand';font-size:18px;}
-/* dua of the day */
+.win{text-align:center;font-family:'Hand';font-size:30px;color:var(--gold);padding:26px 6px;}
+.win .big{font-size:48px;display:block;}
+
+/* ---------- Names match ---------- */
+.ncols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;}
+.ncol{display:flex;flex-direction:column;gap:9px;}
+.ncell{border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;border:2px solid rgba(242,193,78,.25);
+  background:rgba(255,255,255,.06);transition:.15s;font-size:15px;min-height:52px;display:flex;align-items:center;justify-content:center;}
+.ncell.nm{font-family:'Hand';font-size:19px;color:var(--gold);}
+.ncell.sel{background:rgba(242,193,78,.2);border-color:var(--gold);}
+.ncell.done{background:rgba(47,163,155,.28);border-color:var(--teal);color:#dff3f1;pointer-events:none;}
+.ncell.bad{animation:shake .4s;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+
+/* ---------- Quiz ---------- */
+.qq{font-family:'Hand';font-size:26px;text-align:center;line-height:1.2;margin:8px 4px 16px;}
+.qa{display:flex;flex-direction:column;gap:10px;}
+.opt{font-family:'Hand';font-size:20px;padding:14px;border-radius:14px;background:rgba(255,255,255,.07);border:2px solid transparent;cursor:pointer;text-align:center;transition:.15s;}
+.opt.right{background:rgba(47,163,155,.3);border-color:var(--teal);}
+.opt.wrong{background:rgba(239,138,106,.25);border-color:var(--coral);}
+.qfb{text-align:center;font-family:'Hand';font-size:20px;min-height:26px;margin-top:12px;}
+.qprog{text-align:center;color:#aeb6e0;font-size:13px;margin-bottom:4px;}
+
+/* ---------- Iftar plate ---------- */
+.tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px;}
+.food{font-size:30px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(242,193,78,.25);cursor:pointer;transition:transform .12s;}
+.food:active{transform:scale(.9);}
+.plate{position:relative;width:230px;height:230px;margin:16px auto 4px;border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,#fff,#efe6d2);box-shadow:inset 0 0 0 10px rgba(0,0,0,.05),0 12px 28px rgba(0,0,0,.3);}
+.plate .pf{position:absolute;font-size:30px;transform:translate(-50%,-50%);animation:pop .3s ease;}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(0);}to{transform:translate(-50%,-50%) scale(1);}}
+
+/* ---------- Dua ---------- */
 .dua{text-align:center;}
-.dua .tag{display:inline-block;font-family:'Hand';background:var(--teal);color:#fff;padding:5px 16px;border-radius:30px;font-size:17px;}
-.dua .ar{font-family:'Ar',serif;direction:rtl;font-size:30px;line-height:1.9;color:#fff;margin:16px 6px 10px;}
+.dua .tag{display:inline-block;font-family:'Hand';background:var(--teal);color:#fff;padding:5px 16px;border-radius:30px;font-size:16px;}
+.dua .ar{font-family:'Ar',serif;direction:rtl;font-size:30px;line-height:1.9;color:#fff;margin:14px 6px 8px;}
 .dua .tl{font-style:italic;color:var(--gold);font-weight:700;font-size:16px;}
 .dua .en{color:#cdd3ef;font-size:15px;margin-top:10px;line-height:1.5;}
-/* pack link banner */
-.packlink{margin-top:14px;background:rgba(242,193,78,.12);border:1px solid rgba(242,193,78,.3);border-radius:16px;padding:12px 16px;text-align:center;font-size:13.5px;color:#cdd3ef;}
-.packlink b{color:var(--gold);font-family:'Hand';font-size:16px;}
-.doneline{margin-top:12px;background:rgba(47,163,155,.18);border:1px solid var(--teal);border-radius:14px;padding:10px 14px;font-family:'Hand';font-size:17px;color:#fff;display:none;}
-/* gate / lock screen */
+.learnrow{display:flex;gap:8px;margin-top:14px;}
+.learnrow .btn{margin-top:0;}
+.learned{margin-top:12px;text-align:center;font-family:'Hand';font-size:16px;color:#aeb6e0;}
+.learned b{color:var(--gold);}
+
+/* ---------- Rewards / badges ---------- */
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;}
+.badge{text-align:center;opacity:.4;transition:.3s;}
+.badge.got{opacity:1;}
+.badge .be{font-size:34px;filter:grayscale(1);}
+.badge.got .be{filter:none;}
+.badge .bn{font-family:'Hand';font-size:12px;color:#cdd3ef;margin-top:2px;line-height:1.1;}
+.cert{margin-top:18px;background:linear-gradient(160deg,#fff,#fbf3e2);color:var(--ink);border-radius:18px;padding:22px 18px;text-align:center;border:3px solid var(--gold);}
+.cert .cl{font-size:34px;}
+.cert h3{font-family:'Hand';font-size:26px;color:var(--gold-d);margin-top:4px;}
+.cert .nm{font-family:'Hand';font-size:30px;color:var(--ink);margin:6px 0;}
+.cert p{font-size:13px;color:#5a618a;line-height:1.5;}
+.cert .seal{font-size:30px;margin-top:8px;}
+.locked{margin-top:18px;text-align:center;color:#8a93c0;font-size:13.5px;line-height:1.5;padding:18px;border:1px dashed rgba(242,193,78,.3);border-radius:16px;}
+
+/* ---------- bottom nav ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;margin-inline:auto;max-width:470px;background:rgba(20,26,56,.92);
+  backdrop-filter:blur(10px);border-top:1px solid rgba(242,193,78,.25);display:flex;padding:8px 6px 14px;z-index:40;}
+.nav button{flex:1;background:none;border:none;color:#8a93c0;font-family:'Body';font-weight:700;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;}
+.nav button .ni{font-size:22px;transition:transform .15s;}
+.nav button.on{color:var(--gold);}
+.nav button.on .ni{transform:translateY(-2px) scale(1.12);}
+
+/* ---------- popups ---------- */
+.pop{position:fixed;inset:0;background:rgba(10,14,34,.8);z-index:80;display:none;align-items:center;justify-content:center;padding:22px;}
+.pop.on{display:flex;animation:fade .2s;}
+.sheet{background:linear-gradient(170deg,#1b2246,#28315f);border:1px solid rgba(242,193,78,.4);border-radius:22px;padding:24px 20px;max-width:360px;width:100%;text-align:center;}
+.sheet .pi{font-size:46px;}
+.sheet h3{font-family:'Hand';font-size:28px;color:var(--gold);margin-top:4px;}
+.sheet .md{font-family:'Hand';font-size:22px;color:#fff;margin:10px 4px;line-height:1.2;}
+.sheet .mn{color:#cdd3ef;font-size:14px;line-height:1.5;}
+.sheet input{font-family:'Hand';font-size:22px;text-align:center;margin-top:16px;width:100%;padding:12px;border-radius:14px;
+  border:2px solid rgba(242,193,78,.4);background:rgba(255,255,255,.07);color:#fff;}
+
+/* ---------- gate ---------- */
 .gate{position:fixed;inset:0;background:linear-gradient(170deg,#141a38,#232c57 70%,#2d376b);z-index:100;
   display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;text-align:center;}
-.gate .lk{font-size:60px;}
-.gate h2{font-family:'Hand';font-size:36px;color:var(--gold);margin-top:6px;}
+.gate .lk{font-size:58px;}
+.gate h2{font-family:'Hand';font-size:34px;color:var(--gold);margin-top:6px;}
 .gate p{color:#cdd3ef;font-size:15px;max-width:340px;margin-top:10px;line-height:1.55;}
-.gate input{font-family:'Hand';font-size:24px;text-align:center;letter-spacing:.14em;text-transform:uppercase;
-  margin-top:20px;width:100%;max-width:300px;padding:14px;border-radius:16px;border:2px solid rgba(242,193,78,.4);
+.gate input{font-family:'Hand';font-size:22px;text-align:center;letter-spacing:.12em;text-transform:uppercase;
+  margin-top:18px;width:100%;max-width:320px;padding:14px;border-radius:16px;border:2px solid rgba(242,193,78,.4);
   background:rgba(255,255,255,.07);color:#fff;}
-.gate input::placeholder{color:#6b7299;letter-spacing:.1em;}
-.gate .err{color:var(--coral);font-family:'Hand';font-size:17px;margin-top:10px;min-height:20px;}
-.gate small{color:#8a93c0;font-size:12.5px;margin-top:16px;max-width:320px;line-height:1.5;}
-.confetti{position:fixed;top:-40px;font-size:26px;pointer-events:none;z-index:50;animation:fall linear forwards;}
+.gate input::placeholder{color:#6b7299;letter-spacing:.08em;}
+.gate .err{color:var(--coral);font-family:'Hand';font-size:16px;margin-top:10px;min-height:20px;}
+.gate small{color:#8a93c0;font-size:12.5px;margin-top:16px;max-width:330px;line-height:1.5;}
+.foot{text-align:center;margin-top:22px;color:#8a93c0;font-size:13px;}
+.foot a{color:var(--gold);text-decoration:none;font-family:'Hand';font-size:17px;}
+.confetti{position:fixed;top:-40px;font-size:26px;pointer-events:none;z-index:70;animation:fall linear forwards;}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.9;}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition:none !important;}}
 </style>
 </head>
 <body>
 
-<!-- LOCK SCREEN (buyers only) -->
+<!-- ===================== LOCK SCREEN ===================== -->
 <div class="gate" id="gate" style="display:none">
   <div class="lk">🏮</div>
-  <h2>Little Lanterns · Play Along</h2>
-  <p>This is the digital part of your Ramadan Activity Pack. Pop in the unlock code from the <b>Play Along</b> page of your pack to come in.</p>
-  <input id="gateCode" placeholder="your code" autocomplete="off" autocapitalize="characters">
+  <h2>Little Lanterns</h2>
+  <p>Enter the <b>unlock key</b> from your purchase to open the game. You'll find it on your Gumroad download page and in your receipt email.</p>
+  <input id="gateCode" placeholder="your unlock key" autocomplete="off" autocapitalize="characters">
   <div class="err" id="gateErr"></div>
-  <button class="btn" id="gateBtn" style="max-width:300px;width:100%;">Unlock the game 🌙</button>
-  <small>Don't have the pack yet? Get it at little-lanterns-tnxx.netlify.app — your code comes inside it.</small>
+  <button class="btn" id="gateBtn" style="max-width:320px;width:100%;">Unlock the game 🌙</button>
+  <small>Your key locks the game to this one device. Don't have it yet? Get Little Lanterns at little-lanterns-tnxx.netlify.app 🌙</small>
+</div>
+
+<!-- ===================== NAME POP ===================== -->
+<div class="pop" id="namePop">
+  <div class="sheet">
+    <div class="pi">🌙</div>
+    <h3>Assalamu alaikum!</h3>
+    <div class="mn">What should we call you? We'll pop your name on your Ramadan certificate at the end.</div>
+    <input id="nameIn" placeholder="your first name" maxlength="18" autocomplete="off">
+    <button class="btn" id="nameSave">That's me! ✨</button>
+    <button class="btn ghost" id="nameSkip">Skip for now</button>
+  </div>
+</div>
+
+<!-- ===================== MISSION POP ===================== -->
+<div class="pop" id="missionPop">
+  <div class="sheet">
+    <div class="pi" id="mpIco">🏮</div>
+    <h3 id="mpDay">Day 1</h3>
+    <div class="md" id="mpDeed"></div>
+    <div class="mn" id="mpNote"></div>
+    <button class="btn" id="mpLight">Light this lantern ⭐</button>
+    <button class="btn ghost" id="mpHear">🔊 Read it to me</button>
+    <button class="btn ghost" id="mpClose">Close</button>
+  </div>
 </div>
 
 <div class="wrap">
   <div class="top">
     <div class="brand">✦ Little Lanterns</div>
-    <h1>Play Along 🌙</h1>
-    <p>Your little daily Ramadan companion</p>
+    <h1>The Ramadan Game 🌙</h1>
+    <div class="greet" id="greet">Assalamu alaikum! 🌙</div>
     <div class="ages" id="ages">
-      <div class="agelbl">How old is your little one? 🌙</div>
-      <div class="age" data-age="little">🐣 Ages 4–6</div>
-      <div class="age" data-age="mid">⭐ Ages 7–9</div>
-      <div class="age" data-age="big">🏆 Ages 10–11</div>
+      <div class="agelbl">Who's playing?</div>
+      <div class="age" data-age="little">🐣 4–6</div>
+      <div class="age" data-age="mid">⭐ 7–9</div>
+      <div class="age" data-age="big">🏆 10–11</div>
     </div>
   </div>
 
-  <div class="tabs">
-    <div class="tab on" data-t="spin">🎡 Good Deed</div>
-    <div class="tab" data-t="dua">🤲 Dua</div>
-    <div class="tab" data-t="match">🧩 Match</div>
+  <!-- ============ JOURNEY ============ -->
+  <div class="view on" id="vJourney">
+    <div class="card">
+      <div class="jhead">
+        <div class="lantbig">🏮</div>
+        <div class="eyebrow">Your 30-Day Ramadan Journey</div>
+        <div class="sub">Do one good deed a day — light a lantern each time 🌙</div>
+        <div class="prog">You've lit <b id="litN">0</b> of 30 lanterns</div>
+        <div class="pbar"><i id="litFill"></i></div>
+      </div>
+      <div class="board" id="board"></div>
+    </div>
   </div>
 
-  <!-- SPINNER -->
-  <div class="view on card" id="spin">
-    <div class="spinwrap">
-      <div class="eyebrow">Today's good deed</div>
-      <div class="deed" id="deed"><span><span class="ico">🎡</span>Tap the button for your good deed!</span></div>
-      <button class="btn" id="spinBtn">Spin my good deed ✨</button>
-      <button class="btn ghost" id="hearBtn" style="display:none">🔊 Hear it</button>
-      <button class="btn ghost" id="didBtn" style="display:none">I did it! +1 star ⭐</button>
-      <div class="doneline" id="doneLine">⭐ Now go colour today's star in your <b>30 Good Deeds Tracker</b> in the pack!</div>
-      <div class="stars">You've earned <b id="starN">0</b> stars this month ⭐
-        <div class="starbar"><i id="starFill"></i></div>
+  <!-- ============ GAMES ============ -->
+  <div class="view" id="vGames">
+    <!-- menu -->
+    <div class="gpanel on" id="gMenu">
+      <div class="eyebrow">Pick a game 🎮</div>
+      <div class="gmenu" style="margin-top:14px">
+        <div class="gtile" data-g="spin"><div class="gi">🎡</div><div class="gn">Good Deed Spin</div><div class="gd">Spin a kind deed to do today</div></div>
+        <div class="gtile" data-g="match"><div class="gi">🧩</div><div class="gn">Memory Match</div><div class="gd">Match the Ramadan pairs</div></div>
+        <div class="gtile" data-g="names"><div class="gi">🤍</div><div class="gn">Allah's Names</div><div class="gd">Match the name to its meaning</div></div>
+        <div class="gtile" data-g="quiz"><div class="gi">❓</div><div class="gn">Ramadan Quiz</div><div class="gd">Fun questions, no wrong vibes</div></div>
+        <div class="gtile" data-g="plate"><div class="gi">🍽️</div><div class="gn">Build Your Iftar</div><div class="gd">Make your dream iftar plate</div></div>
+      </div>
+    </div>
+
+    <!-- spinner -->
+    <div class="gpanel" id="gSpin">
+      <button class="back" data-bk>← Games</button>
+      <div class="card">
+        <div class="eyebrow">Today's good deed</div>
+        <div class="deed" id="deed"><span><span class="ico">🎡</span>Tap to spin your good deed!</span></div>
+        <button class="btn" id="spinBtn">Spin my good deed ✨</button>
+        <button class="btn ghost" id="hearBtn" style="display:none">🔊 Hear it</button>
+        <button class="btn ghost" id="didBtn" style="display:none">I did it! +1 star ⭐</button>
+        <div class="doneline" id="doneLine">⭐ Mashallah! One step closer — go light today's lantern on your Journey!</div>
+        <div class="stars">You've earned <b id="starN">0</b> good-deed stars ⭐</div>
+      </div>
+    </div>
+
+    <!-- memory -->
+    <div class="gpanel" id="gMatch">
+      <button class="back" data-bk>← Games</button>
+      <div class="card">
+        <div class="mstat"><span>Moves: <b id="moves">0</b></span><span>Pairs: <b id="pairs">0</b>/<b id="pTot">6</b></span></div>
+        <div class="grid" id="mgrid"></div>
+        <button class="btn ghost" id="newGame" style="margin-top:16px">New game 🔄</button>
+      </div>
+    </div>
+
+    <!-- names -->
+    <div class="gpanel" id="gNames">
+      <button class="back" data-bk>← Games</button>
+      <div class="card">
+        <div class="eyebrow">Allah's Beautiful Names 🤍</div>
+        <div class="sub" id="nSub">Tap a name, then tap its meaning</div>
+        <div class="ncols" id="ncols"></div>
+        <button class="btn ghost" id="newNames" style="margin-top:16px">New round 🔄</button>
+      </div>
+    </div>
+
+    <!-- quiz -->
+    <div class="gpanel" id="gQuiz">
+      <button class="back" data-bk>← Games</button>
+      <div class="card">
+        <div class="qprog" id="qProg"></div>
+        <div class="qq" id="qQ"></div>
+        <div class="qa" id="qA"></div>
+        <div class="qfb" id="qFb"></div>
+      </div>
+    </div>
+
+    <!-- plate -->
+    <div class="gpanel" id="gPlate">
+      <button class="back" data-bk>← Games</button>
+      <div class="card">
+        <div class="eyebrow">Build your iftar plate 🍽️</div>
+        <div class="sub">Tap the food to add it. Sunnah tip: start with a date & water 🌴💧</div>
+        <div class="plate" id="plate"></div>
+        <div class="tray" id="tray"></div>
+        <button class="btn" id="plateBless">Bismillah — enjoy! 🤲</button>
+        <button class="btn ghost" id="plateClear">Clear the plate 🔄</button>
       </div>
     </div>
   </div>
 
-  <!-- DUA OF THE DAY -->
-  <div class="view card" id="dua">
-    <div class="dua" id="duaBody"></div>
-    <button class="btn ghost" id="duaHear" style="margin-top:16px">🔊 Hear the meaning</button>
-    <button class="btn ghost" id="duaNext">Another dua 🔄</button>
-    <div class="packlink">These are the same duas on your <b>Little Dua Cards</b> page — cut them out and stick them up! 🌙</div>
+  <!-- ============ DUAS ============ -->
+  <div class="view" id="vDuas">
+    <div class="card">
+      <div class="dua" id="duaBody"></div>
+      <div class="learnrow">
+        <button class="btn ghost" id="duaHear">🔊 Hear it</button>
+        <button class="btn ghost" id="duaLearn">I learned it ✓</button>
+      </div>
+      <button class="btn" id="duaNext">Next dua 🔄</button>
+      <div class="learned">Duas learned: <b id="duaLN">0</b> / <b id="duaLT">6</b> 🌙</div>
+    </div>
   </div>
 
-  <!-- MEMORY MATCH -->
-  <div class="view card" id="match">
-    <div class="mstat"><span>Moves: <b id="moves">0</b></span><span>Pairs: <b id="pairs">0</b>/<b id="pTot">6</b></span></div>
-    <div class="grid" id="mgrid"></div>
-    <button class="btn ghost" id="newGame" style="margin-top:16px">New game 🔄</button>
+  <!-- ============ REWARDS ============ -->
+  <div class="view" id="vRewards">
+    <div class="card">
+      <div class="eyebrow">Your rewards ⭐</div>
+      <div class="prog" style="text-align:center" id="rwLine">You've collected <b>0</b> stars</div>
+      <div class="badges" id="badges"></div>
+      <div id="certWrap"></div>
+    </div>
   </div>
 
   <div class="foot">
-    Part of the <b>Little Lanterns Ramadan Activity Pack</b><br>
-    <a href="/">Get the full pack 🌙</a> · @littlelanternsau
+    Little Lanterns · The Ramadan Game 🌙<br>
+    <a href="/">About the pack</a> · @littlelanternsau
   </div>
 </div>
 
+<!-- ===================== bottom nav ===================== -->
+<div class="nav" id="nav">
+  <button data-v="vJourney" class="on"><span class="ni">🏮</span>Journey</button>
+  <button data-v="vGames"><span class="ni">🎮</span>Games</button>
+  <button data-v="vDuas"><span class="ni">🤲</span>Duas</button>
+  <button data-v="vRewards"><span class="ni">⭐</span>Rewards</button>
+</div>
+
 <script>
-// ---------- unlock gate (buyers only) ----------
+/* ========================================================= helpers */
+function $(id){return document.getElementById(id);}
+function LS(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
+function LSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function jget(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function buzz(ms){if(navigator.vibrate)try{navigator.vibrate(ms);}catch(e){}}
+function speak(t){try{if(!('speechSynthesis'in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.95;u.pitch=1.05;speechSynthesis.speak(u);}catch(e){}}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function confetti(){var e=['🌙','⭐','✨','💛','🏮'];for(var i=0;i<28;i++){(function(i){var s=document.createElement('div');s.className='confetti';s.textContent=e[i%e.length];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*2)+'s';s.style.animationDelay=(Math.random()*.4)+'s';s.style.fontSize=(18+Math.random()*22)+'px';document.body.appendChild(s);setTimeout(function(){s.remove();},4600);})(i);}}
+
+/* ========================================================= LICENSE GATE */
 (function(){
-  var CODE='LANTERN2027';
+  var MASTER='LANTERN2027'; // backup/demo master key
+  var LICENSE_URL='https://ymuwuhvqqftgpxwhzoub.supabase.co/functions/v1/ll-license';
+  var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InltdXd1aHZxcWZ0Z3B4d2h6b3ViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NjUyMzgsImV4cCI6MjA5OTI0MTIzOH0.sOkWQpulWj_ZSqMNSV7YP55T70UFSm2mP5e5xapQyQo';
   var norm=function(s){return (s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');};
-  var gate=document.getElementById('gate');
-  function open(){ gate.style.display='none'; document.body.style.overflow=''; }
-  function unlock(){ try{localStorage.setItem('ll_play_unlocked','1');}catch(e){} open(); }
-  var already=false; try{ already=localStorage.getItem('ll_play_unlocked')==='1'; }catch(e){}
-  var qp=new URLSearchParams(location.search);
-  var key=norm(qp.get('key')||qp.get('code')||'');
-  if(already){ open(); }
-  else if(key===norm(CODE)){ unlock(); try{history.replaceState({},'',location.pathname);}catch(e){} }
-  else { gate.style.display='flex'; document.body.style.overflow='hidden'; }
-  function tryCode(){
-    var v=norm(document.getElementById('gateCode').value);
-    if(v===norm(CODE)){ document.getElementById('gateErr').textContent=''; unlock(); }
-    else { document.getElementById('gateErr').textContent="That code didn't match — check your pack 🌙"; }
+  var gate=$('gate'),errEl=$('gateErr'),btn=$('gateBtn');
+  function device(){var d=LS('ll_play_device','');if(!d){d='lld_'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);LSet('ll_play_device',d);}return d;}
+  function open(){gate.style.display='none';document.body.style.overflow='';if(window.__llStart)window.__llStart();else window.__llPending=true;}
+  function unlock(key){LSet('ll_play_unlocked','1');if(key)LSet('ll_play_key',key);open();}
+  function already(){return LS('ll_play_unlocked','')==='1';}
+
+  function claim(rawKey,cb){
+    var key=norm(rawKey);
+    if(!key){cb({ok:false,msg:'Pop in your unlock key 🌙'});return;}
+    if(key===norm(MASTER)){cb({ok:true});return;} // master/demo
+    btn.disabled=true;btn.textContent='Checking…';
+    fetch(LICENSE_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':ANON,'Authorization':'Bearer '+ANON},
+      body:JSON.stringify({action:'claim',key:rawKey.trim(),device:device()})})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        btn.disabled=false;btn.textContent='Unlock the game 🌙';
+        if(d&&d.ok){cb({ok:true,key:rawKey.trim()});}
+        else{
+          var m="That key didn't match — check your Gumroad receipt 🌙";
+          if(d&&d.reason==='inuse')m="This key is already open on another device. If that was your old phone, DM @littlelanternsau and we'll free it up.";
+          else if(d&&d.reason==='refunded')m="This purchase was refunded, so the key is no longer active.";
+          cb({ok:false,msg:m});
+        }
+      })
+      .catch(function(){btn.disabled=false;btn.textContent='Unlock the game 🌙';cb({ok:false,msg:"Couldn't reach the server — check your internet and try again 🌙"});});
   }
-  document.getElementById('gateBtn').onclick=tryCode;
-  document.getElementById('gateCode').addEventListener('keydown',function(e){ if(e.key==='Enter') tryCode(); });
+  function tryInput(){var v=$('gateCode').value;errEl.textContent='';claim(v,function(res){if(res.ok)unlock(res.key);else errEl.textContent=res.msg;});}
+
+  // boot
+  if(already()){open();}
+  else{
+    var qp=new URLSearchParams(location.search);
+    var k=qp.get('key')||qp.get('code')||'';
+    if(k){ gate.style.display='flex';document.body.style.overflow='hidden';
+      claim(k,function(res){if(res.ok){try{history.replaceState({},'',location.pathname);}catch(e){}unlock(res.key);}else{errEl.textContent=res.msg;}});
+    } else { gate.style.display='flex';document.body.style.overflow='hidden'; }
+  }
+  btn.onclick=tryInput;
+  $('gateCode').addEventListener('keydown',function(e){if(e.key==='Enter')tryInput();});
 })();
 
-// ---------- tabs ----------
-document.querySelectorAll('.tab').forEach(function(t){
-  t.onclick=function(){
-    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
-    document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
-    t.classList.add('on');
-    document.getElementById(t.dataset.t).classList.add('on');
-  };
-});
+/* ========================================================= GAME STATE */
+var BAND=LS('ll_play_age','mid');            // little | mid | big
+var STARS=+(LS('ll_play_stars','0')||0);
+var DAYS=jget('ll_play_days',[]);            // lit lantern day numbers
+var FLAGS=jget('ll_play_flags',{});          // quizAce, matchWin, namesWin
+var DUASL=jget('ll_play_duas',[]);           // learned dua indices
+var NAME=LS('ll_play_name','');
 
-// ---------- confetti ----------
-function confetti(){
-  var e=['🌙','⭐','✨','💛','🏮'];
-  for(var i=0;i<26;i++){(function(i){
-    var s=document.createElement('div');s.className='confetti';
-    s.textContent=e[i%e.length];
-    s.style.left=Math.random()*100+'vw';
-    s.style.animationDuration=(2+Math.random()*2)+'s';
-    s.style.animationDelay=(Math.random()*.4)+'s';
-    s.style.fontSize=(18+Math.random()*22)+'px';
-    document.body.appendChild(s);
-    setTimeout(function(){s.remove();},4500);
-  })(i);}
-}
-function buzz(ms){ if(navigator.vibrate) navigator.vibrate(ms); }
+function saveDays(){jset('ll_play_days',DAYS);}
+function addStar(n){STARS+=(n||1);LSet('ll_play_stars',STARS);paintStars();}
+function hasDay(d){return DAYS.indexOf(d)>-1;}
 
-// ---------- age band ----------
-var BAND=localStorage.getItem('ll_play_age')||'mid';   // little | mid | big
-function matchPairs(){ return BAND==='little'?3:BAND==='big'?8:6; }
-
-// ---------- good deed spinner ----------
-// Simple, concrete deeds (few words) for ages 4–6
-var DEEDS_SIMPLE=[
- ['😊',"Give someone a big smile"],
- ['👋',"Say salaam to someone"],
- ['🤗',"Give mum or dad a hug"],
- ['🤲',"Say Bismillah before you eat"],
- ['🌟',"Say Alhamdulillah"],
- ['🍪',"Share your snack"],
- ['🧸',"Put your toys away"],
- ['💛',"Say thank you"],
- ['📖',"Listen to a page of Qur'an"],
- ['🌙',"Make a little dua"],
- ['🧹',"Help tidy up one thing"],
- ['🫶',"Say sorry if you were unkind"]
+/* ========================================================= CONTENT */
+var MISSIONS=[
+ ['🌙',"Make a dua for someone you love.","Ramadan Mubarak — your journey begins! 🌙"],
+ ['😊',"Say salaam with a big smile to everyone at home.",""],
+ ['🤲',"Say Bismillah before every meal today.",""],
+ ['🍽️',"Help set the table for iftar.",""],
+ ['💧',"Pour someone a glass of water.",""],
+ ['📖',"Read or listen to one page of the Qur'an.",""],
+ ['🧹',"Tidy up one thing without being asked.",""],
+ ['💛',"Say thank you to your mum and dad.",""],
+ ['🍪',"Share your snack with someone.",""],
+ ['🤝',"Say sorry if you upset someone today.",""],
+ ['🧒',"Help a younger child with something.",""],
+ ['♻️',"Pick up 3 pieces of rubbish you see.",""],
+ ['🌟',"Say Alhamdulillah three times today.",""],
+ ['🛍️',"Help carry the shopping.",""],
+ ['🪴',"Feed a pet or water a plant.","You're halfway — mashallah! 🏮"],
+ ['👋',"Greet a neighbour or relative kindly.",""],
+ ['🤍',"Forgive someone and let it go.",""],
+ ['📿',"Learn one new dua by heart.",""],
+ ['🙂',"Give someone a kind compliment.",""],
+ ['🧕',"Help an older person with a small task.",""],
+ ['🕌',"Say one of Allah's names and its meaning.",""],
+ ['🥣',"Give some food to someone who is hungry.",""],
+ ['😴',"Say your sleeping dua tonight.",""],
+ ['📚',"Teach someone something you learned.",""],
+ ['🤗',"Give three big hugs today.",""],
+ ['🌸',"Do a secret good deed no one sees.",""],
+ ['💭',"Think of 3 things you're grateful for.",""],
+ ['🎁',"Make or give a little gift to family.","Eid is nearly here! 🎉"],
+ ['🧎',"Try your very best with your salah today.",""],
+ ['🏆',"Thank Allah for a beautiful Ramadan.","You did it — Eid Mubarak! 🌙🎉"]
 ];
-// Richer deeds for ages 7+
-var DEEDS=[
- ['😊',"Say salaam to someone with a big smile"],
- ['🍽️',"Help set the table for iftar"],
- ['💧',"Pour someone a glass of water"],
- ['🤲',"Say Bismillah before you eat"],
- ['🧹',"Tidy up one thing without being asked"],
- ['💛',"Say thank you to your mum or dad"],
- ['🍪',"Share your snack with someone"],
- ['📖',"Read (or listen to) one page of Qur'an"],
- ['🤝',"Say sorry if you upset someone today"],
- ['🌙',"Make a dua for someone you love"],
- ['🧒',"Help a younger kid with something"],
- ['♻️',"Pick up 3 pieces of rubbish"],
- ['🎁',"Give a little treat to a brother or sister"],
- ['🌟',"Say Alhamdulillah three times"],
- ['🛍️',"Help carry the shopping"],
- ['🪴',"Feed a pet or water a plant"],
- ['👟',"Put your shoes away neatly"],
- ['💬',"Give someone a kind compliment"]
-];
-function deedPool(){ return BAND==='little'?DEEDS_SIMPLE:DEEDS; }
-function speak(t){ try{ if(!('speechSynthesis'in window))return; speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(t); u.rate=.95; u.pitch=1.05; speechSynthesis.speak(u); }catch(e){} }
-var deedEl=document.getElementById('deed'),
-    spinBtn=document.getElementById('spinBtn'),
-    hearBtn=document.getElementById('hearBtn'),
-    didBtn=document.getElementById('didBtn'),
-    starN=document.getElementById('starN'),
-    starFill=document.getElementById('starFill');
-var stars=+(localStorage.getItem('ll_play_stars')||0);
-var claimed=false, curDeed='';
-hearBtn.onclick=function(){ if(curDeed) speak(curDeed); };
-function paintStars(){ starN.textContent=stars; starFill.style.width=Math.min(100,(stars/30)*100)+'%'; }
-paintStars();
-function showDeed(d){ deedEl.innerHTML='<span><span class="ico">'+d[0]+'</span>'+d[1]+'</span>'; }
-spinBtn.onclick=function(){
-  buzz(20);
-  var pool=deedPool();
-  var ticks=0, max=16+Math.floor(Math.random()*6);
-  deedEl.classList.add('spinning'); spinBtn.disabled=true;
-  didBtn.style.display='none'; hearBtn.style.display='none'; claimed=false;
-  var iv=setInterval(function(){
-    showDeed(pool[Math.floor(Math.random()*pool.length)]);
-    ticks++;
-    if(ticks>=max){
-      clearInterval(iv);
-      var final=pool[Math.floor(Math.random()*pool.length)];
-      showDeed(final); curDeed=final[1];
-      deedEl.classList.remove('spinning');
-      spinBtn.disabled=false; spinBtn.textContent='Spin again 🔄';
-      didBtn.style.display='block'; hearBtn.style.display='block';
-      document.getElementById('doneLine').style.display='none'; buzz([30,40,30]);
-      if(BAND==='little') speak(curDeed);   // read it out for the littlest ones
-    }
-  },70);
-};
-didBtn.onclick=function(){
-  if(claimed) return; claimed=true;
-  stars++; localStorage.setItem('ll_play_stars',stars); paintStars();
-  confetti(); buzz(60); didBtn.style.display='none';
-  document.getElementById('doneLine').style.display='block';  // nudge back to the printed pack
-};
 
-// ---------- dua of the day ----------
+var DEEDS_SIMPLE=[['😊',"Give someone a big smile"],['👋',"Say salaam to someone"],['🤗',"Give mum or dad a hug"],['🤲',"Say Bismillah before you eat"],['🌟',"Say Alhamdulillah"],['🍪',"Share your snack"],['🧸',"Put your toys away"],['💛',"Say thank you"],['📖',"Listen to a page of Qur'an"],['🌙',"Make a little dua"],['🧹',"Help tidy one thing"],['🫶',"Say sorry if you were unkind"]];
+var DEEDS=[['😊',"Say salaam with a big smile"],['🍽️',"Help set the table for iftar"],['💧',"Pour someone a glass of water"],['🤲',"Say Bismillah before you eat"],['🧹',"Tidy one thing without being asked"],['💛',"Say thank you to your parents"],['🍪',"Share your snack with someone"],['📖',"Read or listen to a page of Qur'an"],['🤝',"Say sorry if you upset someone"],['🌙',"Make a dua for someone you love"],['🧒',"Help a younger kid"],['♻️',"Pick up 3 pieces of rubbish"],['🎁',"Give a treat to a sibling"],['🌟',"Say Alhamdulillah three times"],['🛍️',"Help carry the shopping"],['🪴',"Feed a pet or water a plant"],['👟',"Put your shoes away neatly"],['💬',"Give a kind compliment"]];
+function deedPool(){return BAND==='little'?DEEDS_SIMPLE:DEEDS;}
+
 var DUAS=[
  ["Before I eat","بِسْمِ اللَّهِ","Bismillah","In the name of Allah."],
  ["When I open my fast","اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ","Allahumma laka sumtu wa 'ala rizqika aftartu","O Allah, for You I fasted, and with Your food I open my fast."],
@@ -299,81 +475,276 @@ var DUAS=[
  ["To thank Allah","الْحَمْدُ لِلَّهِ","Alhamdulillah","All praise belongs to Allah."],
  ["When I wake up","الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا","Alhamdulillahil-lathee ahyana","All praise to Allah, who gave me life today."]
 ];
-var duaBody=document.getElementById('duaBody');
-var duaIx=(new Date().getDate())%DUAS.length;
-function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
-function paintDua(){ var d=DUAS[duaIx];
-  duaBody.innerHTML='<div class="tag">'+esc(d[0])+'</div><div class="ar">'+esc(d[1])+'</div><div class="tl">'+esc(d[2])+'</div><div class="en">“'+esc(d[3])+'”</div>';
-}
-document.getElementById('duaNext').onclick=function(){ duaIx=(duaIx+1)%DUAS.length; paintDua(); buzz(15); };
-document.getElementById('duaHear').onclick=function(){ var d=DUAS[duaIx]; speak(d[2]+'. '+d[3]); };
-paintDua();
 
-// ---------- memory match ----------
+var NAMES=[['Ar-Rahman','The Most Kind'],['Ar-Raheem','The Most Merciful'],['Al-Malik','The King'],['As-Salam','The Giver of Peace'],['Al-Khaliq','The Creator'],['Al-Wadud','The Most Loving'],['Al-Ghafur','The Forgiving'],['As-Samiʿ','The All-Hearing'],['Al-Basir','The All-Seeing'],['Al-Kareem','The Most Generous'],['Al-Hafiz','The Protector'],['Ar-Razzaq','The Provider']];
+
+var QUIZ=[
+ ["Which special month do Muslims fast in?",["Ramadan","Shawwal","Rajab"],0,['little','mid','big']],
+ ["What do we call opening our fast at sunset?",["Iftar","Suhoor","Lunch"],0,['little','mid','big']],
+ ["What do many people open their fast with?",["A date","A lolly","A burger"],0,['little','mid','big']],
+ ["What comes right after Ramadan?",["Eid","Hajj","School camp"],0,['little','mid','big']],
+ ["The holy book Muslims read is the…?",["Qur'an","Diary","Atlas"],0,['little','mid','big']],
+ ["What do we say before we eat?",["Bismillah","See ya","Hurry up"],0,['little','mid','big']],
+ ["Being kind and sharing earns us…?",["Good deeds","Nothing","Homework"],0,['little','mid','big']],
+ ["What do we call the meal before dawn?",["Suhoor","Iftar","Dessert"],0,['mid','big']],
+ ["How many daily prayers do Muslims have?",["Five","Two","Ten"],0,['mid','big']],
+ ["Fasting means no food or drink from…?",["Dawn to sunset","All week","Only lunch"],0,['mid','big']],
+ ["Giving to people in need is called…?",["Sadaqah (charity)","Shopping","Napping"],0,['big']],
+ ["In Ramadan the Qur'an was first…?",["Revealed","Printed","Hidden"],0,['big']]
+];
+var FOODS=['🌴','💧','🍲','🍚','🍗','🥗','🍉','🥟','🥛','🍞','🍇','🫒'];
+
+/* ========================================================= NAV */
+var views=['vJourney','vGames','vDuas','vRewards'];
+function go(v){
+  views.forEach(function(x){$(x).classList.toggle('on',x===v);});
+  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);});
+  if(v==='vRewards')paintRewards();
+  if(v==='vGames')showGame(null);
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('#nav button').forEach(function(b){b.onclick=function(){go(b.dataset.v);buzz(12);};});
+
+/* ========================================================= GAMES sub-nav */
+var panels={spin:'gSpin',match:'gMatch',names:'gNames',quiz:'gQuiz',plate:'gPlate'};
+function showGame(g){
+  $('gMenu').classList.toggle('on',!g);
+  for(var k in panels){$(panels[k]).classList.toggle('on',g===k);}
+  if(g==='match')newGame();
+  if(g==='names')newNames();
+  if(g==='quiz')startQuiz();
+  if(g==='plate')clearPlate();
+}
+document.querySelectorAll('.gtile').forEach(function(t){t.onclick=function(){showGame(t.dataset.g);buzz(14);};});
+document.querySelectorAll('[data-bk]').forEach(function(b){b.onclick=function(){showGame(null);};});
+
+/* ========================================================= JOURNEY */
+function paintJourney(){
+  var b=$('board');b.innerHTML='';
+  var todayIdx=DAYS.length; // next unlit day = "today" hint
+  for(var i=1;i<=30;i++){(function(i){
+    var lit=hasDay(i);
+    var el=document.createElement('div');
+    el.className='lant'+(lit?' lit':'')+((!lit&&i===todayIdx+1)?' today':'');
+    el.innerHTML='<div class="ic">'+(lit?'🏮':'🏮')+'</div><div class="d">'+i+'</div>';
+    el.onclick=function(){openMission(i);};
+    b.appendChild(el);
+  })(i);}
+  $('litN').textContent=DAYS.length;
+  $('litFill').style.width=(DAYS.length/30*100)+'%';
+}
+var mpDay=1;
+function openMission(d){
+  mpDay=d;var m=MISSIONS[d-1];
+  $('mpIco').textContent=m[0];
+  $('mpDay').textContent='Day '+d;
+  $('mpDeed').textContent=m[1];
+  $('mpNote').textContent=m[2]||'';
+  var lit=hasDay(d);
+  var bt=$('mpLight');
+  bt.disabled=lit;bt.textContent=lit?'Lit ✓':'Light this lantern ⭐';
+  $('missionPop').classList.add('on');
+}
+$('mpClose').onclick=function(){$('missionPop').classList.remove('on');};
+$('mpHear').onclick=function(){speak(MISSIONS[mpDay-1][1]);};
+$('mpLight').onclick=function(){
+  if(hasDay(mpDay))return;
+  DAYS.push(mpDay);saveDays();addStar(1);
+  confetti();buzz([40,50,60]);
+  paintJourney();
+  $('mpLight').disabled=true;$('mpLight').textContent='Lit ✓';
+  checkBadges();
+  if(DAYS.length===30){setTimeout(function(){$('missionPop').classList.remove('on');go('vRewards');},900);}
+};
+
+/* ========================================================= SPINNER */
+var deedEl=$('deed'),spinBtn=$('spinBtn'),hearBtn=$('hearBtn'),didBtn=$('didBtn');
+var curDeed='',claimed=false;
+function paintStars(){var a=$('starN');if(a)a.textContent=STARS;}
+hearBtn.onclick=function(){if(curDeed)speak(curDeed);};
+function showDeed(d){deedEl.innerHTML='<span><span class="ico">'+d[0]+'</span>'+d[1]+'</span>';}
+spinBtn.onclick=function(){
+  buzz(20);var pool=deedPool();var ticks=0,max=16+Math.floor(Math.random()*6);
+  deedEl.classList.add('spinning');spinBtn.disabled=true;didBtn.style.display='none';hearBtn.style.display='none';claimed=false;
+  var iv=setInterval(function(){
+    showDeed(pool[Math.floor(Math.random()*pool.length)]);ticks++;
+    if(ticks>=max){clearInterval(iv);var f=pool[Math.floor(Math.random()*pool.length)];showDeed(f);curDeed=f[1];
+      deedEl.classList.remove('spinning');spinBtn.disabled=false;spinBtn.textContent='Spin again 🔄';
+      didBtn.style.display='block';hearBtn.style.display='block';$('doneLine').style.display='none';buzz([30,40,30]);
+      if(BAND==='little')speak(curDeed);}
+  },70);
+};
+didBtn.onclick=function(){if(claimed)return;claimed=true;addStar(1);confetti();buzz(60);didBtn.style.display='none';$('doneLine').style.display='block';checkBadges();};
+
+/* ========================================================= MEMORY MATCH */
 var ICONS=['🌙','🕌','🏮','⭐','📖','🤲','🧕','🕋'];
-var mgrid=document.getElementById('mgrid'),
-    movesEl=document.getElementById('moves'),
-    pairsEl=document.getElementById('pairs'),
-    pTotEl=document.getElementById('pTot');
-var first=null,lock=false,moves=0,pairs=0;
-function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var mgrid=$('mgrid'),first=null,lock=false,moves=0,pairs=0;
+function matchPairs(){return BAND==='little'?3:BAND==='big'?8:6;}
 function newGame(){
-  mgrid.innerHTML=''; first=null; lock=false; moves=0; pairs=0;
-  movesEl.textContent=0; pairsEl.textContent=0;
-  var n=matchPairs(); pTotEl.textContent=n;
-  mgrid.style.gridTemplateColumns='repeat('+(BAND==='little'?3:4)+',1fr)';
-  var set=ICONS.slice(0,n);
-  var deck=shuffle(set.concat(set.slice()));
-  deck.forEach(function(ic){
-    var c=document.createElement('div'); c.className='mc';
-    c.innerHTML='<span class="f">'+ic+'</span>'; c.dataset.ic=ic;
-    c.onclick=function(){ flip(c); };
-    mgrid.appendChild(c);
-  });
+  mgrid.innerHTML='';first=null;lock=false;moves=0;pairs=0;$('moves').textContent=0;$('pairs').textContent=0;
+  var n=matchPairs();$('pTot').textContent=n;mgrid.style.gridTemplateColumns='repeat('+(BAND==='little'?3:4)+',1fr)';
+  var set=ICONS.slice(0,n),deck=shuffle(set.concat(set.slice()));
+  deck.forEach(function(ic){var c=document.createElement('div');c.className='mc';c.innerHTML='<span class="f">'+ic+'</span>';c.dataset.ic=ic;c.onclick=function(){flip(c);};mgrid.appendChild(c);});
 }
 function flip(c){
   if(lock||c.classList.contains('up')||c.classList.contains('done'))return;
-  c.classList.add('up'); buzz(15);
-  if(!first){ first=c; return; }
-  moves++; movesEl.textContent=moves; lock=true;
-  if(first.dataset.ic===c.dataset.ic){
-    setTimeout(function(){
-      first.classList.add('done'); c.classList.add('done');
-      first=null; lock=false; pairs++; pairsEl.textContent=pairs; buzz(40);
-      if(pairs===matchPairs()){ win(); }
-    },420);
+  c.classList.add('up');buzz(15);
+  if(!first){first=c;return;}
+  moves++;$('moves').textContent=moves;lock=true;
+  if(first.dataset.ic===c.dataset.ic){setTimeout(function(){first.classList.add('done');c.classList.add('done');first=null;lock=false;pairs++;$('pairs').textContent=pairs;buzz(40);if(pairs===matchPairs())winMatch();},420);}
+  else{setTimeout(function(){first.classList.remove('up');c.classList.remove('up');first=null;lock=false;},800);}
+}
+function winMatch(){FLAGS.matchWin=true;jset('ll_play_flags',FLAGS);confetti();buzz([40,60,40,60,80]);checkBadges();
+  setTimeout(function(){mgrid.innerHTML='<div class="win" style="grid-column:1/-1"><span class="big">Mabrook! 🌙</span>Matched them all in '+moves+' moves!</div>';},500);}
+$('newGame').onclick=newGame;
+
+/* ========================================================= NAMES MATCH */
+var nSel=null,nLeft=0;
+function namesCount(){return BAND==='little'?3:BAND==='big'?6:4;}
+function newNames(){
+  nSel=null;var n=namesCount();nLeft=n;
+  var pick=shuffle(NAMES.slice()).slice(0,n);
+  var left=pick.map(function(p,i){return{k:i,t:p[0]};});
+  var right=shuffle(pick.map(function(p,i){return{k:i,t:p[1]};}));
+  var html='<div class="ncol" id="nL"></div><div class="ncol" id="nR"></div>';
+  $('ncols').innerHTML=html;
+  var L=$('nL'),R=$('nR');
+  left.forEach(function(o){var e=document.createElement('div');e.className='ncell nm';e.textContent=o.t;e.dataset.k=o.k;e.dataset.side='L';e.onclick=function(){pickN(e);};L.appendChild(e);});
+  right.forEach(function(o){var e=document.createElement('div');e.className='ncell';e.textContent=o.t;e.dataset.k=o.k;e.dataset.side='R';e.onclick=function(){pickN(e);};R.appendChild(e);});
+  $('nSub').textContent='Tap a name, then tap its meaning';
+}
+function pickN(e){
+  if(e.classList.contains('done'))return;buzz(12);
+  if(!nSel){nSel=e;e.classList.add('sel');return;}
+  if(nSel===e){e.classList.remove('sel');nSel=null;return;}
+  if(nSel.dataset.side===e.dataset.side){nSel.classList.remove('sel');nSel=e;e.classList.add('sel');return;}
+  if(nSel.dataset.k===e.dataset.k){
+    nSel.classList.remove('sel');nSel.classList.add('done');e.classList.add('done');nSel=null;nLeft--;buzz(40);
+    if(nLeft===0){FLAGS.namesWin=true;jset('ll_play_flags',FLAGS);confetti();$('nSub').textContent='Mashallah — you matched them all! 🤍';checkBadges();}
   }else{
-    setTimeout(function(){ first.classList.remove('up'); c.classList.remove('up'); first=null; lock=false; },800);
+    var a=nSel,b=e;a.classList.add('bad');b.classList.add('bad');
+    setTimeout(function(){a.classList.remove('bad','sel');b.classList.remove('bad');},420);nSel=null;
   }
 }
-function win(){
-  confetti(); buzz([40,60,40,60,80]);
-  setTimeout(function(){
-    mgrid.innerHTML='<div class="win" style="grid-column:1/-1"><span class="big">Mabrook! 🌙</span>You matched them all in '+moves+' moves!</div>';
-  },500);
-}
-document.getElementById('newGame').onclick=newGame;
+$('newNames').onclick=newNames;
 
-// ---------- age band wiring ----------
-function paintAges(){
-  document.querySelectorAll('.age').forEach(function(a){
-    a.classList.toggle('on', a.dataset.age===BAND);
-  });
+/* ========================================================= QUIZ */
+var qList=[],qIx=0,qRight=0;
+function startQuiz(){
+  qList=shuffle(QUIZ.filter(function(q){return q[3].indexOf(BAND)>-1;}).slice());
+  var cap=BAND==='little'?5:BAND==='big'?9:7;qList=qList.slice(0,cap);
+  qIx=0;qRight=0;renderQ();
 }
-function resetSpinner(){
-  deedEl.innerHTML='<span><span class="ico">🎡</span>Tap the button for your good deed!</span>';
-  spinBtn.textContent='Spin my good deed ✨'; spinBtn.disabled=false;
-  didBtn.style.display='none'; hearBtn.style.display='none'; claimed=false; curDeed='';
-  var dl=document.getElementById('doneLine'); if(dl) dl.style.display='none';
+function renderQ(){
+  if(qIx>=qList.length){endQuiz();return;}
+  var q=qList[qIx];$('qProg').textContent='Question '+(qIx+1)+' of '+qList.length;
+  $('qQ').textContent=q[0];$('qFb').textContent='';
+  var opts=q[1].map(function(t,i){return{t:t,i:i};});shuffle(opts);
+  var A=$('qA');A.innerHTML='';
+  opts.forEach(function(o){var e=document.createElement('div');e.className='opt';e.textContent=o.t;e.onclick=function(){answerQ(e,o.i,q[2]);};A.appendChild(e);});
 }
-document.querySelectorAll('.age').forEach(function(a){
-  a.onclick=function(){
-    BAND=a.dataset.age; localStorage.setItem('ll_play_age',BAND);
-    paintAges(); resetSpinner(); newGame(); buzz(20);
-  };
-});
-paintAges();
-newGame();
+function answerQ(el,chosen,correct){
+  document.querySelectorAll('#qA .opt').forEach(function(o){o.style.pointerEvents='none';});
+  if(chosen===correct){el.classList.add('right');qRight++;$('qFb').textContent='Mashallah! ⭐';buzz(40);}
+  else{el.classList.add('wrong');var right=qList[qIx][1][correct];
+    document.querySelectorAll('#qA .opt').forEach(function(o){if(o.textContent===right)o.classList.add('right');});
+    $('qFb').textContent='Good try — it\'s '+right+'! 🌙';buzz(20);}
+  setTimeout(function(){qIx++;renderQ();},1300);
+}
+function endQuiz(){
+  var perfect=qRight===qList.length&&qList.length>0;
+  if(perfect){FLAGS.quizAce=true;jset('ll_play_flags',FLAGS);confetti();}
+  checkBadges();
+  $('qProg').textContent='';
+  $('qQ').textContent=(perfect?'Perfect! 🌟':'Well done! 🌙');
+  $('qA').innerHTML='';
+  $('qFb').innerHTML='You got <b style="color:var(--gold)">'+qRight+' / '+qList.length+'</b> right!';
+  var b=document.createElement('button');b.className='btn';b.textContent='Play again 🔄';b.onclick=startQuiz;$('qA').appendChild(b);
+}
+
+/* ========================================================= IFTAR PLATE */
+function clearPlate(){$('plate').innerHTML='';buildTray();}
+function buildTray(){var t=$('tray');t.innerHTML='';FOODS.forEach(function(f){var e=document.createElement('div');e.className='food';e.textContent=f;e.onclick=function(){addFood(f);};t.appendChild(e);});}
+function addFood(f){
+  var p=$('plate');if(p.children.length>=12)return;buzz(14);
+  var e=document.createElement('div');e.className='pf';e.textContent=f;
+  var ang=Math.random()*6.28,rad=Math.random()*72+14;
+  e.style.left=(50+Math.cos(ang)*rad/2.3)+'%';e.style.top=(50+Math.sin(ang)*rad/2.3)+'%';
+  p.appendChild(e);
+}
+$('plateClear').onclick=clearPlate;
+$('plateBless').onclick=function(){if($('plate').children.length===0){addFood('🌴');addFood('💧');}confetti();buzz([40,60,40]);speak('Bismillah');};
+
+/* ========================================================= DUAS */
+var duaIx=(new Date().getDate())%DUAS.length;
+function paintDua(){var d=DUAS[duaIx];
+  $('duaBody').innerHTML='<div class="tag">'+esc(d[0])+'</div><div class="ar">'+esc(d[1])+'</div><div class="tl">'+esc(d[2])+'</div><div class="en">“'+esc(d[3])+'”</div>';
+  $('duaLN').textContent=DUASL.length;$('duaLT').textContent=DUAS.length;
+  var learned=DUASL.indexOf(duaIx)>-1;var bt=$('duaLearn');bt.textContent=learned?'Learned ✓':'I learned it ✓';bt.disabled=learned;
+}
+$('duaNext').onclick=function(){duaIx=(duaIx+1)%DUAS.length;paintDua();buzz(14);};
+$('duaHear').onclick=function(){var d=DUAS[duaIx];speak(d[2]+'. '+d[3]);};
+$('duaLearn').onclick=function(){if(DUASL.indexOf(duaIx)<0){DUASL.push(duaIx);jset('ll_play_duas',DUASL);addStar(1);confetti();buzz(50);paintDua();checkBadges();}};
+
+/* ========================================================= REWARDS + BADGES */
+var BADGES=[
+ ['first','🌱','First Step',function(){return DAYS.length>=1;}],
+ ['stars','⭐','Ten Stars',function(){return STARS>=10;}],
+ ['half','🏮','Halfway',function(){return DAYS.length>=15;}],
+ ['duas','🤲','Dua Learner',function(){return DUASL.length>=DUAS.length;}],
+ ['quiz','🧠','Quiz Star',function(){return !!FLAGS.quizAce;}],
+ ['match','🧩','Match Master',function(){return !!FLAGS.matchWin;}],
+ ['names','🤍','Name Knower',function(){return !!FLAGS.namesWin;}],
+ ['keeper','👑','Lantern Keeper',function(){return DAYS.length>=30;}]
+];
+function checkBadges(){
+  var earned=jget('ll_play_badges',[]);var fresh=[];
+  BADGES.forEach(function(b){if(b[3]()&&earned.indexOf(b[0])<0){earned.push(b[0]);fresh.push(b);}});
+  if(fresh.length){jset('ll_play_badges',earned);}
+}
+function paintRewards(){
+  checkBadges();
+  $('rwLine').innerHTML="You've collected <b>"+STARS+"</b> "+(STARS===1?'star':'stars')+" &amp; lit <b>"+DAYS.length+"</b> "+(DAYS.length===1?'lantern':'lanterns');
+  var box=$('badges');box.innerHTML='';
+  BADGES.forEach(function(b){var got=b[3]();var e=document.createElement('div');e.className='badge'+(got?' got':'');
+    e.innerHTML='<div class="be">'+b[1]+'</div><div class="bn">'+b[2]+'</div>';box.appendChild(e);});
+  var cw=$('certWrap');
+  if(DAYS.length>=30){
+    cw.innerHTML='<div class="cert"><div class="cl">🏮</div><h3>Ramadan Journey Complete!</h3>'+
+      '<div class="nm">'+(NAME?esc(NAME):'A wonderful little one')+'</div>'+
+      '<p>lit all 30 lanterns and completed the Little Lanterns Ramadan Journey, with '+STARS+' good-deed stars. Eid Mubarak! 🌙</p>'+
+      '<div class="seal">⭐🌙⭐</div><p style="margin-top:8px">📸 Screenshot this certificate to keep &amp; share</p></div>';
+  } else {
+    cw.innerHTML='<div class="locked">🏆 Light all 30 lanterns to earn your <b>Ramadan Journey certificate</b> with your name on it.<br>'+(30-DAYS.length)+' to go — you\'ve got this! 🌙</div>';
+  }
+}
+
+/* ========================================================= AGE PILLS */
+function paintAges(){document.querySelectorAll('.age').forEach(function(a){a.classList.toggle('on',a.dataset.age===BAND);});}
+document.querySelectorAll('.age').forEach(function(a){a.onclick=function(){BAND=a.dataset.age;LSet('ll_play_age',BAND);paintAges();
+  // refresh band-dependent games
+  newGame();newNames();startQuiz();
+  resetSpin();buzz(18);};});
+function resetSpin(){deedEl.innerHTML='<span><span class="ico">🎡</span>Tap to spin your good deed!</span>';spinBtn.textContent='Spin my good deed ✨';spinBtn.disabled=false;didBtn.style.display='none';hearBtn.style.display='none';claimed=false;curDeed='';$('doneLine').style.display='none';}
+
+/* ========================================================= NAME POP */
+function maybeName(){
+  if(NAME||LS('ll_play_named','')==='1'){return;}
+  $('namePop').classList.add('on');
+}
+$('nameSave').onclick=function(){var v=($('nameIn').value||'').trim().slice(0,18);if(v){NAME=v;LSet('ll_play_name',v);}LSet('ll_play_named','1');$('namePop').classList.remove('on');paintGreet();buzz(30);};
+$('nameSkip').onclick=function(){LSet('ll_play_named','1');$('namePop').classList.remove('on');};
+function paintGreet(){$('greet').textContent=NAME?('Assalamu alaikum, '+NAME+'! 🌙'):'Assalamu alaikum! 🌙';}
+
+/* ========================================================= BOOT (after unlock) */
+window.__llStart=function(){
+  paintAges();paintGreet();paintStars();
+  paintJourney();newGame();newNames();paintDua();buildTray();
+  checkBadges();
+  maybeName();
+};
+// if the gate unlocked before __llStart was defined (sync master/?key or already-unlocked), run it now
+if(window.__llPending){window.__llPending=false;window.__llStart();}
 </script>
 </body>
 </html>

@@ -16,7 +16,10 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const PRODUCT_ID = Deno.env.get("LL_PRODUCT_ID") ?? "";
+// The Gumroad product id is public (it shows in product URLs), so it is safe to
+// bake in as a default. LL_PRODUCT_ID / LL_PRODUCT_PERMALINK env vars override.
+const PRODUCT_ID        = Deno.env.get("LL_PRODUCT_ID")        || "zPTMuq7b9nZBrGp0BeKkfw==";
+const PRODUCT_PERMALINK = Deno.env.get("LL_PRODUCT_PERMALINK") || "vytocl";
 const ADMIN_PIN  = Deno.env.get("LL_ADMIN_PIN")  ?? "";
 const SB_URL     = Deno.env.get("SUPABASE_URL")!;
 const SB_KEY     = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -32,27 +35,38 @@ const json = (b: unknown, s = 200) =>
 
 const clean = (s: unknown) => String(s ?? "").trim();
 
-// Ask Gumroad whether this key is a real, good-standing purchase of our product.
-async function verifyWithGumroad(key: string) {
-  if (!PRODUCT_ID) return { ok: false, reason: "notconfigured" };
-  const body = new URLSearchParams({
-    product_id: PRODUCT_ID,
-    license_key: key,
-    increment_uses_count: "false", // we do our own per-device accounting
-  });
-  let r: Response;
+async function callGumroad(params: Record<string, string>) {
   try {
-    r = await fetch(GUMROAD_VERIFY, { method: "POST", body });
+    const r = await fetch(GUMROAD_VERIFY, { method: "POST", body: new URLSearchParams(params) });
+    const d = await r.json().catch(() => ({}));
+    return { httpOk: r.ok, d, threw: false };
   } catch {
-    return { ok: false, reason: "gumroad_unreachable" };
+    return { httpOk: false, d: null as any, threw: true };
   }
-  if (!r.ok) return { ok: false, reason: "badkey" };
-  const d = await r.json().catch(() => ({}));
-  if (!d?.success) return { ok: false, reason: "badkey" };
-  const p = d.purchase ?? {};
-  if (p.refunded || p.chargebacked || p.disputed)
-    return { ok: false, reason: "refunded" };
-  return { ok: true, email: clean(p.email) };
+}
+
+// Ask Gumroad whether this key is a real, good-standing purchase of our product.
+// Tries product_id first, then product_permalink — Gumroad accepts either as the
+// product selector, and which one its verify API wants can vary by product.
+async function verifyWithGumroad(key: string) {
+  if (!PRODUCT_ID && !PRODUCT_PERMALINK) return { ok: false, reason: "notconfigured" };
+  const base = { license_key: key, increment_uses_count: "false" }; // we do our own per-device accounting
+  const selectors = [
+    PRODUCT_ID ? { product_id: PRODUCT_ID } : null,
+    PRODUCT_PERMALINK ? { product_permalink: PRODUCT_PERMALINK } : null,
+  ].filter(Boolean) as Record<string, string>[];
+
+  let threw = false;
+  for (const sel of selectors) {
+    const { httpOk, d, threw: t } = await callGumroad({ ...base, ...sel });
+    if (t) { threw = true; continue; }
+    if (httpOk && d?.success) {
+      const p = d.purchase ?? {};
+      if (p.refunded || p.chargebacked || p.disputed) return { ok: false, reason: "refunded" };
+      return { ok: true, email: clean(p.email) };
+    }
+  }
+  return { ok: false, reason: threw ? "gumroad_unreachable" : "badkey" };
 }
 
 Deno.serve(async (req) => {
