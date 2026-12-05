@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Little Lanterns — My Ramadan Activity Pack</title>
+<style>
+@font-face{font-family:'Baloo';src:url('../fonts/Baloo2.ttf');font-weight:100 900;}
+@font-face{font-family:'Nunito';src:url('../fonts/Nunito.ttf');font-weight:100 900;}
+@font-face{font-family:'Amiri';src:url('../fonts/Amiri.ttf');font-weight:400;}
+
+:root{
+  --navy:#182043; --navy2:#232c57; --gold:#f2c14e; --gold-d:#d9a330;
+  --teal:#2fa39b; --coral:#ef8a6a; --cream:#fdf7ec; --ink:#1f2750;
+  --line:#c9b48a; --soft:#f6ecd7;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+@page{size:A4;margin:0;}
+html,body{font-family:'Nunito',sans-serif;color:var(--ink);}
+.page{
+  width:210mm;height:297mm;position:relative;overflow:hidden;
+  page-break-after:always;background:var(--cream);
+  padding:13mm;display:flex;flex-direction:column;
+}
+.page:last-child{page-break-after:auto;}
+.frame{position:absolute;inset:7mm;border:2px solid var(--line);border-radius:10mm;pointer-events:none;}
+.frame.dash{border-style:dashed;}
+h1,h2,h3,.disp{font-family:'Baloo',sans-serif;}
+.ar{font-family:'Amiri',serif;direction:rtl;}
+
+/* ---- shared bits ---- */
+.pagehead{text-align:center;z-index:2;margin-top:3mm;}
+.kicker{font-family:'Baloo';letter-spacing:.18em;text-transform:uppercase;font-size:10pt;color:var(--gold-d);font-weight:700;}
+.ptitle{font-family:'Baloo';font-size:30pt;font-weight:800;color:var(--navy);line-height:1.05;margin-top:1mm;}
+.psub{font-size:11pt;color:#6b6f88;margin-top:2mm;}
+.content{flex:1;display:flex;flex-direction:column;z-index:2;}
+.foot{position:absolute;bottom:9mm;left:0;right:0;text-align:center;font-family:'Baloo';font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);z-index:2;}
+.foot b{color:var(--navy);}
+
+/* decorative scatter */
+.scatter{position:absolute;inset:0;z-index:1;}
+.scatter svg{position:absolute;}
+
+/* trackers */
+.grid30{display:grid;grid-template-columns:repeat(6,1fr);gap:4mm;margin-top:4mm;}
+.cell{aspect-ratio:1;border:2px solid var(--line);border-radius:4mm;display:flex;align-items:center;justify-content:center;background:#fff;position:relative;}
+.cell .num{position:absolute;top:1.5mm;left:2mm;font-family:'Baloo';font-size:9pt;color:#b9a478;}
+.cell svg{width:52%;height:52%;opacity:.9;}
+
+table.salah{width:100%;border-collapse:separate;border-spacing:0;margin-top:3mm;font-size:8.5pt;}
+table.salah th,table.salah td{border:1px solid var(--line);padding:1.1mm;text-align:center;}
+table.salah th{background:var(--navy);color:#fff;font-family:'Baloo';}
+table.salah td.day{background:var(--soft);font-family:'Baloo';color:var(--navy);width:12mm;}
+table.salah .circle{width:4mm;height:4mm;border:1.5px solid var(--line);border-radius:50%;display:inline-block;}
+
+.checkbox{width:5mm;height:5mm;border:2px solid var(--teal);border-radius:1.5mm;display:inline-block;vertical-align:middle;margin-right:3mm;}
+.klist{list-style:none;margin-top:3mm;}
+.klist li{display:flex;align-items:center;background:#fff;border:2px solid var(--line);border-radius:4mm;padding:3mm 4mm;margin-bottom:3mm;font-size:12pt;font-weight:700;color:var(--navy);}
+
+.writeline{border-bottom:2px dotted #c4b48d;height:9mm;}
+
+/* goal boxes */
+.goalbox{background:#fff;border:2px solid var(--line);border-radius:5mm;padding:4mm 5mm;margin-bottom:4mm;}
+.goalbox .gl{font-family:'Baloo';color:var(--gold-d);font-size:11pt;}
+.goalbox .wl{border-bottom:2px dotted #c4b48d;height:8mm;margin-top:2mm;}
+
+/* dua cards */
+.duawrap{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:4mm;}
+.duacard{border:2px dashed var(--gold-d);border-radius:6mm;padding:6mm;background:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:72mm;}
+.duacard .tag{font-family:'Baloo';background:var(--teal);color:#fff;padding:1.5mm 5mm;border-radius:20mm;font-size:10pt;}
+.duacard .ar{font-size:21pt;color:var(--navy);margin:5mm 0 3mm;line-height:1.8;}
+.duacard .tl{font-style:italic;color:var(--coral);font-weight:700;font-size:11pt;}
+.duacard .en{font-size:11pt;color:#555;margin-top:3mm;}
+.scissor{text-align:center;color:#b9a478;font-size:9pt;letter-spacing:.3em;margin-top:2mm;}
+
+/* coloring */
+.colorstage{flex:1;display:flex;align-items:center;justify-content:center;}
+.colorstage svg{width:100%;height:100%;}
+.lineart{stroke:#20283f;stroke-width:2.4;fill:none;stroke-linejoin:round;stroke-linecap:round;}
+.lineart .thin{stroke-width:1.6;}
+
+/* wordsearch */
+#ws{display:grid;gap:0;margin:4mm auto 0;border:2px solid var(--navy);width:150mm;}
+#ws .wc{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-family:'Baloo';font-size:12pt;color:var(--navy);border:1px solid #e3d6b6;}
+.wordbank{display:flex;flex-wrap:wrap;gap:3mm;justify-content:center;margin-top:5mm;}
+.wordbank span{background:var(--soft);border:2px solid var(--line);border-radius:20mm;padding:1.5mm 5mm;font-family:'Baloo';color:var(--navy);font-size:11pt;}
+
+/* maze */
+#maze{display:block;margin:4mm auto 0;}
+.mz-wall{stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;}
+
+/* certificate */
+.cert{flex:1;border:4px double var(--gold-d);border-radius:8mm;margin:2mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12mm;background:
+   radial-gradient(circle at 50% 18%, #fff7e4, var(--cream));}
+.cert .big{font-family:'Baloo';font-size:40pt;color:var(--navy);font-weight:800;}
+.cert .name{font-family:'Baloo';font-size:26pt;color:var(--gold-d);border-bottom:2px dotted #c4b48d;min-width:120mm;padding-bottom:3mm;margin:8mm 0;}
+
+/* cover */
+.cover{background:linear-gradient(170deg,#141a38 0%,#232c57 55%,#2d376b 100%);}
+.cover .frame{border-color:rgba(242,193,78,.5);}
+.cover .nameplate{background:rgba(255,255,255,.1);border:2px dashed var(--gold);border-radius:6mm;padding:5mm 8mm;text-align:center;}
+.belongs{font-family:'Baloo';color:var(--gold);font-size:12pt;}
+.nameline{border-bottom:2px dotted var(--gold);height:10mm;min-width:95mm;margin-top:2mm;}
+
+.parent{background:#fff;border:2px solid var(--line);border-radius:6mm;padding:7mm;font-size:11.5pt;line-height:1.65;color:#40455f;}
+.parent b{color:var(--navy);}
+.parent ul{margin:3mm 0 3mm 6mm;}
+.parent li{margin-bottom:2mm;}
+</style>
+</head>
+<body>
+
+<!-- SVG symbol library -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="crescent" viewBox="0 0 100 100">
+    <path d="M70 12 A42 42 0 1 0 70 88 A33 33 0 1 1 70 12 Z"/>
+  </symbol>
+  <symbol id="star5" viewBox="0 0 100 100">
+    <path d="M50 4 61 36 95 36 67 57 78 92 50 70 22 92 33 57 5 36 39 36 Z"/>
+  </symbol>
+  <symbol id="lantern" viewBox="0 0 120 200">
+    <path d="M48 10 h24 v10 h-24 z"/>
+    <path d="M44 20 h32 l-4 10 h-24 z"/>
+    <path d="M40 30 q20 -8 40 0 l6 90 q-26 14 -52 0 z"/>
+    <path d="M60 30 v110 M46 46 q14 -6 28 0 M44 120 q16 7 32 0" class="thin"/>
+    <path d="M40 120 q20 10 40 0 l-3 22 q-17 9 -34 0 z"/>
+    <path d="M52 152 h16 v10 h-16 z M56 162 l-3 18 M64 162 l3 18 M60 162 v22" class="thin"/>
+  </symbol>
+  <symbol id="mosque" viewBox="0 0 400 230">
+    <path d="M30 210 h340"/>
+    <!-- minaret L -->
+    <path d="M60 210 v-120 q0 -18 12 -24 q12 6 12 24 v120"/>
+    <path d="M72 66 q10 -10 0 -22 q-10 12 0 22 z" class="thin"/>
+    <path d="M60 130 h24 M60 160 h24" class="thin"/>
+    <!-- minaret R -->
+    <path d="M316 210 v-120 q0 -18 12 -24 q12 6 12 24 v120"/>
+    <path d="M328 66 q10 -10 0 -22 q-10 12 0 22 z" class="thin"/>
+    <path d="M316 130 h24 M316 160 h24" class="thin"/>
+    <!-- main body -->
+    <path d="M110 210 v-70 a90 55 0 0 1 180 0 v70"/>
+    <!-- dome -->
+    <path d="M150 85 a50 60 0 0 1 100 0 q-50 -34 -100 0 z"/>
+    <path d="M200 25 q8 -10 0 -18 q-8 8 0 18 z" class="thin"/>
+    <path d="M200 25 v-7" class="thin"/>
+    <!-- door + windows -->
+    <path d="M178 210 v-48 a22 22 0 0 1 44 0 v48"/>
+    <path d="M138 180 v-26 a14 14 0 0 1 28 0 v26 z" class="thin"/>
+    <path d="M234 180 v-26 a14 14 0 0 1 28 0 v26 z" class="thin"/>
+  </symbol>
+</defs></svg>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page cover">
+  <div class="frame"></div>
+  <div class="scatter">
+    <svg style="top:16mm;right:18mm;width:34mm;height:34mm"><use href="#crescent" fill="#f2c14e"/></svg>
+    <svg style="top:50mm;left:16mm;width:11mm;height:11mm"><use href="#star5" fill="#f2c14e"/></svg>
+    <svg style="top:70mm;right:30mm;width:8mm;height:8mm"><use href="#star5" fill="#2fa39b"/></svg>
+    <svg style="top:40mm;left:40mm;width:6mm;height:6mm"><use href="#star5" fill="#ef8a6a"/></svg>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;text-align:center;">
+    <svg style="width:40mm;height:66mm;margin-bottom:6mm"><use href="#lantern" stroke="#f2c14e" fill="none" stroke-width="3" style="stroke-linejoin:round"/></svg>
+    <div style="font-family:'Baloo';letter-spacing:.3em;color:#f2c14e;font-size:12pt;">MY</div>
+    <h1 style="font-family:'Baloo';font-size:52pt;color:#fff;font-weight:800;line-height:.95;margin:2mm 0;">Ramadan<br>Activity Pack</h1>
+    <div style="font-family:'Nunito';color:#cdd3ef;font-size:13pt;margin-top:3mm;">30 days of fun, faith &amp; good deeds · ages 4–11</div>
+    <div class="nameplate" style="margin-top:12mm;">
+      <div class="belongs">This book belongs to</div>
+      <div class="nameline"></div>
+    </div>
+  </div>
+  <div style="z-index:2;text-align:center;font-family:'Baloo';letter-spacing:.3em;color:#f2c14e;font-size:11pt;">✦ LITTLE LANTERNS ✦</div>
+</section>
+
+<!-- ============ 2. PARENT WELCOME ============ -->
+<section class="page">
+  <div class="frame dash"></div>
+  <div class="pagehead"><div class="kicker">Assalamu Alaikum</div><div class="ptitle">Welcome, grown-ups 🌙</div></div>
+  <div class="content" style="justify-content:center;">
+    <div class="parent">
+      <p>This pack is made to help your little one <b>feel the magic of Ramadan</b> — building good habits, a love of salah and Qur'an, and a big heart for giving, one day at a time.</p>
+      <p style="margin-top:4mm;"><b>How to use it:</b></p>
+      <ul>
+        <li>🖨️ Print the whole pack, or just the pages you need. A4 paper works best.</li>
+        <li>⭐ Colour one star on the <b>Good Deeds Tracker</b> each day a kind act is done.</li>
+        <li>🕌 Fill the <b>Salah &amp; Qur'an trackers</b> together after prayer.</li>
+        <li>✂️ Cut out the <b>dua cards</b> and stick them on the fridge or lunchbox.</li>
+        <li>🎨 Save the colouring &amp; activity pages for quiet afternoons and the last ten nights.</li>
+        <li>🏅 Fill in the <b>certificate</b> on the last day — they earned it!</li>
+      </ul>
+      <p style="margin-top:3mm;">Go at your child's pace. The goal isn't a perfect book — it's a happy memory of their Ramadan. 💛</p>
+      <p style="margin-top:4mm;font-family:'Baloo';color:var(--gold-d);">Ramadan Mubarak from the Little Lanterns family.</p>
+    </div>
+  </div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 3. MY RAMADAN GOALS ============ -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="scatter"><svg style="top:12mm;right:16mm;width:20mm;height:20mm"><use href="#crescent" fill="#f6ecd7"/></svg></div>
+  <div class="pagehead"><div class="kicker">Let's begin</div><div class="ptitle">My Ramadan Goals</div><div class="psub">What will make your Ramadan special this year?</div></div>
+  <div class="content" style="justify-content:center;">
+    <div class="goalbox"><div class="gl">🌙 A good habit I want to build…</div><div class="wl"></div></div>
+    <div class="goalbox"><div class="gl">📖 Something new I want to learn…</div><div class="wl"></div></div>
+    <div class="goalbox"><div class="gl">💛 A kind thing I want to do for my family…</div><div class="wl"></div></div>
+    <div class="goalbox"><div class="gl">🤲 A dua I will make every day…</div><div class="wl"></div></div>
+  </div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 4. GOOD DEEDS TRACKER ============ -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="pagehead"><div class="kicker">One star a day</div><div class="ptitle">30 Good Deeds Tracker</div><div class="psub">Colour a star each day you do something kind 🌟</div></div>
+  <div class="content"><div class="grid30" id="deeds"></div></div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 5. SALAH TRACKER ============ -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="pagehead"><div class="kicker">After every prayer</div><div class="ptitle">My Salah Tracker</div><div class="psub">Colour a circle each time you pray 🕌</div></div>
+  <div class="content"><div id="salah"></div></div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 6. QURAN TRACKER ============ -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="pagehead"><div class="kicker">A little every day</div><div class="ptitle">My Qur'an Tracker</div><div class="psub">Colour the moon each day you read or listen 📖</div></div>
+  <div class="content"><div class="grid30" id="quran"></div></div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 7. ACTS OF KINDNESS ============ -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="pagehead"><div class="kicker">Spread good</div><div class="ptitle">My Kindness Checklist</div><div class="psub">Tick each one off during Ramadan ✔️</div></div>
+  <div class="content" style="justify-content:center;">
+    <ul class="klist">
+      <li><span class="checkbox"></span>Help set the table for iftar</li>
+      <li><span class="checkbox"></span>Give something to someone in need (sadaqah)</li>
+      <li><span class="checkbox"></span>Say "Assalamu Alaikum" with a big smile</li>
+      <li><span class="checkbox"></span>Help a brother, sister or friend</li>
+      <li><span class="checkbox"></span>Say thank you to Allah for 3 things</li>
+      <li><span class="checkbox"></span>Call or visit grandparents</li>
+      <li><span class="checkbox"></span>Tidy up without being asked</li>
+      <li><span class="checkbox"></span>Make dua for someone you love</li>
+    </ul>
+  </div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 8. GRATITUDE JOURNAL ============ -->
+<section class="page">
+  <div class="frame dash"></div>
+  <div class="pagehead"><div class="kicker">Alhamdulillah</div><div class="ptitle">Today I Am Thankful For…</div><div class="psub">Fill this in whenever your heart feels full 💛</div></div>
+  <div class="content" style="justify-content:center;">
+    <div style="font-family:'Baloo';color:var(--gold-d);margin-bottom:2mm;">Three blessings today:</div>
+    <div class="writeline"></div><div class="writeline"></div><div class="writeline"></div>
+    <div style="font-family:'Baloo';color:var(--gold-d);margin:6mm 0 2mm;">Something that made me smile:</div>
+    <div class="writeline"></div><div class="writeline"></div>
+    <div style="font-family:'Baloo';color:var(--gold-d);margin:6mm 0 2mm;">Draw it here:</div>
+    <div style="flex:1;border:2px dotted #c4b48d;border-radius:5mm;min-height:40mm;"></div>
+  </div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 9. DUA CARDS ============ -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="pagehead"><div class="kicker">Cut &amp; keep</div><div class="ptitle">My Little Dua Cards</div><div class="psub">Cut along the dashes and stick them where you'll see them ✂️</div></div>
+  <div class="content">
+    <div class="duawrap">
+      <div class="duacard">
+        <div class="tag">Before I eat</div>
+        <div class="ar">بِسْمِ اللَّهِ</div>
+        <div class="tl">Bismillah</div>
+        <div class="en">"In the name of Allah."</div>
+      </div>
+      <div class="duacard">
+        <div class="tag">When I open my fast</div>
+        <div class="ar">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ</div>
+        <div class="tl">Dhahaba az-zama'u wabtallatil-'urooqu wa thabatal-ajru in sha Allah</div>
+        <div class="en">"The thirst is gone, the veins are moist, and the reward is certain, if Allah wills."</div>
+      </div>
+    </div>
+    <div class="scissor">— — — — — — — — — ✂ — — — — — — — — —</div>
+  </div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 10. COLOURING: LANTERNS ============ -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="pagehead"><div class="ptitle">Colour the Lanterns</div><div class="psub">Make them glow with your brightest colours ✨</div></div>
+  <div class="content"><div class="colorstage">
+    <svg viewBox="0 0 400 420" class="lineart">
+      <path d="M40 60 h320" class="thin"/>
+      <g transform="translate(70,60)"><use href="#lantern" x="0" y="0" width="90" height="150" class="lineart"/><path d="M45 0 v-40" class="thin"/></g>
+      <g transform="translate(160,40)"><use href="#lantern" width="110" height="180" class="lineart"/><path d="M55 0 v-20" class="thin"/></g>
+      <g transform="translate(280,65)"><use href="#lantern" width="85" height="140" class="lineart"/><path d="M42 0 v-45" class="thin"/></g>
+      <text x="200" y="400" text-anchor="middle" style="font-family:'Baloo';font-size:42px;fill:none;stroke:#20283f;stroke-width:2">Ramadan Mubarak</text>
+    </svg>
+  </div></div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 11. COLOURING: MOSQUE ============ -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="pagehead"><div class="ptitle">Colour the Masjid</div><div class="psub">Under a sky full of stars 🌟</div></div>
+  <div class="content"><div class="colorstage">
+    <svg viewBox="0 0 400 320" class="lineart">
+      <use href="#mosque" width="400" height="230" y="60" class="lineart"/>
+      <use href="#crescent" x="40" y="14" width="40" height="40" class="lineart thin"/>
+      <use href="#star5" x="330" y="20" width="26" height="26" class="lineart thin"/>
+      <use href="#star5" x="110" y="30" width="18" height="18" class="lineart thin"/>
+      <use href="#star5" x="260" y="44" width="14" height="14" class="lineart thin"/>
+    </svg>
+  </div></div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 12. COLOURING: MOON & STARS ============ -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="pagehead"><div class="ptitle">The Ramadan Moon</div><div class="psub">Spot the new moon and colour the night sky 🌙</div></div>
+  <div class="content"><div class="colorstage">
+    <svg viewBox="0 0 400 400" class="lineart">
+      <circle cx="200" cy="190" r="150" class="lineart thin"/>
+      <use href="#crescent" x="120" y="100" width="150" height="150" class="lineart"/>
+      <use href="#star5" x="250" y="90" width="40" height="40" class="lineart"/>
+      <use href="#star5" x="110" y="250" width="30" height="30" class="lineart thin"/>
+      <use href="#star5" x="270" y="250" width="24" height="24" class="lineart thin"/>
+      <text x="200" y="385" text-anchor="middle" style="font-family:'Baloo';font-size:30px;fill:none;stroke:#20283f;stroke-width:1.8">Ramadan has begun!</text>
+    </svg>
+  </div></div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 13. WORD SEARCH ============ -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="pagehead"><div class="ptitle">Ramadan Word Search</div><div class="psub">Can you find all the words? They hide across and down 🔎</div></div>
+  <div class="content">
+    <div id="ws"></div>
+    <div class="wordbank" id="wordbank"></div>
+  </div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 14. MAZE ============ -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="pagehead"><div class="ptitle">Light the Way</div><div class="psub">Help the lantern 🏮 find its way to the moon 🌙</div></div>
+  <div class="content" style="align-items:center;justify-content:center;"><div id="mazewrap"></div></div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 15. COUNTING ============ -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="pagehead"><div class="ptitle">Count the Lanterns</div><div class="psub">Count each thing and write the number in the box 🔢</div></div>
+  <div class="content" id="counting" style="justify-content:space-around;"></div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 16. DRAW YOUR IFTAR ============ -->
+<section class="page">
+  <div class="frame dash"></div>
+  <div class="pagehead"><div class="ptitle">Draw Your Favourite Iftar</div><div class="psub">What food are you most excited to eat? 🍽️</div></div>
+  <div class="content">
+    <div style="flex:1;border:2px dotted #c4b48d;border-radius:6mm;background:#fff;"></div>
+    <div style="font-family:'Baloo';color:var(--gold-d);margin-top:4mm;">My favourite iftar is…</div>
+    <div class="writeline" style="margin-top:2mm;"></div>
+  </div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 17. MY RAMADAN STORY ============ -->
+<section class="page">
+  <div class="frame dash"></div>
+  <div class="pagehead"><div class="kicker">In my own words</div><div class="ptitle">My Best Ramadan Day</div><div class="psub">Write about a day you'll always remember 📝</div></div>
+  <div class="content" style="justify-content:center;">
+    <div class="writeline"></div><div class="writeline"></div><div class="writeline"></div>
+    <div class="writeline"></div><div class="writeline"></div><div class="writeline"></div>
+    <div class="writeline"></div><div class="writeline"></div>
+  </div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 18. EID CARDS ============ -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="pagehead"><div class="kicker">Cut, colour &amp; give</div><div class="ptitle">My Eid Cards</div><div class="psub">Make someone's Eid special — colour it in and write your name ✂️</div></div>
+  <div class="content">
+    <div class="duawrap" style="grid-template-rows:1fr;">
+      <div class="duacard" style="border-color:var(--teal);justify-content:flex-start;">
+        <svg style="width:30mm;height:30mm;margin-top:2mm"><use href="#crescent" class="lineart"/></svg>
+        <div style="font-family:'Baloo';font-size:26pt;color:var(--navy);margin-top:3mm;">Eid Mubarak!</div>
+        <div style="margin-top:auto;width:100%;text-align:left;">
+          <div style="font-family:'Baloo';color:var(--gold-d);font-size:10pt;">To:</div><div class="writeline" style="height:7mm"></div>
+          <div style="font-family:'Baloo';color:var(--gold-d);font-size:10pt;margin-top:2mm;">From:</div><div class="writeline" style="height:7mm"></div>
+        </div>
+      </div>
+      <div class="duacard" style="border-color:var(--coral);justify-content:flex-start;">
+        <svg style="width:40mm;height:26mm;margin-top:2mm" viewBox="0 0 120 80"><use href="#star5" x="10" y="10" width="26" height="26" class="lineart"/><use href="#star5" x="46" y="4" width="34" height="34" class="lineart"/><use href="#star5" x="86" y="12" width="22" height="22" class="lineart"/></svg>
+        <div style="font-family:'Baloo';font-size:22pt;color:var(--navy);margin-top:3mm;">Taqabbal<br>Allahu minna</div>
+        <div style="margin-top:auto;width:100%;text-align:left;">
+          <div style="font-family:'Baloo';color:var(--gold-d);font-size:10pt;">To:</div><div class="writeline" style="height:7mm"></div>
+          <div style="font-family:'Baloo';color:var(--gold-d);font-size:10pt;margin-top:2mm;">From:</div><div class="writeline" style="height:7mm"></div>
+        </div>
+      </div>
+    </div>
+    <div class="scissor">— — — — — — — — — ✂ — — — — — — — — —</div>
+  </div>
+  <div class="foot">✦ <b>Little Lanterns</b> · My Ramadan Activity Pack ✦</div>
+</section>
+
+<!-- ============ 19. CERTIFICATE ============ -->
+<section class="page">
+  <div class="cert">
+    <svg style="width:30mm;height:30mm;"><use href="#star5" fill="#f2c14e"/></svg>
+    <div style="font-family:'Baloo';letter-spacing:.2em;color:var(--gold-d);margin-top:4mm;">CERTIFICATE OF COMPLETION</div>
+    <div class="big">Ramadan Star!</div>
+    <div style="font-size:12pt;color:#666;">This certificate is proudly awarded to</div>
+    <div class="name"></div>
+    <div style="font-size:12pt;color:#666;max-width:140mm;">for completing their Ramadan journey with kindness, prayer and a beautiful heart. Masha'Allah! 🌙</div>
+    <div style="display:flex;gap:30mm;margin-top:12mm;">
+      <div style="text-align:center;"><div style="border-bottom:2px dotted #c4b48d;width:50mm;height:10mm;"></div><div style="font-family:'Baloo';color:var(--gold-d);font-size:10pt;">Date</div></div>
+      <div style="text-align:center;"><div style="border-bottom:2px dotted #c4b48d;width:50mm;height:10mm;"></div><div style="font-family:'Baloo';color:var(--gold-d);font-size:10pt;">Signed</div></div>
+    </div>
+    <div style="font-family:'Baloo';letter-spacing:.3em;color:var(--gold-d);font-size:10pt;margin-top:12mm;">✦ LITTLE LANTERNS ✦</div>
+  </div>
+</section>
+
+<!-- ============ 20. BACK / THANK YOU ============ -->
+<section class="page cover">
+  <div class="frame"></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;text-align:center;">
+    <svg style="width:30mm;height:50mm;margin-bottom:6mm"><use href="#lantern" stroke="#f2c14e" fill="none" stroke-width="3" style="stroke-linejoin:round"/></svg>
+    <h1 style="font-family:'Baloo';font-size:34pt;color:#fff;">Eid Mubarak! 🌙</h1>
+    <div style="color:#cdd3ef;font-size:13pt;max-width:130mm;margin-top:4mm;line-height:1.6;">
+      We hope this Ramadan filled your home with light. Snap a photo of your favourite finished page and share it — we'd love to see it!
+    </div>
+    <div style="font-family:'Baloo';color:#f2c14e;font-size:15pt;margin-top:8mm;">@littlelanterns</div>
+  </div>
+  <div style="z-index:2;text-align:center;font-family:'Baloo';letter-spacing:.3em;color:#f2c14e;font-size:11pt;">✦ LITTLE LANTERNS ✦</div>
+</section>
+
+<script>
+/* ---------- fill 30-day trackers ---------- */
+function fill30(id,symbol,color){
+  const g=document.getElementById(id);let h='';
+  for(let i=1;i<=30;i++){
+    h+=`<div class="cell"><span class="num">${i}</span><svg viewBox="0 0 100 100"><use href="#${symbol}" fill="none" stroke="${color}" stroke-width="4"/></svg></div>`;
+  }
+  g.innerHTML=h;
+}
+fill30('deeds','star5','#e0b949');
+fill30('quran','crescent','#2fa39b');
+
+/* ---------- salah grid ---------- */
+(function(){
+  const prayers=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+  let h='<table class="salah"><tr><th>Day</th>'+prayers.map(p=>`<th>${p}</th>`).join('')+'</tr>';
+  for(let d=1;d<=30;d++){
+    h+=`<tr><td class="day">${d}</td>`+prayers.map(()=>'<td><span class="circle"></span></td>').join('')+'</tr>';
+  }
+  h+='</table>';
+  document.getElementById('salah').innerHTML=h;
+})();
+
+/* ---------- word search ---------- */
+(function(){
+  const words=['FAST','MOON','DUA','EID','QURAN','MASJID','CHARITY','PRAYER','FAMILY','LANTERN'];
+  const N=12;const grid=Array.from({length:N},()=>Array(N).fill(''));
+  const dirs=[[0,1],[1,0],[1,1]];
+  function place(w){
+    for(let t=0;t<200;t++){
+      const d=dirs[Math.floor(Math.random()*dirs.length)];
+      const r=Math.floor(Math.random()*N),c=Math.floor(Math.random()*N);
+      const er=r+d[0]*(w.length-1),ec=c+d[1]*(w.length-1);
+      if(er>=N||ec>=N)continue;
+      let ok=true;
+      for(let i=0;i<w.length;i++){const ch=grid[r+d[0]*i][c+d[1]*i];if(ch&&ch!==w[i]){ok=false;break;}}
+      if(!ok)continue;
+      for(let i=0;i<w.length;i++){grid[r+d[0]*i][c+d[1]*i]=w[i];}
+      return true;
+    }
+    return false;
+  }
+  words.forEach(place);
+  const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const ws=document.getElementById('ws');ws.style.gridTemplateColumns=`repeat(${N},1fr)`;
+  let h='';
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){h+=`<div class="wc">${grid[r][c]||A[Math.floor(Math.random()*26)]}</div>`;}
+  ws.innerHTML=h;
+  document.getElementById('wordbank').innerHTML=words.map(w=>`<span>${w}</span>`).join('');
+})();
+
+/* ---------- maze (recursive backtracker) ---------- */
+(function(){
+  const cols=15,rows=19,cs=9; // mm cell
+  const W=cols*cs,H=rows*cs;
+  const cells=Array.from({length:rows},()=>Array.from({length:cols},()=>({n:true,e:true,s:true,w:true,v:false})));
+  const stack=[];let cur=[0,0];cells[0][0].v=true;stack.push(cur);
+  function nbrs([r,c]){const o=[];if(r>0&&!cells[r-1][c].v)o.push([r-1,c,'n']);if(c<cols-1&&!cells[r][c+1].v)o.push([r,c+1,'e']);if(r<rows-1&&!cells[r+1][c].v)o.push([r+1,c,'s']);if(c>0&&!cells[r][c-1].v)o.push([r,c-1,'w']);return o;}
+  while(stack.length){
+    const [r,c]=cur;const ns=nbrs([r,c]);
+    if(ns.length){const [nr,nc,dir]=ns[Math.floor(Math.random()*ns.length)];
+      if(dir==='n'){cells[r][c].n=false;cells[nr][nc].s=false;}
+      if(dir==='e'){cells[r][c].e=false;cells[nr][nc].w=false;}
+      if(dir==='s'){cells[r][c].s=false;cells[nr][nc].n=false;}
+      if(dir==='w'){cells[r][c].w=false;cells[nr][nc].e=false;}
+      cells[nr][nc].v=true;stack.push([nr,nc]);cur=[nr,nc];
+    } else {cur=stack.pop();}
+  }
+  const pad=6;let p=`<svg id="maze" width="${(W+pad*2)}mm" height="${(H+pad*2)}mm" viewBox="0 0 ${W+pad*2} ${H+pad*2}">`;
+  // open entrance top-left (w of 0,0) & exit bottom-right (e of last)
+  cells[0][0].n=false;cells[rows-1][cols-1].s=false;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    const x=pad+c*cs,y=pad+r*cs,cell=cells[r][c];
+    if(cell.n)p+=`<line class="mz-wall" x1="${x}" y1="${y}" x2="${x+cs}" y2="${y}"/>`;
+    if(cell.w)p+=`<line class="mz-wall" x1="${x}" y1="${y}" x2="${x}" y2="${y+cs}"/>`;
+    if(cell.e&&c===cols-1)p+=`<line class="mz-wall" x1="${x+cs}" y1="${y}" x2="${x+cs}" y2="${y+cs}"/>`;
+    if(cell.s&&r===rows-1&&!(r===rows-1&&c===cols-1))p+=`<line class="mz-wall" x1="${x}" y1="${y+cs}" x2="${x+cs}" y2="${y+cs}"/>`;
+  }
+  p+=`<text x="${pad+cs/2}" y="${pad-1}" text-anchor="middle" style="font-size:7px">🏮</text>`;
+  p+=`<text x="${pad+(cols-1)*cs+cs/2}" y="${pad+H+5}" text-anchor="middle" style="font-size:7px">🌙</text>`;
+  p+='</svg>';
+  document.getElementById('mazewrap').innerHTML=p;
+})();
+
+/* ---------- counting ---------- */
+(function(){
+  const rows=[['lantern','#e0b949',7],['crescent','#2fa39b',5],['star5','#ef8a6a',9]];
+  const names={lantern:'lanterns',crescent:'moons',star5:'stars'};
+  let h='';
+  rows.forEach(([sym,col,n])=>{
+    let icons='';for(let i=0;i<n;i++)icons+=`<svg style="width:20mm;height:20mm;margin:2mm"><use href="#${sym}" fill="none" stroke="${col}" stroke-width="4"/></svg>`;
+    h+=`<div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:2px solid var(--line);border-radius:5mm;padding:4mm;">
+      <div style="display:flex;flex-wrap:wrap;max-width:140mm;">${icons}</div>
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div style="font-family:'Baloo';color:var(--gold-d);font-size:10pt;">How many<br>${names[sym]}?</div>
+        <div style="width:22mm;height:22mm;border:3px solid var(--navy);border-radius:4mm;margin-top:2mm;"></div>
+      </div></div>`;
+  });
+  document.getElementById('counting').innerHTML=h;
+})();
+</script>
+</body>
+</html>
