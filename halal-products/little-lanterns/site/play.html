@@ -20,6 +20,11 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
 .brand{font-family:'Hand';font-size:30px;color:var(--gold);letter-spacing:.02em;}
 .top h1{font-size:46px;line-height:1;margin-top:2px;}
 .top p{color:#cdd3ef;font-size:16px;margin-top:8px;font-weight:600;}
+.ages{display:flex;gap:7px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.agelbl{width:100%;text-align:center;font-family:'Hand';color:#8a93c0;font-size:14px;margin-bottom:-2px;}
+.age{font-family:'Hand';font-size:16px;padding:8px 13px;border-radius:40px;background:rgba(255,255,255,.07);
+  color:#cdd3ef;border:2px solid transparent;cursor:pointer;transition:.15s;}
+.age.on{background:rgba(242,193,78,.18);color:var(--gold);border-color:var(--gold);}
 .tabs{display:flex;gap:10px;margin:18px 0 16px;}
 .tab{flex:1;font-family:'Hand';font-size:22px;padding:14px 8px;border-radius:16px;background:rgba(255,255,255,.07);
   color:#fff;border:2px solid transparent;text-align:center;cursor:pointer;transition:.15s;}
@@ -67,6 +72,12 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
     <div class="brand">✦ Little Lanterns</div>
     <h1>Play Along 🌙</h1>
     <p>Your little daily Ramadan companion</p>
+    <div class="ages" id="ages">
+      <div class="agelbl">How old is your little one? 🌙</div>
+      <div class="age" data-age="little">🐣 Ages 4–6</div>
+      <div class="age" data-age="mid">⭐ Ages 7–9</div>
+      <div class="age" data-age="big">🏆 Ages 10–11</div>
+    </div>
   </div>
 
   <div class="tabs">
@@ -80,6 +91,7 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
       <div class="eyebrow">Today's good deed</div>
       <div class="deed" id="deed"><span><span class="ico">🎡</span>Tap the button for your good deed!</span></div>
       <button class="btn" id="spinBtn">Spin my good deed ✨</button>
+      <button class="btn ghost" id="hearBtn" style="display:none">🔊 Hear it</button>
       <button class="btn ghost" id="didBtn" style="display:none">I did it! +1 star ⭐</button>
       <div class="stars">You've earned <b id="starN">0</b> stars this month ⭐
         <div class="starbar"><i id="starFill"></i></div>
@@ -89,7 +101,7 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
 
   <!-- MEMORY MATCH -->
   <div class="view card" id="match">
-    <div class="mstat"><span>Moves: <b id="moves">0</b></span><span>Pairs: <b id="pairs">0</b>/6</span></div>
+    <div class="mstat"><span>Moves: <b id="moves">0</b></span><span>Pairs: <b id="pairs">0</b>/<b id="pTot">6</b></span></div>
     <div class="grid" id="mgrid"></div>
     <button class="btn ghost" id="newGame" style="margin-top:16px">New game 🔄</button>
   </div>
@@ -127,7 +139,27 @@ function confetti(){
 }
 function buzz(ms){ if(navigator.vibrate) navigator.vibrate(ms); }
 
+// ---------- age band ----------
+var BAND=localStorage.getItem('ll_play_age')||'mid';   // little | mid | big
+function matchPairs(){ return BAND==='little'?3:BAND==='big'?8:6; }
+
 // ---------- good deed spinner ----------
+// Simple, concrete deeds (few words) for ages 4–6
+var DEEDS_SIMPLE=[
+ ['😊',"Give someone a big smile"],
+ ['👋',"Say salaam to someone"],
+ ['🤗',"Give mum or dad a hug"],
+ ['🤲',"Say Bismillah before you eat"],
+ ['🌟',"Say Alhamdulillah"],
+ ['🍪',"Share your snack"],
+ ['🧸',"Put your toys away"],
+ ['💛',"Say thank you"],
+ ['📖',"Listen to a page of Qur'an"],
+ ['🌙',"Make a little dua"],
+ ['🧹',"Help tidy up one thing"],
+ ['🫶',"Say sorry if you were unkind"]
+];
+// Richer deeds for ages 7+
 var DEEDS=[
  ['😊',"Say salaam to someone with a big smile"],
  ['🍽️',"Help set the table for iftar"],
@@ -148,30 +180,38 @@ var DEEDS=[
  ['👟',"Put your shoes away neatly"],
  ['💬',"Give someone a kind compliment"]
 ];
+function deedPool(){ return BAND==='little'?DEEDS_SIMPLE:DEEDS; }
+function speak(t){ try{ if(!('speechSynthesis'in window))return; speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(t); u.rate=.95; u.pitch=1.05; speechSynthesis.speak(u); }catch(e){} }
 var deedEl=document.getElementById('deed'),
     spinBtn=document.getElementById('spinBtn'),
+    hearBtn=document.getElementById('hearBtn'),
     didBtn=document.getElementById('didBtn'),
     starN=document.getElementById('starN'),
     starFill=document.getElementById('starFill');
 var stars=+(localStorage.getItem('ll_play_stars')||0);
-var claimed=false;
+var claimed=false, curDeed='';
+hearBtn.onclick=function(){ if(curDeed) speak(curDeed); };
 function paintStars(){ starN.textContent=stars; starFill.style.width=Math.min(100,(stars/30)*100)+'%'; }
 paintStars();
 function showDeed(d){ deedEl.innerHTML='<span><span class="ico">'+d[0]+'</span>'+d[1]+'</span>'; }
 spinBtn.onclick=function(){
   buzz(20);
+  var pool=deedPool();
   var ticks=0, max=16+Math.floor(Math.random()*6);
-  deedEl.classList.add('spinning'); spinBtn.disabled=true; didBtn.style.display='none'; claimed=false;
+  deedEl.classList.add('spinning'); spinBtn.disabled=true;
+  didBtn.style.display='none'; hearBtn.style.display='none'; claimed=false;
   var iv=setInterval(function(){
-    showDeed(DEEDS[Math.floor(Math.random()*DEEDS.length)]);
+    showDeed(pool[Math.floor(Math.random()*pool.length)]);
     ticks++;
     if(ticks>=max){
       clearInterval(iv);
-      var final=DEEDS[Math.floor(Math.random()*DEEDS.length)];
-      showDeed(final);
+      var final=pool[Math.floor(Math.random()*pool.length)];
+      showDeed(final); curDeed=final[1];
       deedEl.classList.remove('spinning');
       spinBtn.disabled=false; spinBtn.textContent='Spin again 🔄';
-      didBtn.style.display='block'; buzz([30,40,30]);
+      didBtn.style.display='block'; hearBtn.style.display='block'; buzz([30,40,30]);
+      if(BAND==='little') speak(curDeed);   // read it out for the littlest ones
     }
   },70);
 };
@@ -182,16 +222,20 @@ didBtn.onclick=function(){
 };
 
 // ---------- memory match ----------
-var ICONS=['🌙','🕌','🏮','⭐','📖','🤲'];
+var ICONS=['🌙','🕌','🏮','⭐','📖','🤲','🧕','🕋'];
 var mgrid=document.getElementById('mgrid'),
     movesEl=document.getElementById('moves'),
-    pairsEl=document.getElementById('pairs');
+    pairsEl=document.getElementById('pairs'),
+    pTotEl=document.getElementById('pTot');
 var first=null,lock=false,moves=0,pairs=0;
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function newGame(){
   mgrid.innerHTML=''; first=null; lock=false; moves=0; pairs=0;
   movesEl.textContent=0; pairsEl.textContent=0;
-  var deck=shuffle(ICONS.concat(ICONS.slice()));
+  var n=matchPairs(); pTotEl.textContent=n;
+  mgrid.style.gridTemplateColumns='repeat('+(BAND==='little'?3:4)+',1fr)';
+  var set=ICONS.slice(0,n);
+  var deck=shuffle(set.concat(set.slice()));
   deck.forEach(function(ic){
     var c=document.createElement('div'); c.className='mc';
     c.innerHTML='<span class="f">'+ic+'</span>'; c.dataset.ic=ic;
@@ -208,7 +252,7 @@ function flip(c){
     setTimeout(function(){
       first.classList.add('done'); c.classList.add('done');
       first=null; lock=false; pairs++; pairsEl.textContent=pairs; buzz(40);
-      if(pairs===6){ win(); }
+      if(pairs===matchPairs()){ win(); }
     },420);
   }else{
     setTimeout(function(){ first.classList.remove('up'); c.classList.remove('up'); first=null; lock=false; },800);
@@ -221,6 +265,25 @@ function win(){
   },500);
 }
 document.getElementById('newGame').onclick=newGame;
+
+// ---------- age band wiring ----------
+function paintAges(){
+  document.querySelectorAll('.age').forEach(function(a){
+    a.classList.toggle('on', a.dataset.age===BAND);
+  });
+}
+function resetSpinner(){
+  deedEl.innerHTML='<span><span class="ico">🎡</span>Tap the button for your good deed!</span>';
+  spinBtn.textContent='Spin my good deed ✨'; spinBtn.disabled=false;
+  didBtn.style.display='none'; hearBtn.style.display='none'; claimed=false; curDeed='';
+}
+document.querySelectorAll('.age').forEach(function(a){
+  a.onclick=function(){
+    BAND=a.dataset.age; localStorage.setItem('ll_play_age',BAND);
+    paintAges(); resetSpinner(); newGame(); buzz(20);
+  };
+});
+paintAges();
 newGame();
 </script>
 </body>
