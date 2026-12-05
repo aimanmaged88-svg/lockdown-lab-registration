@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+@font-face{font-family:'Baloo';src:url('../../fonts/Baloo2.ttf');font-weight:100 900;}
+@font-face{font-family:'Nunito';src:url('../../fonts/Nunito.ttf');font-weight:100 900;}
+@font-face{font-family:'Patrick';src:url('../../fonts/PatrickHand.ttf');}
+@font-face{font-family:'Chewy';src:url('../../fonts/Chewy.ttf');}
+@font-face{font-family:'Gochi';src:url('../../fonts/GochiHand.ttf');}
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--navy:#182043;--gold:#f2c14e;--gold-d:#d9a330;--cream:#fdf7ec;}
+body{background:#555;}
+.panel{width:1080px;padding:60px 80px;position:relative;}
+.cream{background:var(--cream);color:var(--navy);}
+.navy{background:linear-gradient(165deg,#141a38,#232c57 70%);color:#fff;}
+.tag{font-family:'Nunito';font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:24px;color:var(--gold-d);margin-bottom:18px;}
+.navy .tag{color:var(--gold);}
+.brand{font-size:104px;line-height:1;margin-bottom:28px;}
+.head{font-size:62px;line-height:1.05;margin-bottom:26px;}
+.quote{font-size:46px;line-height:1.3;}
+.navy .quote{color:#cdd3ef;}
+.src{font-family:'Nunito';font-weight:700;font-size:28px;color:var(--gold-d);margin-top:10px;}
+/* font treatments */
+.f-baloo .brand,.f-baloo .head{font-family:'Baloo';font-weight:800;}
+.f-baloo .quote{font-family:'Nunito';font-weight:700;}
+.f-patrick .brand,.f-patrick .head,.f-patrick .quote{font-family:'Patrick';}
+.f-chewy .brand,.f-chewy .head,.f-chewy .quote{font-family:'Chewy';}
+.f-mix .brand,.f-mix .head{font-family:'Baloo';font-weight:800;}
+.f-mix .quote{font-family:'Patrick';}
+.f-gochi .brand,.f-gochi .head,.f-gochi .quote{font-family:'Gochi';}
+.gd{color:var(--gold-d);}
+.navy .gd{color:var(--gold);}
+</style></head><body>
+
+<div class="panel cream f-baloo" id="p1">
+  <div class="tag">Now · Baloo 2 + Nunito</div>
+  <div class="brand">Little Lanterns</div>
+  <div class="head">Our kids deserve the <span class="gd">magic</span> of Ramadan too.</div>
+  <div class="quote">"And whoever puts their trust in Allah — He alone is sufficient for them."</div>
+  <div class="src">— Qur'an 65:3</div>
+</div>
+
+<div class="panel cream f-patrick" id="p2">
+  <div class="tag">Option A · Patrick Hand — warm storybook</div>
+  <div class="brand">Little Lanterns</div>
+  <div class="head">Our kids deserve the <span class="gd">magic</span> of Ramadan too.</div>
+  <div class="quote">"And whoever puts their trust in Allah — He alone is sufficient for them."</div>
+  <div class="src">— Qur'an 65:3</div>
+</div>
+
+<div class="panel navy f-mix" id="p3">
+  <div class="tag">Option B · Baloo headline + Patrick Hand quote (most like your example)</div>
+  <div class="brand">Little Lanterns</div>
+  <div class="head">Our kids deserve the <span class="gd">magic</span> of Ramadan too.</div>
+  <div class="quote">"And whoever puts their trust in Allah — He alone is sufficient for them."</div>
+  <div class="src">— Qur'an 65:3</div>
+</div>
+
+<div class="panel cream f-chewy" id="p4">
+  <div class="tag">Option C · Chewy — bold &amp; playful</div>
+  <div class="brand">Little Lanterns</div>
+  <div class="head">Our kids deserve the <span class="gd">magic</span> of Ramadan too.</div>
+  <div class="quote">"And whoever puts their trust in Allah — He alone is sufficient for them."</div>
+  <div class="src">— Qur'an 65:3</div>
+</div>
+
+<div class="panel cream f-gochi" id="p5">
+  <div class="tag">Option D · Gochi Hand — casual marker</div>
+  <div class="brand">Little Lanterns</div>
+  <div class="head">Our kids deserve the <span class="gd">magic</span> of Ramadan too.</div>
+  <div class="quote">"And whoever puts their trust in Allah — He alone is sufficient for them."</div>
+  <div class="src">— Qur'an 65:3</div>
+</div>
+
+</body></html>
