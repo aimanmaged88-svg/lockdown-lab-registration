@@ -1,0 +1,104 @@
+// Little Lanterns — license gate (Supabase Edge Function)
+// Strict 1-device-per-key. Verifies the key is a real Gumroad purchase,
+// then binds it to the first device that claims it. A shared key will not
+// open on any other device.
+//
+// Secrets required (set in Supabase → Edge Functions → ll-license):
+//   LL_PRODUCT_ID   = the Gumroad product ID (from the published product)
+//   LL_ADMIN_PIN    = a PIN only Aiman knows, to reset a key when a buyer switches phones
+//   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY are injected automatically.
+//
+// Public actions (anon key as Bearer + apikey, same as the other functions):
+//   {action:'claim', key, device}        -> activate / check this device
+//   {action:'reset', key, pin}           -> admin: free a key for a new device
+//
+// Returns: {ok:true,status:'activated'|'ok'} or {ok:false,reason:'badkey'|'refunded'|'inuse'|'...'}
+
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const PRODUCT_ID = Deno.env.get("LL_PRODUCT_ID") ?? "";
+const ADMIN_PIN  = Deno.env.get("LL_ADMIN_PIN")  ?? "";
+const SB_URL     = Deno.env.get("SUPABASE_URL")!;
+const SB_KEY     = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const GUMROAD_VERIFY = "https://api.gumroad.com/v2/licenses/verify";
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (b: unknown, s = 200) =>
+  new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
+
+const clean = (s: unknown) => String(s ?? "").trim();
+
+// Ask Gumroad whether this key is a real, good-standing purchase of our product.
+async function verifyWithGumroad(key: string) {
+  if (!PRODUCT_ID) return { ok: false, reason: "notconfigured" };
+  const body = new URLSearchParams({
+    product_id: PRODUCT_ID,
+    license_key: key,
+    increment_uses_count: "false", // we do our own per-device accounting
+  });
+  let r: Response;
+  try {
+    r = await fetch(GUMROAD_VERIFY, { method: "POST", body });
+  } catch {
+    return { ok: false, reason: "gumroad_unreachable" };
+  }
+  if (!r.ok) return { ok: false, reason: "badkey" };
+  const d = await r.json().catch(() => ({}));
+  if (!d?.success) return { ok: false, reason: "badkey" };
+  const p = d.purchase ?? {};
+  if (p.refunded || p.chargebacked || p.disputed)
+    return { ok: false, reason: "refunded" };
+  return { ok: true, email: clean(p.email) };
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  let payload: any = {};
+  try { payload = await req.json(); } catch { return json({ ok: false, reason: "badreq" }, 400); }
+
+  const action = clean(payload.action) || "claim";
+  const key = clean(payload.key).toUpperCase();
+  const sb = createClient(SB_URL, SB_KEY, { auth: { persistSession: false } });
+
+  // ---- admin reset: free a key so the buyer can re-activate on a new device ----
+  if (action === "reset") {
+    if (!ADMIN_PIN || clean(payload.pin) !== ADMIN_PIN) return json({ ok: false, reason: "noauth" }, 401);
+    if (!key) return json({ ok: false, reason: "nokey" }, 400);
+    await sb.from("ll_licenses").delete().eq("license_key", key);
+    return json({ ok: true, status: "reset" });
+  }
+
+  // ---- claim / check ----
+  if (!key) return json({ ok: false, reason: "nokey" }, 400);
+  const device = clean(payload.device);
+  if (device.length < 6 || device.length > 80) return json({ ok: false, reason: "nodevice" }, 400);
+
+  // 1) must be a real purchase
+  const v = await verifyWithGumroad(key);
+  if (!v.ok) return json({ ok: false, reason: v.reason });
+
+  // 2) bind strictly to one device
+  const { data: row } = await sb.from("ll_licenses").select("device_id").eq("license_key", key).maybeSingle();
+  if (!row) {
+    const { error } = await sb.from("ll_licenses").insert({
+      license_key: key, device_id: device, buyer_email: v.email || null,
+    });
+    // if two devices race, the loser gets a unique-violation -> re-read below
+    if (error) {
+      const { data: r2 } = await sb.from("ll_licenses").select("device_id").eq("license_key", key).maybeSingle();
+      if (r2?.device_id === device) return json({ ok: true, status: "ok" });
+      return json({ ok: false, reason: "inuse" });
+    }
+    return json({ ok: true, status: "activated" });
+  }
+  if (row.device_id === device) {
+    await sb.from("ll_licenses").update({ last_seen: new Date().toISOString() }).eq("license_key", key);
+    return json({ ok: true, status: "ok" });
+  }
+  // bound to a different device -> strict refuse
+  return json({ ok: false, reason: "inuse" });
+});
