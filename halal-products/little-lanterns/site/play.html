@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Lanterns — Play Along 🌙</title>
+<meta name="theme-color" content="#182043">
+<meta name="description" content="A free digital companion for the Little Lanterns Ramadan Activity Pack — spin a good deed and play Ramadan memory match.">
+<style>
+@font-face{font-family:'Hand';src:url('fonts/PatrickHand.ttf');}
+@font-face{font-family:'Body';src:url('fonts/Nunito.ttf');font-weight:100 900;}
+:root{--navy:#182043;--navy2:#232c57;--gold:#f2c14e;--gold-d:#d9a330;--teal:#2fa39b;--coral:#ef8a6a;--cream:#fdf7ec;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{font-family:'Body',sans-serif;background:linear-gradient(170deg,#141a38,#232c57 70%,#2d376b);color:#fff;min-height:100%;
+  display:flex;flex-direction:column;align-items:center;padding:22px 16px 40px;overflow-x:hidden;}
+h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
+.wrap{width:100%;max-width:460px;}
+.top{text-align:center;margin-bottom:14px;}
+.brand{font-family:'Hand';font-size:30px;color:var(--gold);letter-spacing:.02em;}
+.top h1{font-size:46px;line-height:1;margin-top:2px;}
+.top p{color:#cdd3ef;font-size:16px;margin-top:8px;font-weight:600;}
+.tabs{display:flex;gap:10px;margin:18px 0 16px;}
+.tab{flex:1;font-family:'Hand';font-size:22px;padding:14px 8px;border-radius:16px;background:rgba(255,255,255,.07);
+  color:#fff;border:2px solid transparent;text-align:center;cursor:pointer;transition:.15s;}
+.tab.on{background:var(--gold);color:var(--navy);border-color:var(--gold);}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(242,193,78,.25);border-radius:22px;padding:24px 20px;}
+.view{display:none;} .view.on{display:block;animation:fade .25s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+/* spinner */
+.spinwrap{text-align:center;}
+.deed{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:'Hand';font-size:34px;line-height:1.15;padding:10px 6px;color:#fff;}
+.deed .ico{font-size:58px;display:block;margin-bottom:10px;}
+.deed.spinning{opacity:.6;}
+.eyebrow{font-family:'Hand';color:var(--gold);font-size:22px;letter-spacing:.04em;}
+.btn{font-family:'Hand';font-size:26px;border:none;border-radius:50px;padding:16px 10px;width:100%;cursor:pointer;margin-top:16px;
+  background:var(--gold);color:var(--navy);box-shadow:0 10px 24px rgba(217,163,48,.35);transition:transform .12s;}
+.btn:active{transform:scale(.97);}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:none;margin-top:10px;}
+.stars{margin-top:18px;text-align:center;font-family:'Hand';font-size:24px;color:#fff;}
+.stars b{color:var(--gold);}
+.starbar{height:14px;background:rgba(255,255,255,.12);border-radius:10px;overflow:hidden;margin-top:8px;}
+.starbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffd77a);width:0;transition:width .5s;}
+/* memory */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px;}
+.mc{aspect-ratio:1;border-radius:14px;background:rgba(255,255,255,.08);border:2px solid rgba(242,193,78,.25);
+  display:flex;align-items:center;justify-content:center;font-size:34px;cursor:pointer;user-select:none;
+  transition:transform .18s,background .18s;transform:rotateY(0);}
+.mc .f{opacity:0;transition:opacity .12s;}
+.mc.up{background:var(--cream);} .mc.up .f{opacity:1;}
+.mc.done{background:rgba(47,163,155,.3);border-color:var(--teal);}
+.mstat{display:flex;justify-content:space-between;font-family:'Hand';font-size:22px;margin-bottom:12px;color:#cdd3ef;}
+.mstat b{color:var(--gold);}
+.win{text-align:center;font-family:'Hand';font-size:34px;color:var(--gold);padding:30px 6px;}
+.win .big{font-size:54px;display:block;}
+.foot{text-align:center;margin-top:24px;color:#8a93c0;font-size:14px;}
+.foot a{color:var(--gold);text-decoration:none;font-family:'Hand';font-size:18px;}
+.confetti{position:fixed;top:-40px;font-size:26px;pointer-events:none;z-index:50;animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.9;}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition:none !important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">✦ Little Lanterns</div>
+    <h1>Play Along 🌙</h1>
+    <p>Your little daily Ramadan companion</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab on" data-t="spin">🎡 Good Deed</div>
+    <div class="tab" data-t="match">🧩 Memory Match</div>
+  </div>
+
+  <!-- SPINNER -->
+  <div class="view on card" id="spin">
+    <div class="spinwrap">
+      <div class="eyebrow">Today's good deed</div>
+      <div class="deed" id="deed"><span><span class="ico">🎡</span>Tap the button for your good deed!</span></div>
+      <button class="btn" id="spinBtn">Spin my good deed ✨</button>
+      <button class="btn ghost" id="didBtn" style="display:none">I did it! +1 star ⭐</button>
+      <div class="stars">You've earned <b id="starN">0</b> stars this month ⭐
+        <div class="starbar"><i id="starFill"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMORY MATCH -->
+  <div class="view card" id="match">
+    <div class="mstat"><span>Moves: <b id="moves">0</b></span><span>Pairs: <b id="pairs">0</b>/6</span></div>
+    <div class="grid" id="mgrid"></div>
+    <button class="btn ghost" id="newGame" style="margin-top:16px">New game 🔄</button>
+  </div>
+
+  <div class="foot">
+    Part of the <b>Little Lanterns Ramadan Activity Pack</b><br>
+    <a href="/">Get the full pack 🌙</a> · @littlelanternsau
+  </div>
+</div>
+
+<script>
+// ---------- tabs ----------
+document.querySelectorAll('.tab').forEach(function(t){
+  t.onclick=function(){
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');
+    document.getElementById(t.dataset.t).classList.add('on');
+  };
+});
+
+// ---------- confetti ----------
+function confetti(){
+  var e=['🌙','⭐','✨','💛','🏮'];
+  for(var i=0;i<26;i++){(function(i){
+    var s=document.createElement('div');s.className='confetti';
+    s.textContent=e[i%e.length];
+    s.style.left=Math.random()*100+'vw';
+    s.style.animationDuration=(2+Math.random()*2)+'s';
+    s.style.animationDelay=(Math.random()*.4)+'s';
+    s.style.fontSize=(18+Math.random()*22)+'px';
+    document.body.appendChild(s);
+    setTimeout(function(){s.remove();},4500);
+  })(i);}
+}
+function buzz(ms){ if(navigator.vibrate) navigator.vibrate(ms); }
+
+// ---------- good deed spinner ----------
+var DEEDS=[
+ ['😊',"Say salaam to someone with a big smile"],
+ ['🍽️',"Help set the table for iftar"],
+ ['💧',"Pour someone a glass of water"],
+ ['🤲',"Say Bismillah before you eat"],
+ ['🧹',"Tidy up one thing without being asked"],
+ ['💛',"Say thank you to your mum or dad"],
+ ['🍪',"Share your snack with someone"],
+ ['📖',"Read (or listen to) one page of Qur'an"],
+ ['🤝',"Say sorry if you upset someone today"],
+ ['🌙',"Make a dua for someone you love"],
+ ['🧒',"Help a younger kid with something"],
+ ['♻️',"Pick up 3 pieces of rubbish"],
+ ['🎁',"Give a little treat to a brother or sister"],
+ ['🌟',"Say Alhamdulillah three times"],
+ ['🛍️',"Help carry the shopping"],
+ ['🪴',"Feed a pet or water a plant"],
+ ['👟',"Put your shoes away neatly"],
+ ['💬',"Give someone a kind compliment"]
+];
+var deedEl=document.getElementById('deed'),
+    spinBtn=document.getElementById('spinBtn'),
+    didBtn=document.getElementById('didBtn'),
+    starN=document.getElementById('starN'),
+    starFill=document.getElementById('starFill');
+var stars=+(localStorage.getItem('ll_play_stars')||0);
+var claimed=false;
+function paintStars(){ starN.textContent=stars; starFill.style.width=Math.min(100,(stars/30)*100)+'%'; }
+paintStars();
+function showDeed(d){ deedEl.innerHTML='<span><span class="ico">'+d[0]+'</span>'+d[1]+'</span>'; }
+spinBtn.onclick=function(){
+  buzz(20);
+  var ticks=0, max=16+Math.floor(Math.random()*6);
+  deedEl.classList.add('spinning'); spinBtn.disabled=true; didBtn.style.display='none'; claimed=false;
+  var iv=setInterval(function(){
+    showDeed(DEEDS[Math.floor(Math.random()*DEEDS.length)]);
+    ticks++;
+    if(ticks>=max){
+      clearInterval(iv);
+      var final=DEEDS[Math.floor(Math.random()*DEEDS.length)];
+      showDeed(final);
+      deedEl.classList.remove('spinning');
+      spinBtn.disabled=false; spinBtn.textContent='Spin again 🔄';
+      didBtn.style.display='block'; buzz([30,40,30]);
+    }
+  },70);
+};
+didBtn.onclick=function(){
+  if(claimed) return; claimed=true;
+  stars++; localStorage.setItem('ll_play_stars',stars); paintStars();
+  confetti(); buzz(60); didBtn.style.display='none';
+};
+
+// ---------- memory match ----------
+var ICONS=['🌙','🕌','🏮','⭐','📖','🤲'];
+var mgrid=document.getElementById('mgrid'),
+    movesEl=document.getElementById('moves'),
+    pairsEl=document.getElementById('pairs');
+var first=null,lock=false,moves=0,pairs=0;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function newGame(){
+  mgrid.innerHTML=''; first=null; lock=false; moves=0; pairs=0;
+  movesEl.textContent=0; pairsEl.textContent=0;
+  var deck=shuffle(ICONS.concat(ICONS.slice()));
+  deck.forEach(function(ic){
+    var c=document.createElement('div'); c.className='mc';
+    c.innerHTML='<span class="f">'+ic+'</span>'; c.dataset.ic=ic;
+    c.onclick=function(){ flip(c); };
+    mgrid.appendChild(c);
+  });
+}
+function flip(c){
+  if(lock||c.classList.contains('up')||c.classList.contains('done'))return;
+  c.classList.add('up'); buzz(15);
+  if(!first){ first=c; return; }
+  moves++; movesEl.textContent=moves; lock=true;
+  if(first.dataset.ic===c.dataset.ic){
+    setTimeout(function(){
+      first.classList.add('done'); c.classList.add('done');
+      first=null; lock=false; pairs++; pairsEl.textContent=pairs; buzz(40);
+      if(pairs===6){ win(); }
+    },420);
+  }else{
+    setTimeout(function(){ first.classList.remove('up'); c.classList.remove('up'); first=null; lock=false; },800);
+  }
+}
+function win(){
+  confetti(); buzz([40,60,40,60,80]);
+  setTimeout(function(){
+    mgrid.innerHTML='<div class="win" style="grid-column:1/-1"><span class="big">Mabrook! 🌙</span>You matched them all in '+moves+' moves!</div>';
+  },500);
+}
+document.getElementById('newGame').onclick=newGame;
+newGame();
+</script>
+</body>
+</html>
