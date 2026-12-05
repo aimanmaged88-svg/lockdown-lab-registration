@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Little Lanterns — The Ramadan Game 🌙</title>
 <meta name="theme-color" content="#182043">
-<meta name="description" content="Little Lanterns — a 30-day Ramadan game for Muslim kids: light a lantern a day, play, learn duas and Allah's names, and earn your certificate.">
+<meta name="description" content="Little Lanterns — a 30-day Ramadan game for Muslim kids: a glowing fast-breaking countdown, prayer times, daily deeds, duas, Allah's names, and gentle lessons about Ramadan.">
 <link rel="icon" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <style>
@@ -15,10 +15,10 @@
 :root{--navy:#182043;--navy2:#232c57;--gold:#f2c14e;--gold-d:#d9a330;--teal:#2fa39b;--coral:#ef8a6a;--cream:#fdf7ec;--ink:#1f2750;}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;}
-body{font-family:'Body',sans-serif;background:linear-gradient(170deg,#141a38,#232c57 70%,#2d376b);color:#fff;min-height:100%;
+body{font-family:'Body','Ar',sans-serif;background:linear-gradient(170deg,#141a38,#232c57 70%,#2d376b);color:#fff;min-height:100%;
   display:flex;flex-direction:column;align-items:center;padding:20px 16px 110px;overflow-x:hidden;}
-h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
-.wrap{width:100%;max-width:470px;}
+h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
+.wrap{width:100%;max-width:470px;position:relative;z-index:1;}
 .top{text-align:center;margin-bottom:12px;}
 .brand{font-family:'Hand';font-size:26px;color:var(--gold);letter-spacing:.02em;}
 .top h1{font-size:40px;line-height:1;margin-top:2px;}
@@ -29,6 +29,7 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
   color:#cdd3ef;border:2px solid transparent;cursor:pointer;transition:.15s;}
 .age.on{background:rgba(242,193,78,.18);color:var(--gold);border-color:var(--gold);}
 .card{background:rgba(255,255,255,.05);border:1px solid rgba(242,193,78,.25);border-radius:22px;padding:22px 18px;}
+.card+.card{margin-top:14px;}
 .view{display:none;} .view.on{display:block;animation:fade .25s ease;}
 @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
 .eyebrow{font-family:'Hand';color:var(--gold);font-size:22px;letter-spacing:.03em;text-align:center;}
@@ -37,7 +38,63 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
   background:var(--gold);color:var(--navy);box-shadow:0 10px 24px rgba(217,163,48,.35);transition:transform .12s;}
 .btn:active{transform:scale(.97);}
 .btn.ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:none;margin-top:10px;}
+.btn.sm{font-size:18px;padding:11px 10px;margin-top:10px;}
 .btn:disabled{opacity:.55;}
+
+/* ---------- starry sky ---------- */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.star{position:absolute;background:#fff;border-radius:50%;opacity:.5;animation:twinkle linear infinite;}
+@keyframes twinkle{0%,100%{opacity:.15;}50%{opacity:.85;}}
+
+/* ---------- today hero ---------- */
+.hero{position:relative;text-align:center;padding:10px 0 2px;}
+.moon{font-size:46px;display:inline-block;filter:drop-shadow(0 0 18px rgba(242,193,78,.55));animation:bob 5s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg);}50%{transform:translateY(-7px) rotate(4deg);}}
+.lantfloat{position:absolute;font-size:22px;opacity:.8;animation:bob 6s ease-in-out infinite;}
+
+/* ---------- fasting countdown ---------- */
+.fcard{text-align:center;position:relative;overflow:hidden;background:
+  radial-gradient(120% 90% at 50% -10%,rgba(242,193,78,.14),transparent 60%),rgba(255,255,255,.05);}
+.fcard .glow{position:absolute;inset:-40% 20% auto;height:180px;background:radial-gradient(closest-side,rgba(242,193,78,.25),transparent);filter:blur(10px);pointer-events:none;}
+.fmode{font-family:'Hand';font-size:18px;color:var(--teal);}
+.ring{position:relative;width:184px;height:184px;margin:10px auto 4px;}
+.ring svg{transform:rotate(-90deg);}
+.ring .track{fill:none;stroke:rgba(255,255,255,.1);stroke-width:12;}
+.ring .fill{fill:none;stroke:url(#gg);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .9s ease;}
+.ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring .cd{font-family:'Hand';font-size:40px;line-height:1;color:#fff;}
+.ring .cdl{font-size:12px;color:#aeb6e0;margin-top:5px;letter-spacing:.04em;}
+.ring .ec{font-size:40px;}
+.ftar{font-family:'Hand';font-size:20px;color:#fff;margin-top:6px;}
+.ftar b{color:var(--gold);}
+.fgear{position:absolute;top:14px;right:16px;font-size:20px;background:none;border:none;cursor:pointer;opacity:.75;}
+.iftarbig{font-family:'Hand';font-size:30px;color:var(--gold);line-height:1.1;}
+
+/* ---------- prayer times ---------- */
+.ploc{display:flex;align-items:center;justify-content:center;gap:6px;font-family:'Hand';font-size:17px;color:#cdd3ef;margin-top:2px;cursor:pointer;}
+.ploc b{color:var(--gold);}
+.prows{margin-top:14px;display:flex;flex-direction:column;gap:7px;}
+.prow{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);cursor:pointer;transition:.15s;}
+.prow .pic{font-size:20px;width:24px;text-align:center;}
+.prow .pnm{font-family:'Hand';font-size:19px;flex:1;text-align:left;}
+.prow .pt{font-family:'Hand';font-size:19px;color:#cdd3ef;}
+.prow .ck{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;flex-shrink:0;}
+.prow.prayed{background:rgba(47,163,155,.16);border-color:var(--teal);}
+.prow.prayed .ck{background:var(--teal);border-color:var(--teal);color:#fff;}
+.prow.next{background:rgba(242,193,78,.16);border-color:var(--gold);box-shadow:0 0 14px rgba(242,193,78,.2);}
+.prow.next .pnm,.prow.next .pt{color:var(--gold);}
+.pnext{text-align:center;font-family:'Hand';font-size:18px;color:#fff;margin-top:12px;}
+.pnext b{color:var(--gold);}
+.pnote{text-align:center;color:#8a93c0;font-size:12px;margin-top:10px;line-height:1.5;}
+.setloc{text-align:center;padding:10px 4px;}
+
+/* ---------- today quick cards ---------- */
+.qd{display:flex;align-items:center;gap:12px;}
+.qd .qi{font-size:30px;}
+.qd .qt{flex:1;text-align:left;}
+.qd .qt .a{font-family:'Hand';font-size:20px;}
+.qd .qt .b{font-size:13px;color:#aeb6e0;margin-top:1px;}
+.qd .go{font-family:'Hand';font-size:18px;color:var(--gold);}
 
 /* ---------- Journey board ---------- */
 .jhead{text-align:center;margin-bottom:12px;}
@@ -100,9 +157,9 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
 @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
 
 /* ---------- Quiz ---------- */
-.qq{font-family:'Hand';font-size:26px;text-align:center;line-height:1.2;margin:8px 4px 16px;}
+.qq{font-family:'Hand','Ar';font-size:26px;text-align:center;line-height:1.2;margin:8px 4px 16px;}
 .qa{display:flex;flex-direction:column;gap:10px;}
-.opt{font-family:'Hand';font-size:20px;padding:14px;border-radius:14px;background:rgba(255,255,255,.07);border:2px solid transparent;cursor:pointer;text-align:center;transition:.15s;}
+.opt{font-family:'Hand','Ar';font-size:20px;padding:14px;border-radius:14px;background:rgba(255,255,255,.07);border:2px solid transparent;cursor:pointer;text-align:center;transition:.15s;}
 .opt.right{background:rgba(47,163,155,.3);border-color:var(--teal);}
 .opt.wrong{background:rgba(239,138,106,.25);border-color:var(--coral);}
 .qfb{text-align:center;font-family:'Hand';font-size:20px;min-height:26px;margin-top:12px;}
@@ -128,6 +185,27 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
 .learned{margin-top:12px;text-align:center;font-family:'Hand';font-size:16px;color:#aeb6e0;}
 .learned b{color:var(--gold);}
 
+/* ---------- Learn ---------- */
+.lgrid{display:flex;flex-direction:column;gap:11px;margin-top:14px;}
+.lrow{display:flex;align-items:center;gap:13px;padding:15px 15px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(242,193,78,.25);cursor:pointer;transition:transform .15s;}
+.lrow:active{transform:scale(.98);}
+.lrow .li{font-size:32px;}
+.lrow .lt{flex:1;text-align:left;}
+.lrow .lt .a{display:block;font-family:'Hand';font-size:21px;}
+.lrow .lt .b{display:block;font-size:12.5px;color:#aeb6e0;margin-top:2px;line-height:1.3;}
+.lrow .lg{font-size:18px;color:#8a93c0;}
+.lrow.read .lg{color:var(--teal);}
+.lesson{text-align:center;}
+.lesson .lhead{font-size:44px;}
+.lesson h3{font-family:'Hand';font-size:28px;color:var(--gold);margin-top:4px;}
+.lpage{font-family:'Body','Ar';font-size:17px;line-height:1.6;color:#eef1ff;min-height:150px;display:flex;align-items:center;justify-content:center;padding:14px 8px;white-space:pre-line;}
+.lpage .ar{font-family:'Ar',serif;direction:rtl;font-size:24px;}
+.ldots{display:flex;gap:7px;justify-content:center;margin:8px 0;}
+.ldots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);transition:.2s;}
+.ldots i.on{background:var(--gold);width:20px;border-radius:5px;}
+.lrowbtn{display:flex;gap:8px;}
+.lrowbtn .btn{margin-top:4px;}
+
 /* ---------- Rewards / badges ---------- */
 .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;}
 .badge{text-align:center;opacity:.4;transition:.3s;}
@@ -145,22 +223,37 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
 
 /* ---------- bottom nav ---------- */
 .nav{position:fixed;left:0;right:0;bottom:0;margin-inline:auto;max-width:470px;background:rgba(20,26,56,.92);
-  backdrop-filter:blur(10px);border-top:1px solid rgba(242,193,78,.25);display:flex;padding:8px 6px 14px;z-index:40;}
-.nav button{flex:1;background:none;border:none;color:#8a93c0;font-family:'Body';font-weight:700;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;}
-.nav button .ni{font-size:22px;transition:transform .15s;}
+  backdrop-filter:blur(10px);border-top:1px solid rgba(242,193,78,.25);display:flex;padding:8px 4px 14px;z-index:40;}
+.nav button{flex:1;background:none;border:none;color:#8a93c0;font-family:'Body';font-weight:700;font-size:10.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;}
+.nav button .ni{font-size:21px;transition:transform .15s;}
 .nav button.on{color:var(--gold);}
 .nav button.on .ni{transform:translateY(-2px) scale(1.12);}
 
 /* ---------- popups ---------- */
 .pop{position:fixed;inset:0;background:rgba(10,14,34,.8);z-index:80;display:none;align-items:center;justify-content:center;padding:22px;}
 .pop.on{display:flex;animation:fade .2s;}
-.sheet{background:linear-gradient(170deg,#1b2246,#28315f);border:1px solid rgba(242,193,78,.4);border-radius:22px;padding:24px 20px;max-width:360px;width:100%;text-align:center;}
+.sheet{background:linear-gradient(170deg,#1b2246,#28315f);border:1px solid rgba(242,193,78,.4);border-radius:22px;padding:24px 20px;max-width:360px;width:100%;text-align:center;max-height:88vh;overflow:auto;}
 .sheet .pi{font-size:46px;}
 .sheet h3{font-family:'Hand';font-size:28px;color:var(--gold);margin-top:4px;}
 .sheet .md{font-family:'Hand';font-size:22px;color:#fff;margin:10px 4px;line-height:1.2;}
 .sheet .mn{color:#cdd3ef;font-size:14px;line-height:1.5;}
 .sheet input{font-family:'Hand';font-size:22px;text-align:center;margin-top:16px;width:100%;padding:12px;border-radius:14px;
   border:2px solid rgba(242,193,78,.4);background:rgba(255,255,255,.07);color:#fff;}
+.sheet input[type=time]{letter-spacing:.04em;}
+.flabel{text-align:left;font-family:'Hand';font-size:16px;color:var(--gold);margin:16px 0 6px;}
+.chips{display:flex;flex-wrap:wrap;gap:7px;}
+.chip{font-family:'Hand';font-size:15px;padding:8px 12px;border-radius:30px;background:rgba(255,255,255,.07);color:#cdd3ef;border:2px solid transparent;cursor:pointer;transition:.15s;}
+.chip.on{background:rgba(242,193,78,.18);color:var(--gold);border-color:var(--gold);}
+.modeopt{text-align:left;display:flex;gap:10px;align-items:flex-start;padding:12px 13px;border-radius:14px;border:2px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);cursor:pointer;margin-top:8px;}
+.modeopt.on{border-color:var(--gold);background:rgba(242,193,78,.12);}
+.modeopt .me{font-size:24px;}
+.modeopt .mt .a{font-family:'Hand';font-size:18px;color:#fff;}
+.modeopt .mt .b{font-size:12.5px;color:#aeb6e0;margin-top:1px;line-height:1.35;}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-120%);background:linear-gradient(120deg,#2fa39b,#1d8178);
+  color:#fff;font-family:'Hand';font-size:18px;padding:12px 20px;border-radius:40px;z-index:90;box-shadow:0 12px 30px rgba(0,0,0,.4);transition:transform .4s cubic-bezier(.2,1.3,.4,1);max-width:90vw;text-align:center;}
+.toast.on{transform:translateX(-50%) translateY(0);}
 
 /* ---------- gate ---------- */
 .gate{position:fixed;inset:0;background:linear-gradient(170deg,#141a38,#232c57 70%,#2d376b);z-index:100;
@@ -178,10 +271,12 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
 .foot a{color:var(--gold);text-decoration:none;font-family:'Hand';font-size:17px;}
 .confetti{position:fixed;top:-40px;font-size:26px;pointer-events:none;z-index:70;animation:fall linear forwards;}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.9;}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition:none !important;}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition:none !important;}}
 </style>
 </head>
 <body>
+
+<div class="sky" id="sky"></div>
 
 <!-- ===================== LOCK SCREEN ===================== -->
 <div class="gate" id="gate" style="display:none">
@@ -219,6 +314,69 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
   </div>
 </div>
 
+<!-- ===================== LOCATION SHEET ===================== -->
+<div class="pop" id="locSheet">
+  <div class="sheet">
+    <div class="pi">📍</div>
+    <h3>Your prayer times</h3>
+    <div class="mn">Pick your city so the times line up with where you are.</div>
+    <button class="btn sm" id="geoBtn">📡 Use my location</button>
+    <div class="flabel">Or pick a city</div>
+    <div class="chips" id="cityChips"></div>
+    <div class="flabel">Calculation method</div>
+    <div class="chips" id="methodChips"></div>
+    <div class="flabel">Afternoon (Asr) time</div>
+    <div class="chips" id="asrChips"></div>
+    <button class="btn" id="locSave">Save 🌙</button>
+    <button class="btn ghost" id="locClose">Close</button>
+    <div class="pnote" style="margin-top:14px">Times are a helpful guide — always check your local masjid for the exact times in your area. 💛</div>
+  </div>
+</div>
+
+<!-- ===================== FASTING SHEET ===================== -->
+<div class="pop" id="fastSheet">
+  <div class="sheet">
+    <div class="pi">⏳</div>
+    <h3>My fast today</h3>
+    <div class="mn">How are you fasting today? Little ones can do a shorter "practice" fast — every try counts! 💛</div>
+    <div class="modeopt" data-fmode="sunset" id="fmSunset">
+      <div class="me">🌇</div>
+      <div class="mt"><div class="a">Until sunset (iftar)</div><div class="b">The full fast — from dawn until Maghrib.</div></div>
+    </div>
+    <div class="modeopt" data-fmode="little" id="fmLittle">
+      <div class="me">🐣</div>
+      <div class="mt"><div class="a">A little fast</div><div class="b">Fast until a time you choose — perfect for practising.</div></div>
+    </div>
+    <div id="littleWrap" style="display:none">
+      <div class="flabel">Finish my little fast at</div>
+      <input type="time" id="littleTime" value="12:00">
+    </div>
+    <div id="iftarWrap">
+      <div class="flabel">Know your exact iftar time? (optional)</div>
+      <input type="time" id="iftarTime" placeholder="--:--">
+      <div class="pnote" style="margin-top:6px">Leave blank to use your city's sunset time.</div>
+    </div>
+    <button class="btn" id="fastSave">Save 🌙</button>
+    <button class="btn ghost" id="fastClose">Close</button>
+  </div>
+</div>
+
+<!-- ===================== IFTAR CELEBRATION ===================== -->
+<div class="pop" id="iftarPop">
+  <div class="sheet">
+    <div class="pi">🌇</div>
+    <h3>It's iftar time!</h3>
+    <div class="md">You can break your fast now — mashallah! 🎉</div>
+    <div class="dua" style="margin-top:6px">
+      <div class="ar" style="font-size:26px">اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</div>
+      <div class="tl">Allahumma laka sumtu wa 'ala rizqika aftartu</div>
+      <div class="en">“O Allah, for You I fasted, and with Your food I open my fast.”</div>
+    </div>
+    <button class="btn" id="iftarHear">🔊 Hear the dua</button>
+    <button class="btn ghost" id="iftarClose">Bismillah — let's eat! 🤲</button>
+  </div>
+</div>
+
 <div class="wrap">
   <div class="top">
     <div class="brand">✦ Little Lanterns</div>
@@ -232,8 +390,67 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
     </div>
   </div>
 
+  <!-- ============ TODAY ============ -->
+  <div class="view on" id="vToday">
+    <div class="hero">
+      <span class="lantfloat" style="left:8%;top:0;animation-delay:.6s">🏮</span>
+      <span class="lantfloat" style="right:8%;top:6px;animation-delay:1.4s">🏮</span>
+      <div class="moon">🌙</div>
+      <div class="eyebrow" style="margin-top:2px">Ramadan Kareem</div>
+    </div>
+
+    <!-- fasting countdown -->
+    <div class="card fcard" id="fastCard">
+      <div class="glow"></div>
+      <button class="fgear" id="fastGear" title="Fasting settings">⚙️</button>
+      <div class="fmode" id="fMode">Fasting until sunset</div>
+      <div class="ring">
+        <svg width="184" height="184" viewBox="0 0 184 184">
+          <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c14e"/><stop offset="1" stop-color="#2fa39b"/></linearGradient></defs>
+          <circle class="track" cx="92" cy="92" r="80"/>
+          <circle class="fill" id="ringFill" cx="92" cy="92" r="80" stroke-dasharray="502.65" stroke-dashoffset="502.65"/>
+        </svg>
+        <div class="mid" id="ringMid">
+          <div class="cd" id="cdTime">--:--</div>
+          <div class="cdl" id="cdLbl">until iftar</div>
+        </div>
+      </div>
+      <div class="ftar" id="fTar"></div>
+    </div>
+
+    <!-- prayer times -->
+    <div class="card" id="prayCard">
+      <div class="eyebrow">Today's prayers 🕌</div>
+      <div class="ploc" id="plocBtn"><span>📍</span><b id="plocLbl">Sydney</b><span style="color:#8a93c0;font-size:13px">· change</span></div>
+      <div class="prows" id="prows"></div>
+      <div class="pnext" id="pNext"></div>
+      <div class="pnote">Tap a prayer when you've prayed it ✓ · Times are a guide — check your local masjid. 💛</div>
+    </div>
+
+    <!-- dua of the day -->
+    <div class="card">
+      <div class="eyebrow">Dua of the day 🤲</div>
+      <div class="dua" id="duaBody" style="margin-top:12px"></div>
+      <div class="learnrow">
+        <button class="btn ghost" id="duaHear">🔊 Hear it</button>
+        <button class="btn ghost" id="duaLearn">I learned it ✓</button>
+      </div>
+      <button class="btn sm" id="duaNext">Another dua 🔄</button>
+      <div class="learned">Duas learned: <b id="duaLN">0</b> / <b id="duaLT">6</b> 🌙</div>
+    </div>
+
+    <!-- today's deed quick link -->
+    <div class="card" id="todayDeed" style="cursor:pointer">
+      <div class="qd">
+        <div class="qi" id="tdIco">🏮</div>
+        <div class="qt"><div class="a" id="tdTitle">Light today's lantern</div><div class="b" id="tdDeed">One good deed a day 🌙</div></div>
+        <div class="go">→</div>
+      </div>
+    </div>
+  </div>
+
   <!-- ============ JOURNEY ============ -->
-  <div class="view on" id="vJourney">
+  <div class="view" id="vJourney">
     <div class="card">
       <div class="jhead">
         <div class="lantbig">🏮</div>
@@ -246,17 +463,18 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
     </div>
   </div>
 
-  <!-- ============ GAMES ============ -->
+  <!-- ============ PLAY ============ -->
   <div class="view" id="vGames">
     <!-- menu -->
     <div class="gpanel on" id="gMenu">
       <div class="eyebrow">Pick a game 🎮</div>
       <div class="gmenu" style="margin-top:14px">
         <div class="gtile" data-g="spin"><div class="gi">🎡</div><div class="gn">Good Deed Spin</div><div class="gd">Spin a kind deed to do today</div></div>
+        <div class="gtile" data-g="quiz"><div class="gi">❓</div><div class="gn">Ramadan Quiz</div><div class="gd">Fun questions, no wrong vibes</div></div>
         <div class="gtile" data-g="match"><div class="gi">🧩</div><div class="gn">Memory Match</div><div class="gd">Match the Ramadan pairs</div></div>
         <div class="gtile" data-g="names"><div class="gi">🤍</div><div class="gn">Allah's Names</div><div class="gd">Match the name to its meaning</div></div>
-        <div class="gtile" data-g="quiz"><div class="gi">❓</div><div class="gn">Ramadan Quiz</div><div class="gd">Fun questions, no wrong vibes</div></div>
         <div class="gtile" data-g="plate"><div class="gi">🍽️</div><div class="gn">Build Your Iftar</div><div class="gd">Make your dream iftar plate</div></div>
+        <div class="gtile" data-g="learnlink"><div class="gi">📖</div><div class="gn">Ramadan Stories</div><div class="gd">Learn the beautiful stories</div></div>
       </div>
     </div>
 
@@ -320,16 +538,26 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
     </div>
   </div>
 
-  <!-- ============ DUAS ============ -->
-  <div class="view" id="vDuas">
-    <div class="card">
-      <div class="dua" id="duaBody"></div>
-      <div class="learnrow">
-        <button class="btn ghost" id="duaHear">🔊 Hear it</button>
-        <button class="btn ghost" id="duaLearn">I learned it ✓</button>
+  <!-- ============ LEARN ============ -->
+  <div class="view" id="vLearn">
+    <div class="gpanel on" id="lMenu">
+      <div class="eyebrow">Ramadan stories 📖</div>
+      <div class="sub">Gentle stories for little hearts — read them together 💛</div>
+      <div class="lgrid" id="learnList"></div>
+    </div>
+    <div class="gpanel" id="lReader">
+      <button class="back" id="lBack">← Stories</button>
+      <div class="card lesson">
+        <div class="lhead" id="lIco">🌙</div>
+        <h3 id="lTitle"></h3>
+        <div class="lpage" id="lPage"></div>
+        <div class="ldots" id="lDots"></div>
+        <div class="lrowbtn">
+          <button class="btn ghost" id="lPrev">← Back</button>
+          <button class="btn" id="lNext">Next →</button>
+        </div>
+        <button class="btn ghost" id="lHear" style="margin-top:8px">🔊 Read it to me</button>
       </div>
-      <button class="btn" id="duaNext">Next dua 🔄</button>
-      <div class="learned">Duas learned: <b id="duaLN">0</b> / <b id="duaLT">6</b> 🌙</div>
     </div>
   </div>
 
@@ -345,15 +573,18 @@ h1,h2,h3,.hand{font-family:'Hand',sans-serif;font-weight:400;}
 
   <div class="foot">
     Little Lanterns · The Ramadan Game 🌙<br>
-    <a href="/">About the pack</a> · @littlelanternsau
+    <a href="/">About Little Lanterns</a> · @littlelanternsau
   </div>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <!-- ===================== bottom nav ===================== -->
 <div class="nav" id="nav">
-  <button data-v="vJourney" class="on"><span class="ni">🏮</span>Journey</button>
-  <button data-v="vGames"><span class="ni">🎮</span>Games</button>
-  <button data-v="vDuas"><span class="ni">🤲</span>Duas</button>
+  <button data-v="vToday" class="on"><span class="ni">🌙</span>Today</button>
+  <button data-v="vJourney"><span class="ni">🏮</span>Journey</button>
+  <button data-v="vGames"><span class="ni">🎮</span>Play</button>
+  <button data-v="vLearn"><span class="ni">📖</span>Learn</button>
   <button data-v="vRewards"><span class="ni">⭐</span>Rewards</button>
 </div>
 
@@ -369,6 +600,13 @@ function buzz(ms){if(navigator.vibrate)try{navigator.vibrate(ms);}catch(e){}}
 function speak(t){try{if(!('speechSynthesis'in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.95;u.pitch=1.05;speechSynthesis.speak(u);}catch(e){}}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function confetti(){var e=['🌙','⭐','✨','💛','🏮'];for(var i=0;i<28;i++){(function(i){var s=document.createElement('div');s.className='confetti';s.textContent=e[i%e.length];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*2)+'s';s.style.animationDelay=(Math.random()*.4)+'s';s.style.fontSize=(18+Math.random()*22)+'px';document.body.appendChild(s);setTimeout(function(){s.remove();},4600);})(i);}}
+var _tt;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(_tt);_tt=setTimeout(function(){t.classList.remove('on');},3200);}
+function pad(n){return (n<10?'0':'')+n;}
+function todayKey(){var d=new Date();return ''+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());}
+
+/* starfield */
+(function(){var sky=$('sky');if(!sky)return;var n=window.innerWidth<420?34:46;var h='';for(var i=0;i<n;i++){var sz=(Math.random()*2+1).toFixed(1);h+='<div class="star" style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+(2+Math.random()*4).toFixed(1)+'s;animation-delay:'+(Math.random()*4).toFixed(1)+'s"></div>';}sky.innerHTML=h;})();
 
 /* ========================================================= LICENSE GATE */
 (function(){
@@ -421,13 +659,15 @@ function confetti(){var e=['🌙','⭐','✨','💛','🏮'];for(var i=0;i<28;i+
 var BAND=LS('ll_play_age','mid');            // little | mid | big
 var STARS=+(LS('ll_play_stars','0')||0);
 var DAYS=jget('ll_play_days',[]);            // lit lantern day numbers
-var FLAGS=jget('ll_play_flags',{});          // quizAce, matchWin, namesWin
+var FLAGS=jget('ll_play_flags',{});          // quizAce, matchWin, namesWin, fastDone, prayedOnce
 var DUASL=jget('ll_play_duas',[]);           // learned dua indices
+var LEARNED=jget('ll_play_learned',[]);      // read lesson ids
 var NAME=LS('ll_play_name','');
 
 function saveDays(){jset('ll_play_days',DAYS);}
 function addStar(n){STARS+=(n||1);LSet('ll_play_stars',STARS);paintStars();}
 function hasDay(d){return DAYS.indexOf(d)>-1;}
+function setFlag(f){if(!FLAGS[f]){FLAGS[f]=true;jset('ll_play_flags',FLAGS);}}
 
 /* ========================================================= CONTENT */
 var MISSIONS=[
@@ -489,25 +729,283 @@ var QUIZ=[
  ["What do we call the meal before dawn?",["Suhoor","Iftar","Dessert"],0,['mid','big']],
  ["How many daily prayers do Muslims have?",["Five","Two","Ten"],0,['mid','big']],
  ["Fasting means no food or drink from…?",["Dawn to sunset","All week","Only lunch"],0,['mid','big']],
+ ["How many Pillars of Islam are there?",["Five","Three","Ten"],0,['mid','big']],
+ ["Where did the Prophet ﷺ go to be alone and worship?",["A cave called Hira","A big castle","A library"],0,['mid','big']],
+ ["Which angel brought the Qur'an to the Prophet ﷺ?",["Jibreel","Israfeel","Nobody"],0,['mid','big']],
  ["Giving to people in need is called…?",["Sadaqah (charity)","Shopping","Napping"],0,['big']],
- ["In Ramadan the Qur'an was first…?",["Revealed","Printed","Hidden"],0,['big']]
+ ["In Ramadan the Qur'an was first…?",["Revealed","Printed","Hidden"],0,['big']],
+ ["What was the very first word of the Qur'an?",["Read (Iqra)","Run","Sleep"],0,['big']],
+ ["Who was the first leader (caliph) after the Prophet ﷺ?",["Abu Bakr","Umar","Ali"],0,['big']],
+ ["The special night better than 1000 months is called…?",["Laylat al-Qadr","Laylat as-Sabt","Eid night"],0,['big']]
 ];
 var FOODS=['🌴','💧','🍲','🍚','🍗','🥗','🍉','🥟','🥛','🍞','🍇','🫒'];
 
+/* lessons — gentle, mainstream stories */
+var LESSONS=[
+ {id:'why',ico:'🌙',title:'Why do we fast?',blurb:'The beautiful reasons behind Ramadan.',pages:[
+   "Ramadan is the most special month of the whole year! 🌙\n\nIn Ramadan, Muslims fast — that means no food or drink from dawn (Fajr) all the way until sunset (Maghrib).",
+   "Why do we do it? Because Allah asked us to. 💛\n\nFasting is one of the Five Pillars of Islam — five big, beautiful things that hold our deen up strong. 🕌",
+   "Fasting teaches us to be patient and strong, and to say no even when it's hard.\n\nEvery time you fast for Allah, it makes your heart shine. ✨",
+   "When our tummy feels a little empty, we remember children who don't always have enough food.\n\nSo in Ramadan we share more, give charity, and care for others. 🤲",
+   "It's also a month to get closer to Allah — reading Qur'an, praying, and making lots of dua.\n\nRamadan Mubarak! 🌙"
+ ]},
+ {id:'origin',ico:'📖',title:'The night the Qur\'an began',blurb:'How Ramadan became so special.',pages:[
+   "Long ago, the Prophet Muhammad ﷺ loved to go to a quiet cave called Hira, on a mountain near Makkah, to think about Allah. 🏔️",
+   "One night in the month of Ramadan, something amazing happened.\n\nThe Angel Jibreel (Gabriel) came to him. 👼",
+   "Jibreel said: “Iqra!” — which means “Read!”\n\nThese were the very first words of the Qur'an that Allah sent down. 📖",
+   "That special night is called Laylat al-Qadr — the Night of Power. It is better than a thousand months!\n\nThat's why Ramadan is so special: it's the month the Qur'an began. 🌟",
+   "Later, Allah told the Muslims to fast in Ramadan every year — to remember, to grow, and to thank Him for the Qur'an. 🤲"
+ ]},
+ {id:'qadr',ico:'🌟',title:'The Night of Power',blurb:'A night better than 1000 months.',pages:[
+   "In the last ten nights of Ramadan hides a night more precious than any other — Laylat al-Qadr, the Night of Power. 🌙",
+   "Allah tells us that worshipping on this one night is better than worshipping for a thousand months — that's more than 83 years! 😮",
+   "No one knows the exact night, but we look for it especially on the odd nights: the 21st, 23rd, 25th, 27th and 29th.",
+   "On these nights we pray, read Qur'an, and ask Allah for everything good. A lovely dua to say is:\n\n“Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni.”\n\n“O Allah, You love to forgive, so please forgive me.” 💛"
+ ]},
+ {id:'ashara',ico:'🤍',title:'Ten friends promised Paradise',blurb:'The Ten Given Glad Tidings.',pages:[
+   "The Prophet Muhammad ﷺ had many brave and loving friends, called the Companions.\n\nTen of them were given wonderful news while they were still alive: a promise of Jannah (Paradise)! 🤍\n\nWe call them Al-'Ashara al-Mubashshara — the Ten Given Glad Tidings. May Allah be pleased with them all.",
+   "1. Abu Bakr as-Siddiq — the Prophet's closest friend, and the first leader after him.\n\n2. Umar ibn al-Khattab — strong, fair and just.\n\n3. Uthman ibn Affan — gentle and very generous; he gathered the Qur'an into one book.\n\n4. Ali ibn Abi Talib — the Prophet's cousin, brave and wise.\n\n5. Talhah ibn 'Ubaydullah — who protected the Prophet ﷺ in battle.",
+   "6. Az-Zubayr ibn al-'Awwam — a brave knight of Islam.\n\n7. 'Abd ar-Rahman ibn 'Awf — a kind, successful trader who gave lots in charity.\n\n8. Sa'd ibn Abi Waqqas — a great and early Muslim.\n\n9. Sa'id ibn Zayd — one of the first to believe.\n\n10. Abu 'Ubaydah ibn al-Jarrah — called “the trusted one” of the Ummah.",
+   "They loved Allah and His Messenger ﷺ with all their hearts, and they were kind, honest and brave.\n\nWe try to be like them, in sha Allah. 🌙"
+ ]},
+ {id:'caliphs',ico:'🕌',title:'The four wise leaders',blurb:'The Rightly-Guided Caliphs.',pages:[
+   "After the Prophet Muhammad ﷺ, four of his best friends led the Muslims, one after another.\n\nWe call them the Rightly-Guided Caliphs. 🕌",
+   "1. Abu Bakr as-Siddiq — so truthful that everyone trusted him. He kept the Muslims strong and united. 💛",
+   "2. Umar ibn al-Khattab — famous for being fair to everyone, rich or poor. He even walked around at night to make sure no one was hungry. 🌙",
+   "3. Uthman ibn Affan — shy, kind and generous. He made sure every Muslim could read the very same Qur'an. 📖",
+   "4. Ali ibn Abi Talib — raised by the Prophet ﷺ himself, known for his bravery and wisdom.\n\nMay Allah be pleased with them all. 🤍"
+ ]},
+ {id:'pillars',ico:'🖐️',title:'The Five Pillars',blurb:'The five things every Muslim does.',pages:[
+   "Islam stands strong on Five Pillars — five big, beautiful things every Muslim tries to do. 🖐️",
+   "1. Shahadah — saying and believing with your heart: there is no god but Allah, and Muhammad ﷺ is His Messenger. 🤍",
+   "2. Salah — praying five times every single day. 🕌",
+   "3. Zakah — giving charity to people in need. 💛",
+   "4. Sawm — fasting in the month of Ramadan. 🌙",
+   "5. Hajj — the special journey to Makkah, once in a lifetime for those who are able. 🕋"
+ ]}
+];
+
+/* ========================================================= PRAYER ENGINE */
+function dsin(d){return Math.sin(d*Math.PI/180);}function dcos(d){return Math.cos(d*Math.PI/180);}
+function dtan(d){return Math.tan(d*Math.PI/180);}function darcsin(x){return Math.asin(x)*180/Math.PI;}
+function darccos(x){return Math.acos(x)*180/Math.PI;}function darctan2(y,x){return Math.atan2(y,x)*180/Math.PI;}
+function darccot(x){return Math.atan2(1,x)*180/Math.PI;}
+function fixAngle(a){a=a-360*Math.floor(a/360);return a<0?a+360:a;}
+function fixHour(a){a=a-24*Math.floor(a/24);return a<0?a+24:a;}
+function julianD(y,m,d){if(m<=2){y-=1;m+=12;}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5;}
+function sunPos(jd){var D=jd-2451545.0;var g=fixAngle(357.529+0.98560028*D);var q=fixAngle(280.459+0.98564736*D);
+  var L=fixAngle(q+1.915*dsin(g)+0.020*dsin(2*g));var e=23.439-0.00000036*D;var decl=darcsin(dsin(e)*dsin(L));
+  var RA=fixHour(darctan2(dcos(e)*dsin(L),dcos(L))/15);return {decl:decl,eqt:q/15-RA};}
+var METHODS={MWL:{n:'Muslim World League',fajr:18,isha:17},ISNA:{n:'ISNA (N. America)',fajr:15,isha:15},
+  Egypt:{n:'Egyptian',fajr:19.5,isha:17.5},Karachi:{n:'Karachi',fajr:18,isha:18},Makkah:{n:'Umm al-Qura (Makkah)',fajr:18.5,ishaMin:90}};
+// returns {fajr,sunrise,dhuhr,asr,maghrib,isha} as hours (local)
+function prayTimes(lat,lon,tz,y,m,d,method,asrHanafi){
+  var mo=METHODS[method]||METHODS.MWL;var asrF=asrHanafi?2:1;
+  var jDate=julianD(y,m,d)-lon/(15*24);
+  function mid(t){return fixHour(12-sunPos(jDate+t).eqt);}
+  function ang(a,t,ccw){var decl=sunPos(jDate+t).decl;var noon=mid(t);
+    var inner=(-dsin(a)-dsin(lat)*dsin(decl))/(dcos(lat)*dcos(decl));inner=Math.max(-1,Math.min(1,inner));
+    var h=darccos(inner)/15;return noon+(ccw?-h:h);}
+  function asr(t){var decl=sunPos(jDate+t).decl;var a=-darccot(asrF+dtan(Math.abs(lat-decl)));return ang(a,t,false);}
+  var g={fajr:5/24,sunrise:6/24,dhuhr:12/24,asr:13/24,sunset:18/24,isha:18/24},t={};
+  for(var p=0;p<2;p++){t.fajr=ang(mo.fajr,g.fajr,true);t.sunrise=ang(0.833,g.sunrise,true);t.dhuhr=mid(g.dhuhr);
+    t.asr=asr(g.asr);t.sunset=ang(0.833,g.sunset,false);t.maghrib=t.sunset;
+    t.isha=mo.ishaMin?(t.maghrib+mo.ishaMin/60):ang(mo.isha,g.isha,false);
+    g={fajr:t.fajr/24,sunrise:t.sunrise/24,dhuhr:t.dhuhr/24,asr:t.asr/24,sunset:t.sunset/24,isha:t.isha/24};}
+  var adj=tz-lon/15,o={};['fajr','sunrise','dhuhr','asr','maghrib','isha'].forEach(function(k){o[k]=fixHour(t[k]+adj);});
+  return o;
+}
+function hhmm(h){var m=Math.round(h*60);m=((m%1440)+1440)%1440;var H=Math.floor(m/60),M=m%60;var ap=H<12?'am':'pm';var h12=H%12;if(h12===0)h12=12;return h12+':'+pad(M)+' '+ap;}
+
+/* location + settings */
+var CITIES=[['Sydney',-33.8688,151.2093],['Melbourne',-37.8136,144.9631],['Brisbane',-27.4698,153.0251],['Perth',-31.9523,115.8613],['Adelaide',-34.9285,138.6007],['Canberra',-35.2809,149.1300],['Gold Coast',-28.0167,153.4000],['Auckland',-36.8485,174.7633],['London',51.5074,-0.1278]];
+function getLoc(){return jget('ll_play_loc',{lat:-33.8688,lon:151.2093,label:'Sydney'});}
+function getMethod(){return LS('ll_play_method','MWL');}
+function getAsr(){return LS('ll_play_asr','std');}
+function getFast(){return jget('ll_play_fast',{mode:'sunset',little:'12:00',iftarSet:''});}
+
+// returns {times:{...hours}, dateObj, tz}
+function todaysTimes(){
+  var now=new Date();var tz=-now.getTimezoneOffset()/60;var loc=getLoc();
+  var t=prayTimes(loc.lat,loc.lon,tz,now.getFullYear(),now.getMonth()+1,now.getDate(),getMethod(),getAsr()==='hanafi');
+  return {t:t,tz:tz,loc:loc};
+}
+function tomorrowFajr(){
+  var now=new Date();var tz=-now.getTimezoneOffset()/60;var loc=getLoc();var d=new Date(now.getTime()+86400000);
+  var t=prayTimes(loc.lat,loc.lon,tz,d.getFullYear(),d.getMonth()+1,d.getDate(),getMethod(),getAsr()==='hanafi');
+  return t.fajr;
+}
+// make a Date today at hour-of-day h
+function dateAt(h){var d=new Date();d.setHours(0,0,0,0);return new Date(d.getTime()+Math.round(h*3600000));}
+
 /* ========================================================= NAV */
-var views=['vJourney','vGames','vDuas','vRewards'];
+var views=['vToday','vJourney','vGames','vLearn','vRewards'];
 function go(v){
   views.forEach(function(x){$(x).classList.toggle('on',x===v);});
   document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);});
+  if(v==='vToday'){paintToday();tickFast();}
   if(v==='vRewards')paintRewards();
   if(v==='vGames')showGame(null);
+  if(v==='vLearn')showLesson(null);
   window.scrollTo(0,0);
 }
 document.querySelectorAll('#nav button').forEach(function(b){b.onclick=function(){go(b.dataset.v);buzz(12);};});
 
+/* ========================================================= TODAY / COUNTDOWN */
+var CIRC=2*Math.PI*80; // 502.65
+$('ringFill').setAttribute('stroke-dasharray',CIRC.toFixed(2));
+function ringSet(frac){frac=Math.max(0,Math.min(1,frac));$('ringFill').setAttribute('stroke-dashoffset',(CIRC*(1-frac)).toFixed(2));}
+
+function fastTargetHour(){
+  var f=getFast();var tt=todaysTimes().t;
+  if(f.mode==='little'){var p=(f.little||'12:00').split(':');return (+p[0])+(+p[1])/60;}
+  if(f.iftarSet){var q=f.iftarSet.split(':');return (+q[0])+(+q[1])/60;}
+  return tt.maghrib;
+}
+function tickFast(){
+  if(!$('vToday').classList.contains('on'))return;
+  var now=new Date();var nowH=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+  var tt=todaysTimes().t;var f=getFast();
+  var fajrH=tt.fajr;var targetH=fastTargetHour();
+  $('fMode').textContent=f.mode==='little'?'My little fast 🐣':'Fasting until sunset 🌇';
+  var cd=$('cdTime'),lbl=$('cdLbl'),ftar=$('fTar');
+  // state: before fajr -> suhoor; fajr..target -> counting; after target -> iftar
+  if(nowH<fajrH){
+    var secs=Math.max(0,Math.round((fajrH-nowH)*3600));
+    cd.textContent=fmtCD(secs);lbl.textContent='until Fajr — suhoor time 🌅';
+    ringSet(0);ftar.innerHTML='Fast begins at <b>'+hhmm(fajrH)+'</b>';
+  } else if(nowH<targetH){
+    var secs2=Math.max(0,Math.round((targetH-nowH)*3600));
+    cd.textContent=fmtCD(secs2);lbl.textContent=f.mode==='little'?'until your fast finishes':'until iftar 🌇';
+    ringSet((nowH-fajrH)/(targetH-fajrH));
+    ftar.innerHTML=(f.mode==='little'?'Finishes at <b>':'Iftar at <b>')+hhmm(targetH)+'</b>';
+  } else {
+    cd.innerHTML='<span class="ec">🎉</span>';lbl.textContent=f.mode==='little'?'little fast done!':"it's iftar!";
+    ringSet(1);ftar.innerHTML='<span class="iftarbig">Mashallah — enjoy! 🌙</span>';
+    maybeIftarCheer();
+  }
+}
+function fmtCD(secs){var h=Math.floor(secs/3600),m=Math.floor((secs%3600)/60),s=secs%60;
+  return h>0?(h+':'+pad(m)+':'+pad(s)):(pad(m)+':'+pad(s));}
+function maybeIftarCheer(){
+  var k=todayKey();
+  if(LS('ll_play_iftar_cheer','')===k)return;
+  // only auto-celebrate if the app saw the moment live this session
+  if(!window.__fastWasCounting)return;
+  window.__fastWasCounting=false;
+  LSet('ll_play_iftar_cheer',k);
+  setFlag('fastDone');checkBadges();
+  confetti();buzz([60,70,90,70,120]);
+  $('iftarPop').classList.add('on');
+}
+// track whether we were mid-fast this session (so the cheer only fires on a live cross)
+(function(){var now=new Date();var nowH=now.getHours()+now.getMinutes()/60;var tt=todaysTimes().t;
+  if(nowH>=tt.fajr&&nowH<fastTargetHour())window.__fastWasCounting=true;})();
+$('iftarHear').onclick=function(){speak("Allahumma laka sumtu wa 'ala rizqika aftartu");};
+$('iftarClose').onclick=function(){$('iftarPop').classList.remove('on');};
+
+function paintToday(){
+  paintPrayers();
+  // today's deed quick card
+  var next=DAYS.length; // count lit; next day to do = next+1
+  var dayN=Math.min(next+1,30);var done=DAYS.length>=30;
+  if(done){$('tdIco').textContent='🏆';$('tdTitle').textContent='All 30 lanterns lit!';$('tdDeed').textContent='See your certificate in Rewards 🌙';}
+  else{var m=MISSIONS[dayN-1];$('tdIco').textContent=m[0];$('tdTitle').textContent='Light lantern '+dayN;$('tdDeed').textContent=m[1];}
+}
+$('todayDeed').onclick=function(){var done=DAYS.length>=30;if(done){go('vRewards');return;}go('vJourney');setTimeout(function(){openMission(Math.min(DAYS.length+1,30));},260);};
+
+/* prayer rows */
+var PRNAMES=[['fajr','🌅','Fajr'],['sunrise','☀️','Sunrise'],['dhuhr','🕛','Dhuhr'],['asr','🌤️','Asr'],['maghrib','🌇','Maghrib'],['isha','🌙','Isha']];
+function prayedToday(){return jget('ll_play_prayed_'+todayKey(),[]);}
+function paintPrayers(){
+  var loc=getLoc();$('plocLbl').textContent=loc.label;
+  var tt=todaysTimes().t;var now=new Date();var nowH=now.getHours()+now.getMinutes()/60;
+  // which is the next prayer (skip sunrise as a "prayer")
+  var order=['fajr','dhuhr','asr','maghrib','isha'];var nextKey=null,nextH=null;
+  for(var i=0;i<order.length;i++){if(tt[order[i]]>nowH){nextKey=order[i];nextH=tt[order[i]];break;}}
+  var rolloverFajr=false;if(!nextKey){nextKey='fajr';nextH=tomorrowFajr()+24;rolloverFajr=true;}
+  var pr=prayedToday();
+  var box=$('prows');box.innerHTML='';
+  PRNAMES.forEach(function(p){
+    var key=p[0];var el=document.createElement('div');el.className='prow'+(key===nextKey&&!rolloverFajr?' next':'')+(pr.indexOf(key)>-1?' prayed':'');
+    el.innerHTML='<span class="pic">'+p[1]+'</span><span class="pnm">'+p[2]+'</span><span class="pt">'+hhmm(tt[key])+'</span>'+(key==='sunrise'?'<span style="width:22px"></span>':'<span class="ck">✓</span>');
+    if(key!=='sunrise')el.onclick=function(){togglePrayed(key);};
+    box.appendChild(el);
+  });
+  // next prayer line
+  var nm={fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'}[nextKey];
+  var diff=(nextH-nowH);var hh=Math.floor(diff),mm=Math.round((diff-hh)*60);if(mm===60){hh++;mm=0;}
+  $('pNext').innerHTML='Next: <b>'+nm+'</b> in '+(hh>0?hh+'h ':'')+mm+'m'+(rolloverFajr?' (tomorrow)':'');
+}
+var _lastNext=null;
+function tickPrayers(){
+  if(!$('vToday').classList.contains('on'))return;
+  var tt=todaysTimes().t;var now=new Date();var nowH=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+  var order=['fajr','dhuhr','asr','maghrib','isha'];var nm={fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'};
+  // gentle reminder when a prayer time arrives
+  order.forEach(function(k){var mins=(nowH-tt[k])*60;
+    if(mins>=0&&mins<0.6){var key='ll_pr_'+todayKey()+'_'+k;if(LS(key,'')!=='1'){LSet(key,'1');toast('🕌 It\'s time for '+nm[k]);buzz([40,60,40]);}}
+  });
+  paintPrayers();
+}
+function togglePrayed(key){
+  var k='ll_play_prayed_'+todayKey();var arr=prayedToday();var i=arr.indexOf(key);
+  if(i>-1)arr.splice(i,1);else{arr.push(key);buzz(30);setFlag('prayedOnce');checkBadges();}
+  jset(k,arr);paintPrayers();
+}
+$('plocBtn').onclick=openLoc;
+
+/* ========================================================= LOCATION SHEET */
+var _tmpLoc=null,_tmpMethod=null,_tmpAsr=null;
+function openLoc(){
+  _tmpLoc=getLoc();_tmpMethod=getMethod();_tmpAsr=getAsr();
+  var cc=$('cityChips');cc.innerHTML='';CITIES.forEach(function(c){var e=document.createElement('div');e.className='chip'+(c[0]===_tmpLoc.label?' on':'');e.textContent=c[0];e.onclick=function(){_tmpLoc={lat:c[1],lon:c[2],label:c[0]};renderLocChips();};cc.appendChild(e);});
+  var mc=$('methodChips');mc.innerHTML='';for(var mk in METHODS){(function(mk){var e=document.createElement('div');e.className='chip'+(mk===_tmpMethod?' on':'');e.textContent=METHODS[mk].n;e.dataset.mk=mk;e.onclick=function(){_tmpMethod=mk;renderLocChips();};mc.appendChild(e);})(mk);}
+  var ac=$('asrChips');ac.innerHTML='';[['std','Standard'],['hanafi','Hanafi']].forEach(function(a){var e=document.createElement('div');e.className='chip'+(a[0]===_tmpAsr?' on':'');e.textContent=a[1];e.dataset.ak=a[0];e.onclick=function(){_tmpAsr=a[0];renderLocChips();};ac.appendChild(e);});
+  $('locSheet').classList.add('on');
+}
+function renderLocChips(){
+  document.querySelectorAll('#cityChips .chip').forEach(function(e){e.classList.toggle('on',e.textContent===_tmpLoc.label);});
+  document.querySelectorAll('#methodChips .chip').forEach(function(e){e.classList.toggle('on',e.dataset.mk===_tmpMethod);});
+  document.querySelectorAll('#asrChips .chip').forEach(function(e){e.classList.toggle('on',e.dataset.ak===_tmpAsr);});
+}
+$('geoBtn').onclick=function(){
+  if(!navigator.geolocation){toast('Location isn\'t available on this device');return;}
+  $('geoBtn').textContent='Finding you…';$('geoBtn').disabled=true;
+  navigator.geolocation.getCurrentPosition(function(pos){
+    _tmpLoc={lat:pos.coords.latitude,lon:pos.coords.longitude,label:'My location'};
+    $('geoBtn').textContent='📍 Got it!';$('geoBtn').disabled=false;renderLocChips();
+  },function(){$('geoBtn').textContent='📡 Use my location';$('geoBtn').disabled=false;toast('Couldn\'t get your location — pick a city instead');},{timeout:8000,maximumAge:600000});
+};
+$('locSave').onclick=function(){jset('ll_play_loc',_tmpLoc);LSet('ll_play_method',_tmpMethod);LSet('ll_play_asr',_tmpAsr);$('locSheet').classList.remove('on');paintToday();tickFast();buzz(25);toast('Prayer times updated 🌙');};
+$('locClose').onclick=function(){$('locSheet').classList.remove('on');};
+
+/* ========================================================= FASTING SHEET */
+$('fastGear').onclick=openFast;
+function openFast(){
+  var f=getFast();
+  $('littleTime').value=f.little||'12:00';
+  $('iftarTime').value=f.iftarSet||'';
+  setFmode(f.mode);
+  $('fastSheet').classList.add('on');
+}
+var _fmode='sunset';
+function setFmode(m){_fmode=m;$('fmSunset').classList.toggle('on',m==='sunset');$('fmLittle').classList.toggle('on',m==='little');
+  $('littleWrap').style.display=m==='little'?'block':'none';$('iftarWrap').style.display=m==='sunset'?'block':'none';}
+$('fmSunset').onclick=function(){setFmode('sunset');};
+$('fmLittle').onclick=function(){setFmode('little');};
+$('fastSave').onclick=function(){
+  var f={mode:_fmode,little:$('littleTime').value||'12:00',iftarSet:_fmode==='sunset'?($('iftarTime').value||''):''};
+  jset('ll_play_fast',f);$('fastSheet').classList.remove('on');
+  // reset today's cheer so a new target can celebrate
+  window.__fastWasCounting=true;tickFast();buzz(25);toast('Fasting saved 🌙');
+};
+$('fastClose').onclick=function(){$('fastSheet').classList.remove('on');};
+
 /* ========================================================= GAMES sub-nav */
 var panels={spin:'gSpin',match:'gMatch',names:'gNames',quiz:'gQuiz',plate:'gPlate'};
 function showGame(g){
+  if(g==='learnlink'){go('vLearn');return;}
   $('gMenu').classList.toggle('on',!g);
   for(var k in panels){$(panels[k]).classList.toggle('on',g===k);}
   if(g==='match')newGame();
@@ -521,12 +1019,12 @@ document.querySelectorAll('[data-bk]').forEach(function(b){b.onclick=function(){
 /* ========================================================= JOURNEY */
 function paintJourney(){
   var b=$('board');b.innerHTML='';
-  var todayIdx=DAYS.length; // next unlit day = "today" hint
+  var todayIdx=DAYS.length;
   for(var i=1;i<=30;i++){(function(i){
     var lit=hasDay(i);
     var el=document.createElement('div');
     el.className='lant'+(lit?' lit':'')+((!lit&&i===todayIdx+1)?' today':'');
-    el.innerHTML='<div class="ic">'+(lit?'🏮':'🏮')+'</div><div class="d">'+i+'</div>';
+    el.innerHTML='<div class="ic">🏮</div><div class="d">'+i+'</div>';
     el.onclick=function(){openMission(i);};
     b.appendChild(el);
   })(i);}
@@ -675,7 +1173,7 @@ function addFood(f){
 $('plateClear').onclick=clearPlate;
 $('plateBless').onclick=function(){if($('plate').children.length===0){addFood('🌴');addFood('💧');}confetti();buzz([40,60,40]);speak('Bismillah');};
 
-/* ========================================================= DUAS */
+/* ========================================================= DUA (on Today) */
 var duaIx=(new Date().getDate())%DUAS.length;
 function paintDua(){var d=DUAS[duaIx];
   $('duaBody').innerHTML='<div class="tag">'+esc(d[0])+'</div><div class="ar">'+esc(d[1])+'</div><div class="tl">'+esc(d[2])+'</div><div class="en">“'+esc(d[3])+'”</div>';
@@ -686,12 +1184,55 @@ $('duaNext').onclick=function(){duaIx=(duaIx+1)%DUAS.length;paintDua();buzz(14);
 $('duaHear').onclick=function(){var d=DUAS[duaIx];speak(d[2]+'. '+d[3]);};
 $('duaLearn').onclick=function(){if(DUASL.indexOf(duaIx)<0){DUASL.push(duaIx);jset('ll_play_duas',DUASL);addStar(1);confetti();buzz(50);paintDua();checkBadges();}};
 
+/* ========================================================= LEARN */
+var curLesson=null,lPage=0;
+function renderLearnList(){
+  var box=$('learnList');box.innerHTML='';
+  LESSONS.forEach(function(L){var read=LEARNED.indexOf(L.id)>-1;
+    var e=document.createElement('div');e.className='lrow'+(read?' read':'');
+    e.innerHTML='<span class="li">'+L.ico+'</span><span class="lt"><span class="a">'+esc(L.title)+'</span><span class="b">'+esc(L.blurb)+'</span></span><span class="lg">'+(read?'✓':'→')+'</span>';
+    e.onclick=function(){openLesson(L.id);};box.appendChild(e);
+  });
+}
+function showLesson(id){ // null = menu
+  $('lMenu').classList.toggle('on',!id);
+  $('lReader').classList.toggle('on',!!id);
+  if(!id)renderLearnList();
+}
+function openLesson(id){
+  curLesson=LESSONS.filter(function(L){return L.id===id;})[0];lPage=0;
+  showLesson(id);renderLessonPage();
+}
+function renderLessonPage(){
+  var L=curLesson;if(!L)return;
+  $('lIco').textContent=L.ico;$('lTitle').textContent=L.title;
+  $('lPage').textContent=L.pages[lPage];
+  var dots='';for(var i=0;i<L.pages.length;i++)dots+='<i class="'+(i===lPage?'on':'')+'"></i>';$('lDots').innerHTML=dots;
+  $('lPrev').style.visibility=lPage>0?'visible':'hidden';
+  var last=lPage===L.pages.length-1;
+  $('lNext').textContent=last?'Finish 🌙':'Next →';
+}
+$('lPrev').onclick=function(){if(lPage>0){lPage--;renderLessonPage();buzz(10);}};
+$('lNext').onclick=function(){
+  var L=curLesson;if(!L)return;
+  if(lPage<L.pages.length-1){lPage++;renderLessonPage();buzz(10);return;}
+  // finished
+  if(LEARNED.indexOf(L.id)<0){LEARNED.push(L.id);jset('ll_play_learned',LEARNED);addStar(1);confetti();buzz([40,60,40]);checkBadges();}
+  showLesson(null);
+};
+$('lHear').onclick=function(){if(curLesson)speak(curLesson.pages[lPage].replace(/[؀-ۿ]/g,''));};
+$('lBack').onclick=function(){showLesson(null);};
+
 /* ========================================================= REWARDS + BADGES */
 var BADGES=[
  ['first','🌱','First Step',function(){return DAYS.length>=1;}],
+ ['week','📅','One Week',function(){return DAYS.length>=7;}],
  ['stars','⭐','Ten Stars',function(){return STARS>=10;}],
  ['half','🏮','Halfway',function(){return DAYS.length>=15;}],
+ ['faster','⏳','Fasting Star',function(){return !!FLAGS.fastDone;}],
+ ['prayer','🕌','On Time',function(){return !!FLAGS.prayedOnce;}],
  ['duas','🤲','Dua Learner',function(){return DUASL.length>=DUAS.length;}],
+ ['scholar','📚','Little Scholar',function(){return LEARNED.length>=LESSONS.length;}],
  ['quiz','🧠','Quiz Star',function(){return !!FLAGS.quizAce;}],
  ['match','🧩','Match Master',function(){return !!FLAGS.matchWin;}],
  ['names','🤍','Name Knower',function(){return !!FLAGS.namesWin;}],
@@ -722,7 +1263,6 @@ function paintRewards(){
 /* ========================================================= AGE PILLS */
 function paintAges(){document.querySelectorAll('.age').forEach(function(a){a.classList.toggle('on',a.dataset.age===BAND);});}
 document.querySelectorAll('.age').forEach(function(a){a.onclick=function(){BAND=a.dataset.age;LSet('ll_play_age',BAND);paintAges();
-  // refresh band-dependent games
   newGame();newNames();startQuiz();
   resetSpin();buzz(18);};});
 function resetSpin(){deedEl.innerHTML='<span><span class="ico">🎡</span>Tap to spin your good deed!</span>';spinBtn.textContent='Spin my good deed ✨';spinBtn.disabled=false;didBtn.style.display='none';hearBtn.style.display='none';claimed=false;curDeed='';$('doneLine').style.display='none';}
@@ -739,9 +1279,14 @@ function paintGreet(){$('greet').textContent=NAME?('Assalamu alaikum, '+NAME+'! 
 /* ========================================================= BOOT (after unlock) */
 window.__llStart=function(){
   paintAges();paintGreet();paintStars();
-  paintJourney();newGame();newNames();paintDua();buildTray();
+  paintJourney();newGame();newNames();paintDua();buildTray();renderLearnList();
+  paintToday();tickFast();
   checkBadges();
   maybeName();
+  // live tickers (countdown + prayer reminders)
+  setInterval(function(){tickFast();},1000);
+  setInterval(function(){tickPrayers();},5000);
+  tickPrayers();
 };
 // if the gate unlocked before __llStart was defined (sync master/?key or already-unlocked), run it now
 if(window.__llPending){window.__llPending=false;window.__llStart();}
