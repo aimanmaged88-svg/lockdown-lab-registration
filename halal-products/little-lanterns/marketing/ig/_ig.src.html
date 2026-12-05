@@ -1,0 +1,178 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Hand';src:url('fonts/PatrickHand.ttf');}
+@font-face{font-family:'Body';src:url('fonts/Nunito.ttf');font-weight:100 900;}
+@font-face{font-family:'Ar';src:url('fonts/Amiri.ttf');}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#333;}
+.frame{position:relative;overflow:hidden;color:#fff;font-family:'Body',sans-serif;margin:18px auto;
+  background:radial-gradient(130% 80% at 20% 10%,#2a3570 0%,#1a2149 50%,#0f1536 100%);}
+.c{width:1080px;height:1350px;}
+.st{width:1080px;height:1920px;}
+.hl{width:1080px;height:1080px;}
+.bg{position:absolute;inset:0;width:100%;height:100%;}
+.pad{position:absolute;inset:0;display:flex;flex-direction:column;z-index:2;padding:96px 84px;}
+.eyebrow{font-family:'Body';font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#f2c14e;font-size:30px;display:flex;align-items:center;gap:16px;}
+.eyebrow .dot{width:12px;height:12px;border-radius:50%;background:#2fa39b;box-shadow:0 0 16px #2fa39b;}
+.brandline{font-family:'Hand';font-size:40px;color:#f2c14e;}
+.h-xl{font-family:'Hand';font-size:104px;line-height:.98;color:#fff;text-shadow:0 3px 30px rgba(242,193,78,.25);}
+.h-lg{font-family:'Hand';font-size:76px;line-height:1.0;color:#fff;}
+.sub{font-family:'Body';font-weight:600;font-size:38px;line-height:1.35;color:#cdd6f5;}
+.gold{color:#f2c14e;}
+.phone{width:456px;height:862px;border-radius:56px;background:linear-gradient(170deg,#141a38,#232c57);
+  border:10px solid #0b0f26;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 3px rgba(242,193,78,.25);overflow:hidden;position:relative;}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;}
+.phone .notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:150px;height:30px;border-radius:18px;background:#0b0f26;z-index:3;}
+.cap{font-family:'Body';font-weight:700;font-size:34px;line-height:1.3;color:#aeb8de;}
+.pricechip{font-family:'Hand';font-size:60px;color:#0f1536;background:#f2c14e;border-radius:22px;padding:6px 34px 12px;display:inline-block;box-shadow:0 12px 40px rgba(242,193,78,.4);}
+.handle{font-family:'Body';font-weight:800;font-size:34px;color:#8be0d6;letter-spacing:.02em;}
+/* highlight covers */
+.hl .ic{font-size:300px;line-height:1;}
+.hl .lab{font-family:'Hand';font-size:60px;color:#f2c14e;letter-spacing:.04em;margin-top:8px;}
+.hlwrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;}
+.ring{position:absolute;inset:70px;border:6px solid rgba(242,193,78,.35);border-radius:50%;z-index:1;}
+.name{position:absolute;left:0;right:0;bottom:70px;text-align:center;z-index:3;}
+</style></head>
+<body>
+
+<!-- shared defs + scene -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="lantG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#e0932b"/></linearGradient>
+    <linearGradient id="lantT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe3d8"/><stop offset="1" stop-color="#2a9b92"/></linearGradient>
+    <linearGradient id="domeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36407a" stop-opacity=".92"/><stop offset="1" stop-color="#1b2347" stop-opacity=".92"/></linearGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <mask id="cresA"><circle cx="165" cy="215" r="92" fill="#fff"/><circle cx="196" cy="190" r="78" fill="#000"/></mask>
+    <mask id="cresS"><circle cx="185" cy="390" r="96" fill="#fff"/><circle cx="218" cy="366" r="82" fill="#000"/></mask>
+    <g id="lanternG"><line x1="0" y1="-120" x2="0" y2="0" stroke="#5a6196" stroke-width="3"/><rect x="-9" y="-4" width="18" height="10" rx="4" fill="#caa23a"/><path d="M-20 10 Q-20 70 0 84 Q20 70 20 10 Q0 -2 -20 10 Z" fill="url(#lantG)" filter="url(#soft)"/><circle cx="0" cy="42" r="15" fill="#fff7db" opacity=".5"/><rect x="-9" y="82" width="18" height="13" rx="4" fill="#caa23a"/></g>
+    <g id="lanternT"><line x1="0" y1="-120" x2="0" y2="0" stroke="#5a6196" stroke-width="3"/><rect x="-9" y="-4" width="18" height="10" rx="4" fill="#2a8c84"/><path d="M-18 10 Q-18 64 0 76 Q18 64 18 10 Q0 -2 -18 10 Z" fill="url(#lantT)" filter="url(#soft)"/><circle cx="0" cy="38" r="13" fill="#e8fffb" opacity=".45"/><rect x="-9" y="74" width="18" height="13" rx="4" fill="#2a8c84"/></g>
+    <symbol id="scene" viewBox="0 0 1080 1350">
+      <g fill="#fff">
+        <circle cx="560" cy="120" r="3.4" opacity=".7"/><circle cx="720" cy="80" r="2.4" opacity=".55"/>
+        <circle cx="880" cy="150" r="3" opacity=".6"/><circle cx="980" cy="300" r="2.4" opacity=".5"/>
+        <circle cx="430" cy="300" r="2.4" opacity=".5"/><circle cx="1010" cy="90" r="3" opacity=".6"/>
+        <circle cx="150" cy="430" r="2.4" opacity=".45"/><circle cx="640" cy="240" r="2.4" opacity=".5"/>
+      </g>
+      <use href="#lanternG" x="680" y="150"/>
+      <use href="#lanternT" x="820" y="220"/>
+      <use href="#lanternG" x="950" y="130"/>
+      <g fill="url(#domeG)">
+        <rect x="0" y="1240" width="150" height="110"/><rect x="150" y="1272" width="80" height="78"/>
+        <rect x="930" y="1228" width="150" height="122"/><rect x="850" y="1272" width="80" height="78"/>
+        <path d="M300 1250 C320 1250 330 1270 330 1282 L270 1282 C270 1270 280 1250 300 1250 Z"/><rect x="271" y="1280" width="58" height="70"/>
+        <path d="M780 1250 C800 1250 810 1270 810 1282 L750 1282 C750 1270 760 1250 780 1250 Z"/><rect x="751" y="1280" width="58" height="70"/>
+        <rect x="430" y="1230" width="220" height="120" rx="4"/>
+        <path d="M540 1118 C576 1154 602 1190 597 1230 C597 1234 593 1236 585 1236 L495 1236 C487 1236 483 1234 483 1230 C478 1190 504 1154 540 1118 Z"/>
+        <rect x="536" y="1100" width="8" height="22" rx="4"/>
+        <rect x="420" y="1150" width="16" height="200" rx="5"/><rect x="644" y="1150" width="16" height="200" rx="5"/>
+        <circle cx="428" cy="1146" r="11"/><circle cx="652" cy="1146" r="11"/>
+      </g>
+      <path d="M540 1092 a14 14 0 1 0 8 24 a18 18 0 1 1 -8 -24 Z" fill="#f2c14e" opacity=".85"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===== CAROUSEL (6) ===== -->
+<div class="frame c" data-name="slide-1">
+  <svg class="bg" viewBox="0 0 1080 1350"><use href="#scene"/><g filter="url(#soft)"><circle cx="165" cy="215" r="92" fill="#f2c14e" mask="url(#cresA)"/></g></svg>
+  <div class="pad" style="justify-content:center;gap:28px">
+    <div class="eyebrow"><span class="dot"></span>Little Lanterns</div>
+    <div class="h-xl">Give them a Ramadan they'll <span class="gold">look forward to.</span></div>
+    <div class="sub">The Ramadan Game · for kids 4–11 🌙</div>
+    <div class="cap" style="margin-top:14px">swipe to see inside →</div>
+  </div>
+</div>
+
+<div class="frame c" data-name="slide-2">
+  <svg class="bg"><use href="#scene"/></svg>
+  <div class="pad" style="justify-content:space-between">
+    <div><div class="eyebrow"><span class="dot"></span>The countdown</div>
+      <div class="h-lg" style="margin-top:18px">A glowing countdown to iftar ⏳</div></div>
+    <div style="display:flex;justify-content:center"><div class="phone"><div class="notch"></div><img src="assets/shot-today.png"></div></div>
+    <div class="cap">The timer counts down to the moment they can eat — with a little celebration and the iftar dua. Little ones can set a shorter practice fast. 🌇</div>
+  </div>
+</div>
+
+<div class="frame c" data-name="slide-3">
+  <svg class="bg"><use href="#scene"/></svg>
+  <div class="pad" style="justify-content:space-between">
+    <div><div class="eyebrow"><span class="dot"></span>Every single day</div>
+      <div class="h-lg" style="margin-top:18px">Prayer times 🕌 + a 30-day journey 🏮</div></div>
+    <div style="display:flex;justify-content:center"><div class="phone"><div class="notch"></div><img src="assets/shot-journey.png"></div></div>
+    <div class="cap">Today's prayers for your city with gentle nudges — and a lantern to light for every good deed, all the way to Eid.</div>
+  </div>
+</div>
+
+<div class="frame c" data-name="slide-4">
+  <svg class="bg"><use href="#scene"/></svg>
+  <div class="pad" style="justify-content:space-between">
+    <div><div class="eyebrow"><span class="dot"></span>Play</div>
+      <div class="h-lg" style="margin-top:18px">Five fun little games 🎮</div></div>
+    <div style="display:flex;justify-content:center"><div class="phone"><div class="notch"></div><img src="assets/shot-play.png"></div></div>
+    <div class="cap">Good-Deed Spinner, Memory Match, Allah's Beautiful Names, a gentle quiz and Build Your Iftar Plate.</div>
+  </div>
+</div>
+
+<div class="frame c" data-name="slide-5">
+  <svg class="bg"><use href="#scene"/></svg>
+  <div class="pad" style="justify-content:space-between">
+    <div><div class="eyebrow"><span class="dot"></span>Learn &amp; earn</div>
+      <div class="h-lg" style="margin-top:18px">Gentle stories 📖 + badges 🏅</div></div>
+    <div style="display:flex;justify-content:center"><div class="phone"><div class="notch"></div><img src="assets/shot-learn.png"></div></div>
+    <div class="cap">Why we fast, the ten companions, the caliphs and more — plus stars, badges and a certificate with their name on it.</div>
+  </div>
+</div>
+
+<div class="frame c" data-name="slide-6">
+  <svg class="bg"><use href="#scene"/></svg>
+  <div class="pad" style="justify-content:center;align-items:center;text-align:center;gap:30px">
+    <div class="eyebrow" style="justify-content:center"><span class="dot"></span>Out now</div>
+    <div class="h-xl">The Ramadan Game 🌙</div>
+    <div class="pricechip">A$10</div>
+    <div class="sub" style="text-align:center">Plays on any phone — no app, no sign-up.<br>Tap the link in bio to play →</div>
+    <div class="handle">@littlelanternsau</div>
+  </div>
+</div>
+
+<!-- ===== STORY ===== -->
+<div class="frame st" data-name="story">
+  <svg class="bg" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#fff">
+      <circle cx="560" cy="200" r="3.4" opacity=".7"/><circle cx="800" cy="150" r="2.6" opacity=".55"/>
+      <circle cx="930" cy="260" r="3" opacity=".6"/><circle cx="200" cy="360" r="2.6" opacity=".5"/>
+      <circle cx="980" cy="520" r="2.6" opacity=".5"/><circle cx="150" cy="620" r="2.6" opacity=".45"/>
+    </g>
+    <g filter="url(#soft)"><circle cx="185" cy="390" r="96" fill="#f2c14e" mask="url(#cresS)"/></g>
+    <use href="#lanternG" x="720" y="230"/><use href="#lanternT" x="880" y="300"/><use href="#lanternG" x="1000" y="210"/>
+    <g fill="url(#domeG)">
+      <rect x="0" y="1800" width="170" height="120"/><rect x="170" y="1835" width="90" height="85"/>
+      <rect x="910" y="1788" width="170" height="132"/><rect x="820" y="1835" width="90" height="85"/>
+      <rect x="420" y="1792" width="240" height="128" rx="4"/>
+      <path d="M540 1676 C578 1714 606 1752 601 1794 C601 1798 597 1800 588 1800 L492 1800 C483 1800 479 1798 479 1794 C474 1752 502 1714 540 1676 Z"/>
+      <rect x="410" y="1710" width="18" height="210" rx="5"/><rect x="652" y="1710" width="18" height="210" rx="5"/>
+      <circle cx="419" cy="1706" r="12"/><circle cx="661" cy="1706" r="12"/>
+    </g>
+    <path d="M540 1648 a15 15 0 1 0 9 26 a19 19 0 1 1 -9 -26 Z" fill="#f2c14e" opacity=".85"/>
+  </svg>
+  <div class="pad" style="padding:150px 90px;justify-content:space-between;align-items:center;text-align:center">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:26px">
+      <div class="eyebrow" style="justify-content:center"><span class="dot"></span>Little Lanterns</div>
+      <div class="h-xl" style="font-size:120px">It's here 🌙</div>
+      <div class="sub" style="text-align:center">The Ramadan Game for kids 4–11</div>
+    </div>
+    <div class="phone" style="width:470px;height:890px"><div class="notch"></div><img src="assets/shot-today.png"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:22px">
+      <div class="pricechip">A$10 · any phone</div>
+      <div class="sub" style="text-align:center;font-weight:800">tap the link to play →</div>
+      <div class="handle">@littlelanternsau</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HIGHLIGHT COVERS (4) ===== -->
+<div class="frame hl" data-name="hl-game"><div class="ring"></div><div class="hlwrap"><div class="ic">🌙</div></div><div class="name"><div class="lab">THE GAME</div></div></div>
+<div class="frame hl" data-name="hl-how"><div class="ring"></div><div class="hlwrap"><div class="ic">⏳</div></div><div class="name"><div class="lab">HOW IT WORKS</div></div></div>
+<div class="frame hl" data-name="hl-inside"><div class="ring"></div><div class="hlwrap"><div class="ic">🏮</div></div><div class="name"><div class="lab">WHAT'S INSIDE</div></div></div>
+<div class="frame hl" data-name="hl-faq"><div class="ring"></div><div class="hlwrap"><div class="ic">💛</div></div><div class="name"><div class="lab">FAQ</div></div></div>
+
+</body></html>
