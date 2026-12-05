@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<style>
+@font-face{font-family:'Baloo';src:url('../../fonts/Baloo2.ttf');font-weight:100 900;}
+@font-face{font-family:'Nunito';src:url('../../fonts/Nunito.ttf');font-weight:100 900;}
+:root{--navy:#182043;--gold:#f2c14e;--gold-d:#d9a330;--teal:#2fa39b;--coral:#ef8a6a;--cream:#fdf7ec;--ink:#1f2750;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:#555;}
+.shot{margin:16px;}
+/* square feed tile 1080x1080 */
+.t{width:1080px;height:1080px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:96px 92px;color:#fff;}
+.navy{background:linear-gradient(165deg,#141a38,#232c57 62%,#2d376b);}
+.cream{background:var(--cream);color:var(--ink);}
+.gold{background:linear-gradient(165deg,#f3c452,#e2a638);color:var(--navy);}
+.eyebrow{font-family:'Baloo';letter-spacing:.2em;text-transform:uppercase;font-size:27px;font-weight:700;}
+.big{font-family:'Baloo';font-weight:800;font-size:92px;line-height:1.03;letter-spacing:-.5px;}
+.big.sm{font-size:74px;}
+.big.xs{font-size:62px;}
+.sub{font-size:39px;line-height:1.38;font-weight:600;}
+.hl{color:var(--gold);}
+.cream .hl{color:var(--gold-d);}
+.gold .hl{color:#fff;}
+.spacer{flex:1;}
+.foot{font-family:'Baloo';letter-spacing:.14em;font-size:30px;font-weight:700;opacity:.9;}
+.cream .foot,.gold .foot{color:var(--navy);}
+.star{position:absolute;}
+.lanternwrap{align-self:center;display:flex;align-items:center;justify-content:center;}
+.lineg{stroke:#f2c14e;stroke-width:5;fill:none;stroke-linejoin:round;stroke-linecap:round;}
+.cov{width:430px;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.5);border:4px solid rgba(242,193,78,.5);align-self:center;transform:rotate(-2deg);}
+.pill{display:inline-block;background:var(--navy);color:#fff;font-family:'Baloo';font-weight:800;font-size:33px;padding:16px 38px;border-radius:50px;}
+.cream .pill{background:var(--gold-d);}
+.rule{width:92px;height:7px;background:var(--gold);border-radius:4px;}
+.cream .rule{background:var(--gold-d);}
+.card{background:#fff;border-radius:18px;padding:30px 34px;color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.22);}
+.card .ar{font-family:'Baloo';font-weight:800;font-size:46px;color:var(--navy);direction:rtl;}
+.card .tl{font-size:28px;color:#8a8ea3;margin-top:4px;}
+.card .en{font-size:30px;color:var(--ink);margin-top:8px;font-weight:700;}
+</style></head><body>
+
+<svg width="0" height="0"><defs>
+  <symbol id="lantern" viewBox="0 0 120 200">
+    <path d="M48 10 h24 v10 h-24 z"/><path d="M44 20 h32 l-4 10 h-24 z"/>
+    <path d="M40 30 q20 -8 40 0 l6 90 q-26 14 -52 0 z"/>
+    <path d="M60 30 v110 M46 46 q14 -6 28 0 M44 120 q16 7 32 0" stroke-width="3"/>
+    <path d="M40 120 q20 10 40 0 l-3 22 q-17 9 -34 0 z"/>
+    <path d="M52 152 h16 v10 h-16 z M56 162 l-3 18 M64 162 l3 18 M60 162 v22" stroke-width="3"/>
+  </symbol>
+  <symbol id="crescent" viewBox="0 0 100 100"><path d="M70 12 A42 42 0 1 0 70 88 A33 33 0 1 1 70 12 Z"/></symbol>
+  <symbol id="star5" viewBox="0 0 100 100"><path d="M50 4 61 36 95 36 67 57 78 92 50 70 22 92 33 57 5 36 39 36 Z"/></symbol>
+</defs></svg>
+
+<!-- 1 · INTRO (navy) -->
+<div class="shot"><div class="t navy" id="t1">
+  <svg class="star" style="top:92px;right:100px;width:96px;height:96px"><use href="#crescent" fill="#f2c14e"/></svg>
+  <svg class="star" style="top:250px;left:90px;width:40px;height:40px"><use href="#star5" fill="#2fa39b"/></svg>
+  <div class="spacer"></div>
+  <div class="lanternwrap"><svg viewBox="0 0 120 200" style="width:230px;height:383px"><use href="#lantern" class="lineg"/></svg></div>
+  <div style="height:40px"></div>
+  <div class="big" style="text-align:center">Little Lanterns</div>
+  <div style="height:22px"></div>
+  <div class="sub" style="text-align:center;color:#cdd3ef">Beautiful printables for<br>little Muslims 🌙</div>
+  <div class="spacer"></div>
+  <div class="foot" style="text-align:center">@littlelanternsau</div>
+</div></div>
+
+<!-- 2 · THE HOOK (cream) -->
+<div class="shot"><div class="t cream" id="t2">
+  <svg class="star" style="top:96px;right:104px;width:118px;height:118px"><use href="#crescent" fill="#f6dda6"/></svg>
+  <div class="rule"></div>
+  <div style="height:34px"></div>
+  <div class="spacer"></div>
+  <div class="big" style="color:var(--navy)">Our kids deserve to feel the <span class="hl">magic</span> of Ramadan too.</div>
+  <div style="height:30px"></div>
+  <div class="sub" style="color:#5c6076">So we made something for exactly that.</div>
+  <div class="spacer"></div>
+  <div class="foot">Save this 🔖</div>
+</div></div>
+
+<!-- 3 · VALUE (gold) -->
+<div class="shot"><div class="t gold" id="t3">
+  <svg class="star" style="top:98px;right:110px;width:110px;height:110px"><use href="#crescent" fill="#fff" opacity=".65"/></svg>
+  <div class="eyebrow">Save this for later</div>
+  <div class="spacer"></div>
+  <div class="big sm">5 little ways to make Ramadan magical for the kids</div>
+  <div style="height:28px"></div>
+  <div class="sub" style="font-weight:800">Swipe through →</div>
+  <div class="spacer"></div>
+  <div class="foot">@littlelanternsau</div>
+</div></div>
+
+<!-- 4 · PRODUCT PEEK (navy) -->
+<div class="shot"><div class="t navy" id="t4">
+  <div class="eyebrow hl" style="text-align:center">What's inside</div>
+  <div style="height:30px"></div>
+  <img class="cov" src="../../site/img/cover-01.png">
+  <div class="spacer"></div>
+  <div class="sub" style="text-align:center;color:#dde1f2"><b style="color:#fff">20 pages.</b> Print them at home.<br>Loved all month long.</div>
+  <div class="spacer"></div>
+  <div class="foot" style="text-align:center">Full pack in our bio</div>
+</div></div>
+
+<!-- 5 · DUA CARDS (cream) -->
+<div class="shot"><div class="t cream" id="t5">
+  <div class="rule"></div>
+  <div style="height:30px"></div>
+  <div class="big sm" style="color:var(--navy)">Little hands,<br>big duas. 🤲</div>
+  <div style="height:36px"></div>
+  <div class="card">
+    <div class="ar">بِسْمِ اللّٰه</div>
+    <div class="tl">Bismillah</div>
+    <div class="en">"In the name of Allah."</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="sub" style="color:#5c6076;font-size:34px">Cut-out dua cards — for the fridge, the lunchbox, the car.</div>
+</div></div>
+
+<!-- 6 · GOOD DEED (navy) -->
+<div class="shot"><div class="t navy" id="t6">
+  <svg class="star" style="top:110px;right:120px;width:120px;height:120px"><use href="#star5" fill="#f2c14e"/></svg>
+  <svg class="star" style="top:300px;left:110px;width:44px;height:44px"><use href="#star5" fill="#2fa39b"/></svg>
+  <div class="spacer"></div>
+  <div class="big">One good deed a day. <span class="hl">⭐</span></div>
+  <div style="height:26px"></div>
+  <div class="sub" style="color:#cdd3ef">That's the whole idea. Colour a star, build a habit, feel proud.</div>
+  <div class="spacer"></div>
+  <div class="foot">@littlelanternsau</div>
+</div></div>
+
+<!-- 7 · COUNTDOWN (gold) -->
+<div class="shot"><div class="t gold" id="t7">
+  <svg class="star" style="top:100px;right:112px;width:120px;height:120px"><use href="#crescent" fill="#fff" opacity=".7"/></svg>
+  <div class="spacer"></div>
+  <div class="big">Ramadan's coming.</div>
+  <div style="height:26px"></div>
+  <div class="sub" style="font-weight:700">Is your home ready for the little ones this year?</div>
+  <div class="spacer"></div>
+  <div class="pill">🌙 Prep pack in bio</div>
+</div></div>
+
+<!-- 8 · FREEBIE (cream) -->
+<div class="shot"><div class="t cream" id="t8">
+  <svg class="star" style="top:96px;right:104px;width:110px;height:110px"><use href="#crescent" fill="#f6dda6"/></svg>
+  <div class="eyebrow" style="color:var(--gold-d)">Free page</div>
+  <div class="spacer"></div>
+  <div class="big sm" style="color:var(--navy)">Want a free page? 🌙</div>
+  <div style="height:26px"></div>
+  <div class="sub" style="color:#5c6076">Comment <b style="color:var(--navy)">PAGE</b> and we'll send one printable from the pack, free.</div>
+  <div class="spacer"></div>
+  <div class="foot">@littlelanternsau</div>
+</div></div>
+
+<!-- 9 · CTA / BIO (navy) -->
+<div class="shot"><div class="t navy" id="t9">
+  <svg class="star" style="top:92px;right:100px;width:96px;height:96px"><use href="#crescent" fill="#f2c14e"/></svg>
+  <div class="spacer"></div>
+  <div class="big sm">The month they'll actually <span class="hl">look forward to.</span></div>
+  <div style="height:30px"></div>
+  <div class="sub" style="color:#cdd3ef">The Ramadan Activity Pack — 20 printable pages, ages 4–11.</div>
+  <div style="height:30px"></div>
+  <div class="pill" style="background:var(--gold);color:var(--navy)">Link in bio 🌙</div>
+  <div class="spacer"></div>
+  <div class="foot">@littlelanternsau</div>
+</div></div>
+
+</body></html>
