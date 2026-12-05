@@ -959,6 +959,11 @@ function maybeIftarCheer(){
   if(nowH>=tt.fajr&&nowH<fastTargetHour())window.__fastWasCounting=true;})();
 $('iftarHear').onclick=function(){speak("Allahumma laka sumtu wa 'ala rizqika aftartu");};
 $('iftarClose').onclick=function(){$('iftarPop').classList.remove('on');};
+// safety net: tapping the dark backdrop (outside the sheet) closes a dismissable popup,
+// so a young player is never stuck behind a modal if they miss the button.
+['iftarPop','missionPop','locSheet','fastSheet'].forEach(function(id){
+  var el=$(id); if(el) el.addEventListener('click',function(e){ if(e.target===el) el.classList.remove('on'); });
+});
 
 function paintToday(){
   paintPrayers();
