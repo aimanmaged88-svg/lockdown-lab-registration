@@ -33,13 +33,16 @@ celebration animations on every right answer.
 
 1. **Do one real test purchase.** ⚠️ _The only thing never proven end-to-end._ Gumroad
    shows 0 sales and the unlock database has 0 claims, so a real buyer's key has never
-   unlocked the game yet. Buy it (or ask Claude for a 100%-off single-use test code),
+   unlocked the game yet. Buy it with the free test code (see below),
    then: key on the receipt → tap **Play** → enter the key → game unlocks.
    Afterwards Claude can free that key so it doesn't count against you.
 2. **Check the main cover image.** Open the product page: the first image should be the
    new one (phone + countdown). If not, drag it to first in the editor.
-3. **Approve the refreshed listing copy** (Claude drafted it to mention the Ramadan
-   countdown + learn to pray & fast; it goes live once you say yes).
+3. ~~Approve the refreshed listing copy~~ ✅ Done 7 Dec 2026: the Gumroad description,
+   summary and "Inside" row now lead with the Ramadan countdown + learn to pray & fast.
+
+_A 100%-off, single-use test code for step 1 was made on 7 Dec 2026 (expires 31 Dec);
+it's in your chat with Claude, not in this public repo._
 
 ---
 
