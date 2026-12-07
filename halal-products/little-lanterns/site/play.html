@@ -191,6 +191,9 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
 .ncell{border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;border:2px solid rgba(242,193,78,.25);
   background:rgba(255,255,255,.06);transition:.15s;font-size:15px;min-height:52px;display:flex;align-items:center;justify-content:center;}
 .ncell.nm{font-family:'Hand';font-size:19px;color:var(--gold);}
+.ncell.nm{flex-direction:column;gap:2px;line-height:1.15;}
+.ncell{min-height:84px;}
+.ncell .nar{font-family:'Ar',serif;direction:rtl;font-size:22px;color:#fff;line-height:1.5;}
 .ncell.sel{background:rgba(242,193,78,.2);border-color:var(--gold);}
 .ncell.done{background:rgba(47,163,155,.28);border-color:var(--teal);color:#dff3f1;pointer-events:none;}
 .ncell.bad{animation:shake .4s;}
@@ -212,6 +215,47 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
 .plate{position:relative;width:230px;height:230px;margin:16px auto 4px;border-radius:50%;
   background:radial-gradient(circle at 50% 40%,#fff,#efe6d2);box-shadow:inset 0 0 0 10px rgba(0,0,0,.05),0 12px 28px rgba(0,0,0,.3);}
 .plate .pf{position:absolute;font-size:30px;transform:translate(-50%,-50%);animation:pop .3s ease;}
+/* world food builders (iftar plate + suhoor bowl) */
+.plate.bowl{background:radial-gradient(circle at 50% 36%,#4b5bab,#232a5e 70%);box-shadow:inset 0 0 0 9px rgba(242,193,78,.55),inset 0 -18px 30px rgba(0,0,0,.35),0 12px 28px rgba(0,0,0,.35);}
+.wfact{display:flex;gap:10px;align-items:center;text-align:left;margin:12px 0 4px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(242,193,78,.25);min-height:62px;}
+.wfact.treat{border-color:var(--coral);background:rgba(239,138,106,.12);}
+.wfact.wfin{animation:wfpop .35s ease;}
+@keyframes wfpop{0%{transform:scale(.96);}60%{transform:scale(1.02);}100%{transform:scale(1);}}
+.wfact .wfe{font-size:34px;flex:0 0 auto;}
+.wfact .wfb{flex:1;min-width:0;}
+.wfact .wfn{font-family:'Hand';font-size:19px;color:var(--gold);line-height:1.2;}
+.wfact .wfc{font-family:'Body';font-size:12px;color:#aeb6e0;}
+.wfact .wft{font-size:13.5px;line-height:1.45;color:#e4e8fb;margin-top:2px;}
+.wfact .wfh{flex:0 0 auto;background:none;border:0;font-size:20px;cursor:pointer;padding:4px;}
+.wlbl{font-family:'Hand';font-size:18px;color:var(--gold);margin:10px 2px 4px;text-align:left;}
+.wchips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.wchips::-webkit-scrollbar{display:none;}
+.wchip{flex:0 0 auto;padding:7px 12px;border-radius:999px;border:1px solid rgba(242,193,78,.3);background:rgba(255,255,255,.05);font-size:13px;white-space:nowrap;cursor:pointer;color:#eef1ff;}
+.wchip.on{background:var(--gold);color:#1d2340;border-color:var(--gold);font-weight:700;}
+.wchip .tk{color:var(--teal);font-weight:700;margin-left:3px;}
+.wchip.on .tk{color:#1d6d66;}
+.wtray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px;}
+.dish{width:80px;padding:8px 4px 7px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(242,193,78,.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform .12s;}
+.dish:active{transform:scale(.92);}
+.dish .de{font-size:28px;line-height:1.1;}
+.dish .dn{font-size:11.5px;line-height:1.2;margin-top:4px;text-align:center;color:#e4e8fb;}
+.dish.treat{border-color:rgba(239,138,106,.55);}
+.dish.sunnah{border-color:var(--teal);box-shadow:0 0 10px rgba(47,163,155,.35);}
+.wcount{text-align:center;color:#aeb6e0;font-size:13px;margin-top:10px;}
+.wcount b{color:var(--gold);}
+.wdua{margin-top:12px;padding:10px 8px 12px;border-radius:14px;background:rgba(255,255,255,.04);}
+.wdua .wdl{font-size:12.5px;color:#aeb6e0;}
+.wdua .ar{font-size:24px;margin:6px 4px 4px;}
+.wdua .en{margin-top:6px;}
+.wdua .wsrc{display:block;font-size:11.5px;color:#8a93c0;margin-top:3px;}
+.wfajr{text-align:center;margin-top:10px;font-size:14px;color:#e4e8fb;}
+.wfajr b{color:var(--gold);}
+.smeters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;}
+.smeter{text-align:center;font-size:12.5px;color:#e4e8fb;}
+.smbar{height:11px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:5px;}
+.smbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .4s cubic-bezier(.2,.9,.3,1.2);}
+.smeter.full .smbar{box-shadow:0 0 10px rgba(242,193,78,.6);}
+.smeter.full .sml{color:var(--gold);font-weight:700;}
 @keyframes pop{from{transform:translate(-50%,-50%) scale(0);}to{transform:translate(-50%,-50%) scale(1);}}
 
 /* ---------- Dua ---------- */
@@ -241,6 +285,8 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
 .lpage{font-family:'Body','Ar';font-size:17px;line-height:1.6;color:#eef1ff;min-height:150px;display:flex;align-items:center;justify-content:center;padding:14px 8px;white-space:pre-line;}
 .lpage .ar{font-family:'Ar',serif;direction:rtl;unicode-bidi:isolate;display:inline-block;font-size:23px;line-height:1.75;color:#fff;}
 .lpage .lpin{max-width:100%;}
+.lpage .ltl{display:inline-block;font-style:italic;font-size:15px;line-height:1.45;color:var(--gold);}
+.lpage .len{display:inline-block;font-size:15px;line-height:1.45;color:#c9d0f2;}
 .lsec{font-family:'Hand';font-size:20px;color:var(--gold);text-align:left;margin:10px 2px -3px;}
 .lsec:first-child{margin-top:0;}
 .lrow.ready{border-color:rgba(47,163,155,.45);background:rgba(47,163,155,.08);}
@@ -630,8 +676,9 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
         <div class="gtile" data-g="quiz"><div class="gi">❓</div><div class="gn">Ramadan Quiz</div><div class="gd">Fun questions, no wrong vibes</div></div>
         <div class="gtile" data-g="match"><div class="gi">🧩</div><div class="gn">Memory Match</div><div class="gd">Match the Ramadan pairs</div></div>
         <div class="gtile" data-g="names"><div class="gi">🤍</div><div class="gn">Allah's Names</div><div class="gd">Match the name to its meaning</div></div>
-        <div class="gtile" data-g="plate"><div class="gi">🍽️</div><div class="gn">Build Your Iftar</div><div class="gd">Make your dream iftar plate</div></div>
-        <div class="gtile" data-g="learnlink"><div class="gi">📖</div><div class="gn">Ramadan Stories</div><div class="gd">Learn the beautiful stories</div></div>
+        <div class="gtile" data-g="suhoor"><div class="gi">🌌</div><div class="gn">Build Your Suhoor</div><div class="gd">Fuel up for the fasting day — with foods from around the world</div></div>
+        <div class="gtile" data-g="plate"><div class="gi">🍽️</div><div class="gn">Build Your Iftar</div><div class="gd">Iftar plates from all around the world</div></div>
+        <div class="gtile" data-g="learnlink" style="grid-column:1/-1"><div class="gi">📖</div><div class="gn">Ramadan Stories</div><div class="gd">Learn the beautiful stories</div></div>
       </div>
     </div>
 
@@ -681,17 +728,16 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
       </div>
     </div>
 
-    <!-- plate -->
+    <!-- iftar plate (world food builder) -->
     <div class="gpanel" id="gPlate">
       <button class="back" data-bk>← Games</button>
-      <div class="card">
-        <div class="eyebrow">Build your iftar plate 🍽️</div>
-        <div class="sub">Tap the food to add it. Sunnah tip: start with a date & water 🌴💧</div>
-        <div class="plate" id="plate"></div>
-        <div class="tray" id="tray"></div>
-        <button class="btn" id="plateBless">Bismillah — enjoy! 🤲</button>
-        <button class="btn ghost" id="plateClear">Clear the plate 🔄</button>
-      </div>
+      <div class="card wbuild" id="wbIftar"></div>
+    </div>
+    <!-- suhoor bowl (world food builder) -->
+    <div class="gpanel" id="gSuhoor">
+      <button class="back" data-bk>← Games</button>
+      <div class="card wbuild" id="wbSuhoor"></div>
+    </div>
     </div>
   </div>
 
@@ -938,7 +984,7 @@ var DUAS=[
  ["When I wake up","الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا","Alhamdulillahil-lathee ahyana","All praise to Allah, who gave me life today."]
 ];
 
-var NAMES=[['Ar-Rahman','The Most Kind'],['Ar-Raheem','The Most Merciful'],['Al-Malik','The King'],['As-Salam','The Giver of Peace'],['Al-Khaliq','The Creator'],['Al-Wadud','The Most Loving'],['Al-Ghafur','The Forgiving'],['As-Samiʿ','The All-Hearing'],['Al-Basir','The All-Seeing'],['Al-Kareem','The Most Generous'],['Al-Hafiz','The Protector'],['Ar-Razzaq','The Provider']];
+var NAMES=[['Ar-Rahman','The Most Kind','الرَّحْمَنُ'],['Ar-Raheem','The Most Merciful','الرَّحِيمُ'],['Al-Malik','The King','الْمَلِكُ'],['As-Salam','The Giver of Peace','السَّلَامُ'],['Al-Khaliq','The Creator','الْخَالِقُ'],['Al-Wadud','The Most Loving','الْوَدُودُ'],['Al-Ghafur','The Forgiving','الْغَفُورُ'],['As-Samiʿ','The All-Hearing','السَّمِيعُ'],['Al-Basir','The All-Seeing','الْبَصِيرُ'],['Al-Kareem','The Most Generous','الْكَرِيمُ'],['Al-Hafiz','The Protector','الْحَفِيظُ'],['Ar-Razzaq','The Provider','الرَّزَّاقُ']];
 
 var QUIZ=[
  ["Which special month do Muslims fast in?",["Ramadan","Shawwal","Rajab"],0,['little','mid','big']],
@@ -972,7 +1018,40 @@ var QUIZ=[
  ["In sujud we say “Subhana Rabbiyal…”?",["A'la","'Adheem","Ahad"],0,['big']],
  ["The special Ramadan night prayer at the masjid is called…?",["Taraweeh","Breakfast","Bedtime"],0,['big']]
 ];
-var FOODS=['🌴','💧','🍲','🍚','🍗','🥗','🍉','🥟','🥛','🍞','🍇','🫒'];
+/* World food builders. Everyday foods first; WORLD = real dishes families eat at iftar / suhoor
+   around the world (researched + sourced: see ../WORLD-FOODS.md).
+   iftar dish  = [emoji, name, fact]
+   suhoor dish = [emoji, name, fact, energy, strong, water, tag]  (0-3 each; tag 'treat' | 'sunnah') */
+var BASICS={
+ iftar:[
+  ['🌴','Dates',"The Prophet ﷺ broke his fast with dates — the sweetest Sunnah start! 🌴"],
+  ['💧','Water',"After a date, some water — your body has waited all day for it! 💧"],
+  ['🍉','Watermelon',"Juicy and full of water — perfect after a long day of fasting."],
+  ['🍲','Soup',"A warm soup is gentle on an empty tummy — families everywhere start with one."],
+  ['🥗','Salad',"Crunchy, colourful and fresh — full of goodness."],
+  ['🍚','Rice',"Rice is on iftar tables in almost every corner of the world!"],
+  ['🍗','Chicken',"A yummy main dish to share with the whole family."],
+  ['🥛','Milk',"A cold glass of milk — lots of families love it with dates."],
+  ['🍇','Grapes',"Sweet fruit to share around the table."]
+ ],
+ suhoor:[
+  ['🥣','Oats',"Porridge gives slow energy that keeps you going for hours. ⚡",3,1,1],
+  ['🍳','Eggs',"Eggs are packed with protein to keep you strong and full. 💪",0,3,0],
+  ['🍞','Wholegrain bread',"Wholegrain bread keeps your tummy busy for longer.",2,1,0],
+  ['🍌','Banana',"Bananas give gentle energy for the day ahead.",1,0,1],
+  ['🧀','Cheese',"Cheese has protein to help you stay strong.",0,2,0],
+  ['🥛','Milk & yoghurt',"Milk and yoghurt keep you strong and help you stay hydrated.",0,2,2],
+  ['🥜','Nuts',"A small handful of nuts = long-lasting energy.",1,1,0],
+  ['🍉','Watermelon',"Watermelon is mostly water — a hydration hero! 💧",0,0,3],
+  ['🥒','Cucumber',"Crunchy cucumber helps you stay hydrated.",0,0,2],
+  ['💧','Water',"Drink plenty of water before Fajr comes in. 💧",0,0,3],
+  ['🌴','Dates',"The Prophet ﷺ said dates are a wonderful suhoor for a believer. 🌴",1,0,0,'sunnah'],
+  ['🍩','Donut',"Sweet treats give a quick burst of energy… then you get tired fast. Maybe swap it? 🔄",0,0,0,'treat'],
+  ['🍟','Chips',"Salty food makes you thirsty all day — try a water food instead! 💧",0,0,0,'treat'],
+  ['🥤','Fizzy drink',"Fizzy drinks don't keep you hydrated — water is the hero! 💧",0,0,0,'treat']
+ ]
+};
+var WORLD=[];
 
 /* lessons — "Get Ramadan ready" how-to guides first, then gentle, mainstream stories */
 var LESSONS=[
@@ -983,16 +1062,16 @@ var LESSONS=[
    "5. Wash your whole face — from your forehead to your chin, and from ear to ear — 3 times. 😊",
    "6. Wash your right arm up to the elbow — 3 times. Then your left arm — 3 times. 💪\n\n7. With wet hands, wipe over your head once — front to back, and back again.",
    "8. Wipe your ears once — inside with your pointer fingers, behind with your thumbs. 👂\n\n9. Wash your right foot up to the ankle — 3 times. Then your left foot — 3 times. 🦶",
-   "All done! Now say this beautiful dua:\n\nأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ\nوَحْدَهُ لَا شَرِيكَ لَهُ\nوَأَشْهَدُ أَنَّ مُحَمَّدًا\nعَبْدُهُ وَرَسُولُهُ\n\n“Ash-hadu an la ilaha illallahu wahdahu la shareeka lah, wa ash-hadu anna Muhammadan 'abduhu wa rasuluh.”\n\n“I bear witness there is no god but Allah, alone, and that Muhammad is His servant and Messenger.” 🤍",
+   "All done! Now say this beautiful dua:\n\nأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ\nوَحْدَهُ لَا شَرِيكَ لَهُ\nوَأَشْهَدُ أَنَّ مُحَمَّدًا\nعَبْدُهُ وَرَسُولُهُ\n~Ash-hadu an la ilaha illallahu wahdahu la shareeka lah, wa ash-hadu anna Muhammadan 'abduhu wa rasuluh.\n=I bear witness that there is no god but Allah, alone, with no partner — and that Muhammad is His servant and Messenger. 🤍",
    "Your wudu stays with you until you go to the toilet, pass wind, or fall into a deep sleep.\n\nThen you simply make wudu again — easy! Practise with mum or dad until you know it by heart. 🌟"
  ]},
  {id:'salah',sec:'ready',ico:'🕌',title:'How to pray (salah)',blurb:'Step by step — how we talk to Allah.',pages:[
    "Salah is how we talk to Allah — five times every day! 🕌\n\n🌅 Fajr — 2 rak'ahs\n🕛 Dhuhr — 4 rak'ahs\n🌤️ Asr — 4 rak'ahs\n🌇 Maghrib — 3 rak'ahs\n🌙 Isha — 4 rak'ahs\n\nA rak'ah is one round of standing, bowing and going down to the ground.",
    "Getting ready ✨\n\n• Make wudu\n• Wear clean clothes, on a clean spot\n• Face the Qiblah — the direction of the Ka'bah in Makkah 🕋\n• In your heart, know which prayer you're about to pray",
    "1. Stand up straight, raise your hands up by your ears and say:\n\n“Allahu Akbar” — Allah is the Greatest!\n\nNow you're in salah. 🙏 Fold your right hand over your left, and look at the spot where your head will touch the ground.",
-   "2. Recite Al-Fatihah — the opening of the Qur'an. We say it in every rak'ah:\n\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ\nالرَّحْمَنِ الرَّحِيمِ\nمَالِكِ يَوْمِ الدِّينِ\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
-   "Say it like this 🗣️\n\nBismillahir-Rahmanir-Raheem\nAlhamdu lillahi Rabbil-'alameen\nAr-Rahmanir-Raheem\nMaliki yawmid-deen\nIyyaka na'budu wa iyyaka nasta'een\nIhdinas-siratal-mustaqeem\nSiratal-ladheena an'amta 'alayhim, ghayril-maghdoobi 'alayhim wa lad-dalleen\n\n…and then say “Ameen!”",
-   "3. In the first two rak'ahs, add a short surah after Al-Fatihah. A lovely one is Al-Ikhlas:\n\nقُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ\n\nQul huwallahu ahad · Allahus-samad · Lam yalid wa lam yoolad · Wa lam yakul-lahu kufuwan ahad",
+   "2. Recite Al-Fatihah — the opening of the Qur'an. We say it in every rak'ah:\n\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\n~Bismillahir-Rahmanir-Raheem\n=In the name of Allah, the Most Kind, the Most Merciful.\n\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ\n~Alhamdu lillahi Rabbil-'alameen\n=All praise is for Allah, Lord of all the worlds.\n\nالرَّحْمَنِ الرَّحِيمِ\n~Ar-Rahmanir-Raheem\n=The Most Kind, the Most Merciful.\n\nمَالِكِ يَوْمِ الدِّينِ\n~Maliki yawmid-deen\n=Master of the Day of Judgement.",
+   "Al-Fatihah (keep going…)\n\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ\n~Iyyaka na'budu wa iyyaka nasta'een\n=You alone we worship, and You alone we ask for help.\n\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ\n~Ihdinas-siratal-mustaqeem\n=Guide us to the straight path —\n\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ\n~Siratal-ladheena an'amta 'alayhim, ghayril-maghdoobi 'alayhim wa lad-dalleen\n=the path of those You have blessed — not of those who earned Your anger, nor of those who went astray.\n\n…then say “Ameen!” 🤲\n=O Allah, please accept it.",
+   "3. In the first two rak'ahs, add a short surah after Al-Fatihah. A lovely one is Al-Ikhlas:\n\nقُلْ هُوَ اللَّهُ أَحَدٌ\n~Qul huwallahu ahad\n=Say: He is Allah, the One and Only.\n\nاللَّهُ الصَّمَدُ\n~Allahus-samad\n=Allah needs no one — and everyone needs Him.\n\nلَمْ يَلِدْ وَلَمْ يُولَدْ\n~Lam yalid wa lam yoolad\n=He has no children, and He has no parents.\n\nوَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ\n~Wa lam yakul-lahu kufuwan ahad\n=And there is nothing at all like Him.",
    "4. Say “Allahu Akbar” and bow — hands on your knees, back flat. This is ruku'. Say 3 times:\n\n“Subhana Rabbiyal-'Adheem” — Glory be to my Lord, the Most Great.\n\n5. Stand back up saying “Sami'Allahu liman hamidah”, then “Rabbana wa lakal-hamd.”",
    "6. Say “Allahu Akbar” and go down into sujud — forehead, nose, hands, knees and toes on the ground. Say 3 times:\n\n“Subhana Rabbiyal-A'la” — Glory be to my Lord, the Most High. 🤲\n\n7. Sit up saying “Allahu Akbar”, then go down for a second sujud. That's one whole rak'ah! 🎉",
    "8. Stand up for the next rak'ah and do it all again.\n\nAfter every second rak'ah, and at the very end, sit and recite At-Tahiyyat — a beautiful greeting to Allah. At the very end we also send blessings on the Prophet ﷺ. Your family can help you learn these. 💛",
@@ -1001,11 +1080,11 @@ var LESSONS=[
  ]},
  {id:'fasting',sec:'ready',ico:'🌙',title:'How to fast',blurb:'Suhoor, iftar and everything in between.',pages:[
    "Fasting (sawm) means no food and no drink — not even water or gum — from Fajr (dawn) until Maghrib (sunset). 🌅 ➜ 🌇\n\nGrown-ups fast every day of Ramadan. It's one of the Five Pillars of Islam!",
-   "Before dawn, we wake up for suhoor — a special early breakfast. 🥣\n\nThe Prophet ﷺ said there is barakah (blessing) in suhoor! Eat filling food and drink lots of water. 💧\n\nWhen Fajr comes in, we stop eating and drinking.",
+   "Before dawn, we wake up for suhoor — a special early breakfast. 🥣\n\nThe Prophet ﷺ said there is barakah (blessing) in suhoor! Eat filling food and drink lots of water. 💧\n\nWhen Fajr comes in, we stop eating and drinking.\n\nTry “Build Your Suhoor” in Play to pack a power bowl! 🥣",
    "Before Fajr, make the intention in your heart: “I'm fasting today for Allah.” 💛\n\nThat's called the niyyah. You don't need fancy words — Allah knows what's in your heart.",
    "Fasting isn't only for your tummy — it's for your tongue and your heart too!\n\nNo fighting, no mean words, no fibs. Be extra kind, patient and helpful. 🤝",
    "Oops — did you forget and eat or drink by accident? 😮\n\nDon't worry! Your fast is still okay. Stop as soon as you remember, and keep going. Allah gave you that food. 🤍",
-   "At Maghrib it's iftar time! 🌇 We break our fast like the Prophet ﷺ did — with dates and water — and make dua:\n\nاللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ\n\n“Allahumma laka sumtu wa 'ala rizqika aftartu.”\n\n“O Allah, for You I fasted, and with Your provision I break my fast.”",
+   "At Maghrib it's iftar time! 🌇 We break our fast like the Prophet ﷺ did — with dates and water — and make dua:\n\nاللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ\n~Allahumma laka sumtu wa 'ala rizqika aftartu\n=O Allah, for You I fasted, and with Your provision I break my fast.",
    "Kids don't have to fast yet — but you can practise! 🐣\n\nTry a little fast — maybe until lunchtime — and make it a bit longer each time. Use “My little fast” on the Today page to count it down!",
    "People who are sick, travelling, or very old don't have to fast — Allah made it easy for them. They make it up later, or feed someone in need. 🤲\n\nYou're getting Ramadan ready — mashallah! 🏮"
  ]},
@@ -1388,7 +1467,7 @@ $('fastSave').onclick=function(){
 $('fastClose').onclick=function(){$('fastSheet').classList.remove('on');};
 
 /* ========================================================= GAMES sub-nav */
-var panels={spin:'gSpin',match:'gMatch',names:'gNames',quiz:'gQuiz',plate:'gPlate'};
+var panels={spin:'gSpin',match:'gMatch',names:'gNames',quiz:'gQuiz',plate:'gPlate',suhoor:'gSuhoor'};
 function showGame(g){
   if(g==='learnlink'){go('vLearn');return;}
   comboReset();
@@ -1397,7 +1476,8 @@ function showGame(g){
   if(g==='match')newGame();
   if(g==='names')newNames();
   if(g==='quiz')startQuiz();
-  if(g==='plate')clearPlate();
+  if(g==='plate')wbClear('iftar');
+  if(g==='suhoor')wbClear('suhoor');
 }
 document.querySelectorAll('.gtile').forEach(function(t){t.onclick=function(){showGame(t.dataset.g);buzz(14);};});
 document.querySelectorAll('[data-bk]').forEach(function(b){b.onclick=function(){showGame(null);};});
@@ -1488,12 +1568,12 @@ function namesCount(){return BAND==='little'?3:BAND==='big'?6:4;}
 function newNames(){
   nSel=null;var n=namesCount();nLeft=n;
   var pick=shuffle(NAMES.slice()).slice(0,n);
-  var left=pick.map(function(p,i){return{k:i,t:p[0]};});
+  var left=pick.map(function(p,i){return{k:i,t:p[0],a:p[2]};});
   var right=shuffle(pick.map(function(p,i){return{k:i,t:p[1]};}));
   var html='<div class="ncol" id="nL"></div><div class="ncol" id="nR"></div>';
   $('ncols').innerHTML=html;
   var L=$('nL'),R=$('nR');
-  left.forEach(function(o){var e=document.createElement('div');e.className='ncell nm';e.textContent=o.t;e.dataset.k=o.k;e.dataset.side='L';e.onclick=function(){pickN(e);};L.appendChild(e);});
+  left.forEach(function(o){var e=document.createElement('div');e.className='ncell nm';e.innerHTML=(o.a?'<span class="nar">'+esc(o.a)+'</span>':'')+'<span>'+esc(o.t)+'</span>';e.dataset.k=o.k;e.dataset.side='L';e.onclick=function(){pickN(e);};L.appendChild(e);});
   right.forEach(function(o){var e=document.createElement('div');e.className='ncell';e.textContent=o.t;e.dataset.k=o.k;e.dataset.side='R';e.onclick=function(){pickN(e);};R.appendChild(e);});
   $('nSub').textContent='Tap a name, then tap its meaning';
 }
@@ -1547,18 +1627,105 @@ function endQuiz(){
   var b=document.createElement('button');b.className='btn';b.textContent='Play again 🔄';b.onclick=startQuiz;$('qA').appendChild(b);
 }
 
-/* ========================================================= IFTAR PLATE */
-function clearPlate(){$('plate').innerHTML='';buildTray();}
-function buildTray(){var t=$('tray');t.innerHTML='';FOODS.forEach(function(f){var e=document.createElement('div');e.className='food';e.textContent=f;e.onclick=function(){addFood(f);};t.appendChild(e);});}
-function addFood(f){
-  var p=$('plate');if(p.children.length>=12)return;buzz(14);
-  var e=document.createElement('div');e.className='pf';e.textContent=f;
-  var ang=Math.random()*6.28,rad=Math.random()*72+14;
-  e.style.left=(50+Math.cos(ang)*rad/2.3)+'%';e.style.top=(50+Math.sin(ang)*rad/2.3)+'%';
-  p.appendChild(e);
+/* ========================================================= WORLD FOOD BUILDERS (iftar plate + suhoor bowl) */
+var WB={iftar:{cur:'home',hint:false,on:{}},suhoor:{cur:'home',e:0,s:0,w:0,ready:false,on:{}}},WB_T=4;
+var WB_REGIONS=['Middle East','North Africa','West & East Africa','Europe','South Asia','Central Asia','Southeast Asia'];
+function wbKey(mode){return mode==='iftar'?'i':'s';}
+function wbList(mode){var k=wbKey(mode);return WORLD.filter(function(c){return c[k]&&c[k].length;}).sort(function(a,b){return WB_REGIONS.indexOf(a.r)-WB_REGIONS.indexOf(b.r);});}
+function wbTasted(mode){var t=jget('ll_play_world',{});return t[mode]||[];}
+function wbIco(r){return /Asia/.test(r||'')?'🌏':'🌍';}
+function wbInit(mode){
+  var I=mode==='iftar',p=I?'ib':'sb',root=$(I?'wbIftar':'wbSuhoor');if(!root)return;
+  var h='<div class="eyebrow">'+(I?'Build your iftar plate 🍽️':'Build your suhoor bowl 🌌')+'</div>'+
+    '<div class="sub">'+(I?'Fill your plate with what families eat at iftar all around the world 🌍':'Pack your bowl before dawn — fill all three meters to be ready for a whole day of fasting!')+'</div>';
+  if(!I)h+='<div class="smeters">'+[['e','⚡ Energy'],['s','💪 Strong'],['w','💧 Water']].map(function(m){return '<div class="smeter" id="sm_'+m[0]+'"><div class="sml">'+m[1]+'</div><div class="smbar"><i></i></div></div>';}).join('')+'</div>';
+  h+='<div class="plate'+(I?'':' bowl')+'" id="'+p+'Plate"></div>'+
+    '<div class="wfact" id="'+p+'Fact"></div>'+
+    '<div class="wlbl">Where in the world? 🌍</div><div class="wchips" id="'+p+'Chips"></div>'+
+    '<div class="wtray" id="'+p+'Tray"></div><div class="wcount" id="'+p+'Count"></div>';
+  if(I)h+='<div class="dua wdua"><div class="wdl">Then say the iftar dua:</div><div class="ar">اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</div><div class="tl">Allahumma laka sumtu wa \'ala rizqika aftartu</div><div class="en">“O Allah, for You I fasted, and with Your food I open my fast.”</div></div>';
+  else h+='<div class="wfajr" id="sbFajr"></div><div class="dua wdua"><div class="wdl">The Prophet ﷺ said:</div><div class="ar">تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً</div><div class="tl">Tasahharu, fa inna fis-suhoori barakah</div><div class="en">“Eat suhoor — there is blessing (barakah) in suhoor.”<span class="wsrc">Bukhari &amp; Muslim</span></div></div>';
+  h+='<button class="btn" id="'+p+'Go">'+(I?'Bismillah — enjoy! 🤲':'I\'m ready to fast! 🌙')+'</button>'+
+     '<button class="btn ghost" id="'+p+'Clear">'+(I?'Clear the plate 🔄':'Empty the bowl 🔄')+'</button>';
+  root.innerHTML=h;
+  $(p+'Go').onclick=function(){if(I)iftarGo();else suhoorGo();};
+  $(p+'Clear').onclick=function(){wbClear(mode);buzz(12);};
 }
-$('plateClear').onclick=clearPlate;
-$('plateBless').onclick=function(){if($('plate').children.length===0){addFood('🌴');addFood('💧');}confetti();buzz([40,60,40]);speak('Bismillah');};
+function wbClear(mode){
+  var I=mode==='iftar',p=I?'ib':'sb',st=WB[mode];if(!$(p+'Plate'))wbInit(mode);
+  $(p+'Plate').innerHTML='';st.on={};st.hint=false;
+  if(!I){st.e=st.s=st.w=0;st.ready=false;wbMeters(true);wbFajr();}
+  wbFact(mode,null);wbChips(mode);wbTray(mode);wbCount(mode);
+}
+function wbFajr(){var el=$('sbFajr');if(!el)return;try{var tt=todaysTimes().t,n=new Date(),nh=n.getHours()+n.getMinutes()/60,today=nh<tt.fajr;
+  el.innerHTML='🌅 Suhoor ends when Fajr comes in: <b>'+hhmm(today?tt.fajr:tomorrowFajr())+'</b> '+(today?'today':'tomorrow')+' · '+esc(getLoc().label);}catch(e){el.textContent='🌅 Suhoor ends when Fajr comes in.';}}
+function wbChips(mode){
+  var p=mode==='iftar'?'ib':'sb',box=$(p+'Chips'),st=WB[mode],tasted=wbTasted(mode);box.innerHTML='';
+  var mk=function(id,label,tk){var c=document.createElement('div');c.className='wchip'+(st.cur===id?' on':'');c.innerHTML=label+(tk?'<span class="tk">✓</span>':'');
+    c.onclick=function(){st.cur=id;wbChips(mode);wbTray(mode);buzz(10);};box.appendChild(c);};
+  mk('home','🏠 Everyday',false);
+  wbList(mode).forEach(function(c){mk(c.c,wbIco(c.r)+' '+esc(c.c),tasted.indexOf(c.c)>-1);});
+}
+function wbTray(mode){
+  var p=mode==='iftar'?'ib':'sb',t=$(p+'Tray'),st=WB[mode],k=wbKey(mode),list,c=null;t.innerHTML='';
+  if(st.cur==='home')list=BASICS[mode];else{c=WORLD.filter(function(x){return x.c===st.cur;})[0];list=c?c[k]:[];}
+  list.forEach(function(d){var e=document.createElement('div');e.className='dish'+(d[6]?' '+d[6]:'');
+    e.innerHTML='<span class="de">'+d[0]+'</span><span class="dn">'+esc(d[1])+'</span>';
+    e.onclick=function(){wbAdd(mode,d,c,e);};t.appendChild(e);});
+}
+function wbCount(mode){
+  var p=mode==='iftar'?'ib':'sb',n=wbTasted(mode).length,tot=wbList(mode).length,el=$(p+'Count');
+  el.innerHTML=tot?('🌍 You\'ve tasted '+(mode==='iftar'?'iftar':'suhoor')+' from <b>'+n+'</b> of <b>'+tot+'</b> countries'+(n>=tot?' — world traveller! 🎉':'')):'';
+}
+function wbFact(mode,d,c){
+  var I=mode==='iftar',el=$((I?'ib':'sb')+'Fact');el.classList.remove('treat','wfin');
+  if(!d){el.innerHTML='<div class="wfe">'+(I?'🍽️':'🥣')+'</div><div class="wfb"><div class="wft">'+(I?'Tap a food to put it on your plate — and learn where it\'s from! 🌍':'Tap a food to add it to your bowl. Pick a country to see what families eat for suhoor there! 🌍')+'</div></div>';return;}
+  el.innerHTML='<div class="wfe">'+d[0]+'</div><div class="wfb"><div class="wfn">'+esc(d[1])+(c?' <span class="wfc">· '+wbIco(c.r)+' '+esc(c.c)+'</span>':'')+'</div><div class="wft">'+esc(d[2])+'</div></div><button class="wfh" aria-label="Read it to me">🔊</button>';
+  el.querySelector('.wfh').onclick=function(){speak(d[1]+(c?', from '+c.c:'')+'. '+d[2].replace(/ﷺ/g,'peace be upon him'));};
+  if(d[6]==='treat')el.classList.add('treat');void el.offsetWidth;el.classList.add('wfin');
+}
+function wbPlace(plate,emo){var e=document.createElement('div');e.className='pf';e.textContent=emo;
+  var ang=Math.random()*6.28,rad=Math.random()*72+14;e.style.left=(50+Math.cos(ang)*rad/2.3)+'%';e.style.top=(50+Math.sin(ang)*rad/2.3)+'%';plate.appendChild(e);}
+function wbAdd(mode,d,c,el){
+  var I=mode==='iftar',p=I?'ib':'sb',st=WB[mode],plate=$(p+'Plate');
+  if(plate.children.length>=12){toast(I?'Your plate is full — mashallah! Tap Bismillah 🤲':'Your bowl is full! Tap “I\'m ready to fast” 🌙');buzz(20);return;}
+  buzz(14);wbPlace(plate,d[0]);wbFact(mode,d,c);
+  if(c){st.on[c.c]=1;var all=jget('ll_play_world',{}),t=all[mode]||[];
+    if(t.indexOf(c.c)<0){t.push(c.c);all[mode]=t;jset('ll_play_world',all);wbChips(mode);wbCount(mode);
+      var tot=wbList(mode).length;
+      if(t.length>=tot){FLAGS[I?'worldIftar':'worldSuhoor']=true;jset('ll_play_flags',FLAGS);setTimeout(function(){celebrateBig('World traveller! 🌍');},250);}
+      else celebrate(el,{word:'New country! '+wbIco(c.r)});
+    }}
+  if(I){
+    if(!st.hint&&plate.children.length===1&&d[1]!=='Dates'&&d[1]!=='Water'){st.hint=true;setTimeout(function(){toast('Sunnah tip: start iftar with a date & water 🌴💧');},700);}
+    return;
+  }
+  if(d[6]==='treat'){comboReset();return;}
+  var before={e:st.e,s:st.s,w:st.w};
+  st.e=Math.min(WB_T,st.e+(d[3]||0));st.s=Math.min(WB_T,st.s+(d[4]||0));st.w=Math.min(WB_T,st.w+(d[5]||0));
+  wbMeters(false,before);
+  if(!st.ready&&st.e>=WB_T&&st.s>=WB_T&&st.w>=WB_T){st.ready=true;FLAGS.suhoorReady=true;jset('ll_play_flags',FLAGS);
+    setTimeout(function(){celebrateBig('Suhoor ready! 💪');toast('Now make your niyyah: “I\'m fasting today for Allah” 💛');},420);}
+}
+function wbMeters(reset,before){
+  var st=WB.suhoor,names={e:'Energy full! ⚡',s:'Strong! 💪',w:'Hydrated! 💧'};
+  ['e','s','w'].forEach(function(m){var box=$('sm_'+m);if(!box)return;var v=st[m];
+    box.querySelector('i').style.width=(v/WB_T*100)+'%';box.classList.toggle('full',v>=WB_T);
+    if(!reset&&before&&before[m]<WB_T&&v>=WB_T&&!(st.e>=WB_T&&st.s>=WB_T&&st.w>=WB_T))celebrate(box,{word:names[m]});});
+}
+function suhoorGo(){
+  var st=WB.suhoor;
+  if(!st.ready){var low=['e','s','w'].sort(function(a,b){return st[a]-st[b];})[0];
+    var tip={e:'⚡ Energy needs a bit more — try oats, bread or rice!',s:'💪 Strong needs a bit more — try eggs, cheese or yoghurt!',w:'💧 Water needs a bit more — try water, watermelon or cucumber!'}[low];
+    toast(tip);buzz(20);var b=$('sm_'+low);if(b){b.classList.remove('full');b.style.animation='none';void b.offsetWidth;b.style.animation='llnudge .42s';}return;}
+  celebrateBig('Bismillah! 🌙');speak("I'm fasting today for Allah");
+}
+function iftarGo(){
+  var plate=$('ibPlate');if(plate.children.length===0){wbPlace(plate,'🌴');wbPlace(plate,'💧');}
+  var n=Object.keys(WB.iftar.on).length;celebrateBig(n>=2?'A world iftar! 🌍':'Bismillah! 🤲');speak('Bismillah');
+  if(n>=2)setTimeout(function(){toast('Your iftar has food from '+n+' countries 🌍 — mashallah!');},500);
+}
+wbInit('iftar');wbInit('suhoor');
 
 /* ========================================================= DUA (on Today) */
 var duaIx=(new Date().getDate())%DUAS.length;
@@ -1585,6 +1752,8 @@ function renderLearnList(){
 // pure-Arabic lines render bigger + right-to-left; everything else stays plain text
 function lessonHTML(t){
   return String(t).split('\n').map(function(line){
+    if(line.charAt(0)==='~')return '<span class="ltl">'+esc(line.slice(1))+'</span>';
+    if(line.charAt(0)==='=')return '<span class="len">'+esc(line.slice(1))+'</span>';
     return (/[؀-ۿ]/.test(line)&&!/[A-Za-z]/.test(line))?'<span class="ar">'+esc(line)+'</span>':esc(line);
   }).join('\n');
 }
@@ -1615,7 +1784,7 @@ $('lNext').onclick=function(){
     if(L.sec==='ready')setTimeout(function(){toast('✓ Ticked off your Get Ramadan Ready list!');},700);}
   showLesson(null);
 };
-$('lHear').onclick=function(){if(curLesson)speak(curLesson.pages[lPage].replace(/[؀-ۿ]/g,''));};
+$('lHear').onclick=function(){if(curLesson)speak(curLesson.pages[lPage].replace(/[؀-ۿ]/g,'').replace(/^[~=]/gm,''));};
 $('lBack').onclick=function(){showLesson(null);};
 
 /* ========================================================= REWARDS + BADGES */
@@ -1675,7 +1844,7 @@ function paintGreet(){$('greet').textContent=NAME?('Assalamu alaikum, '+NAME+'! 
 /* ========================================================= BOOT (after unlock) */
 window.__llStart=function(){
   paintAges();paintGreet();paintStars();
-  paintJourney();newGame();newNames();paintDua();buildTray();renderLearnList();
+  paintJourney();newGame();newNames();paintDua();renderLearnList();
   paintToday();tickFast();tickRamadan();
   checkBadges();
   maybeName();
