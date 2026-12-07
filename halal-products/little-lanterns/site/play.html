@@ -70,6 +70,46 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
 .fgear{position:absolute;top:14px;right:16px;font-size:20px;background:none;border:none;cursor:pointer;opacity:.75;}
 .iftarbig{font-family:'Hand';font-size:30px;color:var(--gold);line-height:1.1;}
 
+/* ---------- Ramadan countdown ---------- */
+.ramcard{position:relative;overflow:hidden;text-align:center;
+  background:radial-gradient(130% 100% at 50% -12%,rgba(47,163,155,.2),transparent 55%),linear-gradient(170deg,rgba(242,193,78,.12),rgba(255,255,255,.04));
+  border:1px solid rgba(242,193,78,.42);box-shadow:0 12px 32px rgba(0,0,0,.28);}
+.ramcard .ramglow{position:absolute;inset:-55% 8% auto;height:210px;background:radial-gradient(closest-side,rgba(242,193,78,.32),transparent);filter:blur(16px);pointer-events:none;animation:rampulse 4.6s ease-in-out infinite;}
+@keyframes rampulse{0%,100%{opacity:.45;}50%{opacity:1;}}
+.rameyebrow{font-family:'Hand';font-size:18px;color:var(--teal);position:relative;}
+.rambig{font-family:'Hand';font-size:74px;line-height:.9;color:var(--gold);text-shadow:0 3px 22px rgba(242,193,78,.5);margin-top:4px;position:relative;}
+.ramunit{font-size:12.5px;color:#cdd3ef;letter-spacing:.08em;text-transform:uppercase;margin-top:3px;position:relative;}
+.ramclock{display:flex;justify-content:center;gap:9px;margin:15px 0 2px;position:relative;}
+.ramclock .rc{background:rgba(255,255,255,.06);border:1px solid rgba(242,193,78,.25);border-radius:14px;padding:9px 0;width:64px;}
+.ramclock .rc b{display:block;font-family:'Hand';font-size:29px;color:#fff;line-height:1;}
+.ramclock .rc i{display:block;font-style:normal;font-size:10px;color:#8a93c0;letter-spacing:.1em;text-transform:uppercase;margin-top:5px;}
+.ramwhen{font-family:'Hand';font-size:20px;color:#fff;margin-top:12px;position:relative;}
+.ramnote{font-size:13px;color:#aeb6e0;margin-top:6px;line-height:1.5;position:relative;}
+.ramcard.isram{border-color:var(--teal);}
+.ramcard.isram .rambig{font-size:62px;}
+
+/* ---------- Get Ramadan Ready checklist ---------- */
+.readycard{position:relative;overflow:hidden;background:linear-gradient(170deg,rgba(47,163,155,.13),rgba(255,255,255,.04));border:1px solid rgba(47,163,155,.45);}
+.rdhead{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.rdtitle{font-family:'Hand';font-size:23px;color:#fff;line-height:1.1;text-align:left;}
+.rdtitle small{display:block;font-family:'Body';font-size:12.5px;color:#aeb6e0;margin-top:3px;}
+.rdcount{font-family:'Hand';font-size:22px;color:var(--gold);background:rgba(242,193,78,.14);border:1px solid rgba(242,193,78,.4);border-radius:30px;padding:4px 13px;white-space:nowrap;}
+.rdbar{height:12px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden;margin:13px 0 12px;}
+.rdbar i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .7s cubic-bezier(.2,.8,.3,1);}
+.rdlist{display:flex;flex-direction:column;gap:7px;}
+.rdrow{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:transform .15s,background .2s;text-align:left;}
+.rdrow:active{transform:scale(.98);}
+.rdrow .ri{font-size:22px;width:28px;text-align:center;flex-shrink:0;}
+.rdrow .rl{flex:1;font-family:'Hand';font-size:18px;color:#fff;line-height:1.15;}
+.rdrow .rs{font-size:12px;color:var(--gold);font-weight:700;white-space:nowrap;}
+.rdrow .rs.man{color:#aeb6e0;font-weight:600;}
+.rdrow.ok{background:rgba(47,163,155,.18);border-color:var(--teal);}
+.rdrow.ok .rl{color:#dff3f1;}
+.rdrow .ck{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.rddone{text-align:center;font-family:'Hand';font-size:17px;color:#cdd3ef;margin-top:12px;line-height:1.35;}
+.rddone b{color:var(--gold);}
+.readycard.all{border-color:var(--gold);box-shadow:0 0 22px rgba(242,193,78,.25);}
+
 /* ---------- prayer times ---------- */
 .ploc{display:flex;align-items:center;justify-content:center;gap:6px;font-family:'Hand';font-size:17px;color:#cdd3ef;margin-top:2px;cursor:pointer;}
 .ploc b{color:var(--gold);}
@@ -199,7 +239,11 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
 .lesson .lhead{font-size:44px;}
 .lesson h3{font-family:'Hand';font-size:28px;color:var(--gold);margin-top:4px;}
 .lpage{font-family:'Body','Ar';font-size:17px;line-height:1.6;color:#eef1ff;min-height:150px;display:flex;align-items:center;justify-content:center;padding:14px 8px;white-space:pre-line;}
-.lpage .ar{font-family:'Ar',serif;direction:rtl;font-size:24px;}
+.lpage .ar{font-family:'Ar',serif;direction:rtl;unicode-bidi:isolate;display:inline-block;font-size:23px;line-height:1.75;color:#fff;}
+.lpage .lpin{max-width:100%;}
+.lsec{font-family:'Hand';font-size:20px;color:var(--gold);text-align:left;margin:10px 2px -3px;}
+.lsec:first-child{margin-top:0;}
+.lrow.ready{border-color:rgba(47,163,155,.45);background:rgba(47,163,155,.08);}
 .ldots{display:flex;gap:7px;justify-content:center;margin:8px 0;}
 .ldots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);transition:.2s;}
 .ldots i.on{background:var(--gold);width:20px;border-radius:5px;}
@@ -483,7 +527,33 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
         </g>
         <path d="M235 73 a7 7 0 1 0 4 12 a9 9 0 1 1 -4 -12 Z" fill="#f2c14e" opacity=".9"/>
       </svg>
-      <div class="eyebrow">Ramadan Kareem</div>
+      <div class="eyebrow" id="heroEyebrow">Ramadan is coming</div>
+    </div>
+
+    <!-- Ramadan countdown -->
+    <div class="card ramcard" id="ramCard">
+      <div class="ramglow"></div>
+      <div class="rameyebrow" id="ramEyebrow">Counting down to Ramadan 🌙</div>
+      <div class="rambig" id="ramDays">–</div>
+      <div class="ramunit" id="ramDaysU">days to go</div>
+      <div class="ramclock" id="ramClock">
+        <div class="rc"><b id="rcH">00</b><i>hrs</i></div>
+        <div class="rc"><b id="rcM">00</b><i>min</i></div>
+        <div class="rc"><b id="rcS">00</b><i>sec</i></div>
+      </div>
+      <div class="ramwhen" id="ramWhen">Monday, 8 February 2027</div>
+      <div class="ramnote" id="ramNote">Get ready — the lanterns are waiting 🏮</div>
+    </div>
+
+    <!-- Get Ramadan Ready checklist -->
+    <div class="card readycard" id="readyCard">
+      <div class="rdhead">
+        <div class="rdtitle">Get Ramadan ready 🏮<small>Learn it, practise it, tick it off!</small></div>
+        <div class="rdcount" id="rdCount">0 / 7</div>
+      </div>
+      <div class="rdbar"><i id="rdBar"></i></div>
+      <div class="rdlist" id="rdList"></div>
+      <div class="rddone" id="rdDone"></div>
     </div>
 
     <!-- fasting countdown -->
@@ -515,7 +585,7 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
     </div>
 
     <!-- dua of the day -->
-    <div class="card">
+    <div class="card" id="duaCard">
       <div class="eyebrow">Dua of the day 🤲</div>
       <div class="dua" id="duaBody" style="margin-top:12px"></div>
       <div class="learnrow">
@@ -628,12 +698,12 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
   <!-- ============ LEARN ============ -->
   <div class="view" id="vLearn">
     <div class="gpanel on" id="lMenu">
-      <div class="eyebrow">Ramadan stories 📖</div>
-      <div class="sub">Gentle stories for little hearts — read them together 💛</div>
+      <div class="eyebrow">Learn 📖</div>
+      <div class="sub">Learn how to pray &amp; fast, then enjoy the stories — read them together 💛</div>
       <div class="lgrid" id="learnList"></div>
     </div>
     <div class="gpanel" id="lReader">
-      <button class="back" id="lBack">← Stories</button>
+      <button class="back" id="lBack">← Learn</button>
       <div class="card lesson">
         <div class="lhead" id="lIco">🌙</div>
         <h3 id="lTitle"></h3>
@@ -876,12 +946,65 @@ var QUIZ=[
  ["In Ramadan the Qur'an was first…?",["Revealed","Printed","Hidden"],0,['big']],
  ["What was the very first word of the Qur'an?",["Read (Iqra)","Run","Sleep"],0,['big']],
  ["Who was the first leader (caliph) after the Prophet ﷺ?",["Abu Bakr","Umar","Ali"],0,['big']],
- ["The special night better than 1000 months is called…?",["Laylat al-Qadr","Laylat as-Sabt","Eid night"],0,['big']]
+ ["The special night better than 1000 months is called…?",["Laylat al-Qadr","Laylat as-Sabt","Eid night"],0,['big']],
+ // get-Ramadan-ready: wudu, salah, fasting
+ ["Before we pray, we wash with…?",["Wudu","A bubble bath","Paint"],0,['little','mid','big']],
+ ["The early meal before dawn in Ramadan is called…?",["Suhoor","Lunch","Supper"],0,['little','mid','big']],
+ ["What do we break our fast with, like the Prophet ﷺ?",["Dates and water","Lollies","Chips"],0,['little','mid','big']],
+ ["We start every prayer by saying…?",["Allahu Akbar","Hello everyone","Ready, set, go!"],0,['little','mid','big']],
+ ["Which way do we face when we pray?",["The Qiblah — towards the Ka'bah","Any way we like","Towards the TV"],0,['mid','big']],
+ ["Oops! You forgot and ate while fasting. What now?",["Stop — your fast is still okay!","Give up for the day","Eat even more"],0,['mid','big']],
+ ["In wudu, which do we wash first — the right arm or the left?",["The right","The left","Both together"],0,['mid','big']],
+ ["How many rak'ahs is the Fajr prayer?",["Two","Ten","Seven"],0,['big']],
+ ["Which surah do we recite in every rak'ah?",["Al-Fatihah","Al-Kahf","Yaseen"],0,['big']],
+ ["In sujud we say “Subhana Rabbiyal…”?",["A'la","'Adheem","Ahad"],0,['big']],
+ ["The special Ramadan night prayer at the masjid is called…?",["Taraweeh","Breakfast","Bedtime"],0,['big']]
 ];
 var FOODS=['🌴','💧','🍲','🍚','🍗','🥗','🍉','🥟','🥛','🍞','🍇','🫒'];
 
-/* lessons — gentle, mainstream stories */
+/* lessons — "Get Ramadan ready" how-to guides first, then gentle, mainstream stories */
 var LESSONS=[
+ {id:'wudu',sec:'ready',ico:'💧',title:'How to make wudu',blurb:'The special wash before we pray.',pages:[
+   "Before we pray, we make wudu — a special way of washing that makes us clean and ready to stand in front of Allah. 💧\n\nLet's learn it step by step!",
+   "1. In your heart, plan to make wudu for Allah, and say:\n\n“Bismillah”\n\n2. Wash your hands up to your wrists — 3 times. 🙌",
+   "3. Rinse your mouth — swish the water around and spit it out — 3 times. 👄\n\n4. Gently sniff a little water into your nose and blow it out — 3 times. 👃",
+   "5. Wash your whole face — from your forehead to your chin, and from ear to ear — 3 times. 😊",
+   "6. Wash your right arm up to the elbow — 3 times. Then your left arm — 3 times. 💪\n\n7. With wet hands, wipe over your head once — front to back, and back again.",
+   "8. Wipe your ears once — inside with your pointer fingers, behind with your thumbs. 👂\n\n9. Wash your right foot up to the ankle — 3 times. Then your left foot — 3 times. 🦶",
+   "All done! Now say this beautiful dua:\n\nأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ\nوَحْدَهُ لَا شَرِيكَ لَهُ\nوَأَشْهَدُ أَنَّ مُحَمَّدًا\nعَبْدُهُ وَرَسُولُهُ\n\n“Ash-hadu an la ilaha illallahu wahdahu la shareeka lah, wa ash-hadu anna Muhammadan 'abduhu wa rasuluh.”\n\n“I bear witness there is no god but Allah, alone, and that Muhammad is His servant and Messenger.” 🤍",
+   "Your wudu stays with you until you go to the toilet, pass wind, or fall into a deep sleep.\n\nThen you simply make wudu again — easy! Practise with mum or dad until you know it by heart. 🌟"
+ ]},
+ {id:'salah',sec:'ready',ico:'🕌',title:'How to pray (salah)',blurb:'Step by step — how we talk to Allah.',pages:[
+   "Salah is how we talk to Allah — five times every day! 🕌\n\n🌅 Fajr — 2 rak'ahs\n🕛 Dhuhr — 4 rak'ahs\n🌤️ Asr — 4 rak'ahs\n🌇 Maghrib — 3 rak'ahs\n🌙 Isha — 4 rak'ahs\n\nA rak'ah is one round of standing, bowing and going down to the ground.",
+   "Getting ready ✨\n\n• Make wudu\n• Wear clean clothes, on a clean spot\n• Face the Qiblah — the direction of the Ka'bah in Makkah 🕋\n• In your heart, know which prayer you're about to pray",
+   "1. Stand up straight, raise your hands up by your ears and say:\n\n“Allahu Akbar” — Allah is the Greatest!\n\nNow you're in salah. 🙏 Fold your right hand over your left, and look at the spot where your head will touch the ground.",
+   "2. Recite Al-Fatihah — the opening of the Qur'an. We say it in every rak'ah:\n\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ\nالرَّحْمَنِ الرَّحِيمِ\nمَالِكِ يَوْمِ الدِّينِ\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+   "Say it like this 🗣️\n\nBismillahir-Rahmanir-Raheem\nAlhamdu lillahi Rabbil-'alameen\nAr-Rahmanir-Raheem\nMaliki yawmid-deen\nIyyaka na'budu wa iyyaka nasta'een\nIhdinas-siratal-mustaqeem\nSiratal-ladheena an'amta 'alayhim, ghayril-maghdoobi 'alayhim wa lad-dalleen\n\n…and then say “Ameen!”",
+   "3. In the first two rak'ahs, add a short surah after Al-Fatihah. A lovely one is Al-Ikhlas:\n\nقُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ\n\nQul huwallahu ahad · Allahus-samad · Lam yalid wa lam yoolad · Wa lam yakul-lahu kufuwan ahad",
+   "4. Say “Allahu Akbar” and bow — hands on your knees, back flat. This is ruku'. Say 3 times:\n\n“Subhana Rabbiyal-'Adheem” — Glory be to my Lord, the Most Great.\n\n5. Stand back up saying “Sami'Allahu liman hamidah”, then “Rabbana wa lakal-hamd.”",
+   "6. Say “Allahu Akbar” and go down into sujud — forehead, nose, hands, knees and toes on the ground. Say 3 times:\n\n“Subhana Rabbiyal-A'la” — Glory be to my Lord, the Most High. 🤲\n\n7. Sit up saying “Allahu Akbar”, then go down for a second sujud. That's one whole rak'ah! 🎉",
+   "8. Stand up for the next rak'ah and do it all again.\n\nAfter every second rak'ah, and at the very end, sit and recite At-Tahiyyat — a beautiful greeting to Allah. At the very end we also send blessings on the Prophet ﷺ. Your family can help you learn these. 💛",
+   "9. To finish, turn your head to the right and say:\n\n“Assalamu 'alaykum wa rahmatullah”\n\nThen turn to the left and say it again. You've prayed — mashallah! 🌟",
+   "Nobody learns salah in one day! Pray next to mum, dad or your masjid teacher and copy them — step by step, you'll know it by heart. 🤍\n\nFamilies and masjids sometimes do small parts a little differently — follow how your family prays."
+ ]},
+ {id:'fasting',sec:'ready',ico:'🌙',title:'How to fast',blurb:'Suhoor, iftar and everything in between.',pages:[
+   "Fasting (sawm) means no food and no drink — not even water or gum — from Fajr (dawn) until Maghrib (sunset). 🌅 ➜ 🌇\n\nGrown-ups fast every day of Ramadan. It's one of the Five Pillars of Islam!",
+   "Before dawn, we wake up for suhoor — a special early breakfast. 🥣\n\nThe Prophet ﷺ said there is barakah (blessing) in suhoor! Eat filling food and drink lots of water. 💧\n\nWhen Fajr comes in, we stop eating and drinking.",
+   "Before Fajr, make the intention in your heart: “I'm fasting today for Allah.” 💛\n\nThat's called the niyyah. You don't need fancy words — Allah knows what's in your heart.",
+   "Fasting isn't only for your tummy — it's for your tongue and your heart too!\n\nNo fighting, no mean words, no fibs. Be extra kind, patient and helpful. 🤝",
+   "Oops — did you forget and eat or drink by accident? 😮\n\nDon't worry! Your fast is still okay. Stop as soon as you remember, and keep going. Allah gave you that food. 🤍",
+   "At Maghrib it's iftar time! 🌇 We break our fast like the Prophet ﷺ did — with dates and water — and make dua:\n\nاللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ\n\n“Allahumma laka sumtu wa 'ala rizqika aftartu.”\n\n“O Allah, for You I fasted, and with Your provision I break my fast.”",
+   "Kids don't have to fast yet — but you can practise! 🐣\n\nTry a little fast — maybe until lunchtime — and make it a bit longer each time. Use “My little fast” on the Today page to count it down!",
+   "People who are sick, travelling, or very old don't have to fast — Allah made it easy for them. They make it up later, or feed someone in need. 🤲\n\nYou're getting Ramadan ready — mashallah! 🏮"
+ ]},
+ {id:'ramday',sec:'ready',ico:'🏮',title:'A day in Ramadan',blurb:'What a Ramadan day looks like.',pages:[
+   "🌌 Before dawn\n\nWake up for suhoor with the family. Yawn… then yum! 🥣",
+   "🌅 Fajr\n\nPray the dawn prayer together. Our fast has begun!",
+   "☀️ The day\n\nSchool, play and helping out — while fasting (or practising!). Read some Qur'an, make dua and do kind deeds. 📖",
+   "🌇 Maghrib\n\nIftar time! Dates, water, dua… and a yummy dinner with the family. 🍽️",
+   "🌙 Night\n\nIsha prayer — and many families go to the masjid for Taraweeh, the special Ramadan night prayer. 🕌",
+   "Every day of Ramadan, light a lantern on your Journey with a good deed.\n\nThirty days, thirty lanterns… and then — Eid Mubarak! 🎉"
+ ]},
  {id:'why',ico:'🌙',title:'Why do we fast?',blurb:'The beautiful reasons behind Ramadan.',pages:[
    "Ramadan is the most special month of the whole year! 🌙\n\nIn Ramadan, Muslims fast — that means no food or drink from dawn (Fajr) all the way until sunset (Maghrib).",
    "Why do we do it? Because Allah asked us to. 💛\n\nFasting is one of the Five Pillars of Islam — five big, beautiful things that hold our deen up strong. 🕌",
@@ -983,7 +1106,7 @@ var views=['vToday','vJourney','vGames','vLearn','vRewards'];
 function go(v){
   views.forEach(function(x){$(x).classList.toggle('on',x===v);});
   document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);});
-  if(v==='vToday'){paintToday();tickFast();}
+  if(v==='vToday'){paintToday();tickFast();tickRamadan();}
   if(v==='vRewards')paintRewards();
   if(v==='vGames')showGame(null);
   if(v==='vLearn')showLesson(null);
@@ -1007,7 +1130,8 @@ function tickFast(){
   var now=new Date();var nowH=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
   var tt=todaysTimes().t;var f=getFast();
   var fajrH=tt.fajr;var targetH=fastTargetHour();
-  $('fMode').textContent=f.mode==='little'?'My little fast 🐣':'Fasting until sunset 🌇';
+  var ri=ramadanNext(),pre=!!(ri&&ri.start.getTime()>now.getTime()); // before Ramadan = practice
+  $('fMode').textContent=f.mode==='little'?(pre?'Practice: my little fast 🐣':'My little fast 🐣'):(pre?'Practice fast — until sunset 🌇':'Fasting until sunset 🌇');
   var cd=$('cdTime'),lbl=$('cdLbl'),ftar=$('fTar');
   // state: before fajr -> suhoor; fajr..target -> counting; after target -> iftar
   if(nowH<fajrH){
@@ -1034,7 +1158,7 @@ function maybeIftarCheer(){
   if(!window.__fastWasCounting)return;
   window.__fastWasCounting=false;
   LSet('ll_play_iftar_cheer',k);
-  setFlag('fastDone');checkBadges();
+  setFlag('fastDone');checkBadges();paintReady();
   confetti();buzz([60,70,90,70,120]);
   $('iftarPop').classList.add('on');
 }
@@ -1049,7 +1173,109 @@ $('iftarClose').onclick=function(){$('iftarPop').classList.remove('on');};
   var el=$(id); if(el) el.addEventListener('click',function(e){ if(e.target===el) el.classList.remove('on'); });
 });
 
+/* ---------- Ramadan countdown (pre-Ramadan + during the month) ---------- */
+/* Estimated first-day dates (moon-sighting may shift a day). Auto-advances year to year. */
+var RAMADAN_DATES=['2027-02-08','2028-01-28','2029-01-17','2030-01-06','2030-12-26','2031-12-15'];
+function ramadanNext(){
+  var now=new Date();
+  for(var i=0;i<RAMADAN_DATES.length;i++){
+    var p=RAMADAN_DATES[i].split('-');
+    var start=new Date(+p[0],+p[1]-1,+p[2]); // local midnight on the device
+    if(now.getTime()<start.getTime()+30*86400000)return {start:start};
+  }
+  return null;
+}
+var RMON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var RDAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function ramFmt(d){return RDAY[d.getDay()]+', '+d.getDate()+' '+RMON[d.getMonth()]+' '+d.getFullYear();}
+function tickRamadan(){
+  var card=$('ramCard');if(!card)return;
+  if(!$('vToday').classList.contains('on'))return;
+  var info=ramadanNext(),eb=$('heroEyebrow');
+  if(!info){card.style.display='none';if(eb)eb.textContent='Ramadan Kareem';return;}
+  card.style.display='';
+  var now=new Date(),start=info.start,diff=start.getTime()-now.getTime();
+  if(diff>0){ // before Ramadan — live countdown
+    var t=Math.floor(diff/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),s=t%60;
+    card.classList.remove('isram');
+    $('ramEyebrow').textContent='Counting down to Ramadan 🌙';
+    $('ramDays').textContent=d;
+    $('ramDaysU').textContent=(d===1?'day to go':'days to go');
+    $('ramClock').style.display='';
+    $('rcH').textContent=pad(h);$('rcM').textContent=pad(m);$('rcS').textContent=pad(s);
+    $('ramWhen').textContent='Begins '+ramFmt(start);
+    $('ramNote').textContent=readyCount()===READY.length?'You\'re Ramadan ready — mashallah! 🌟':(d>7?'Let\'s get you Ramadan ready — start below 👇':d>1?'So close now — finish getting ready! 👇':'Tomorrow, inshallah! 🌙');
+    if(eb)eb.textContent='Ramadan is coming';
+  }else{ // during Ramadan — show the day
+    var dayN=Math.floor((now.getTime()-start.getTime())/86400000)+1;if(dayN<1)dayN=1;if(dayN>30)dayN=30;
+    card.classList.add('isram');
+    $('ramEyebrow').textContent='Ramadan Mubarak 🌙';
+    $('ramDays').textContent=dayN;
+    $('ramDaysU').textContent='of 30 days';
+    $('ramClock').style.display='none';
+    $('ramWhen').textContent='Ramadan is here! 🏮';
+    $('ramNote').textContent='Light today’s lantern, then break your fast below 🌇';
+    if(eb)eb.textContent='Ramadan Kareem';
+  }
+  placeReady(diff>0?'pre':'ram');
+}
+
+/* ---------- Get Ramadan Ready checklist ---------- */
+// [id, icon, label, kind, autoCheck]   kind: lesson | pray | dua | manual
+var READY=[
+ ['wudu','💧','Learn how to make wudu','lesson',function(){return LEARNED.indexOf('wudu')>-1;}],
+ ['salah','🕌','Learn how to pray','lesson',function(){return LEARNED.indexOf('salah')>-1;}],
+ ['fasting','🌙','Learn how to fast','lesson',function(){return LEARNED.indexOf('fasting')>-1;}],
+ ['pray','🙏','Pray a prayer & tick it off','pray',function(){return !!FLAGS.prayedOnce;}],
+ ['dua','🤲','Learn a dua by heart','dua',function(){return DUASL.length>0;}],
+ ['practice','🐣','Try a practice fast','manual',function(){return !!FLAGS.fastDone;}],
+ ['family','👨‍👩‍👧','Pray together with your family','manual',null]
+];
+var RDM=jget('ll_play_ready',[]); // manually ticked ids
+function readyDone(r){return (r[4]&&r[4]())||RDM.indexOf(r[0])>-1;}
+function readyCount(){var n=0;READY.forEach(function(r){if(readyDone(r))n++;});return n;}
+var _readyPhase=null;
+function placeReady(phase){ // before Ramadan: right under the countdown; during: below today's prayers
+  if(phase===_readyPhase)return;_readyPhase=phase;
+  var rc=$('readyCard'),anchor=phase==='pre'?$('ramCard'):$('prayCard');
+  if(rc&&anchor&&anchor.nextElementSibling!==rc)anchor.parentNode.insertBefore(rc,anchor.nextElementSibling);
+}
+function paintReady(){
+  var box=$('rdList');if(!box)return;box.innerHTML='';
+  var n=readyCount(),tot=READY.length,all=n===tot;
+  READY.forEach(function(r){var ok=readyDone(r);
+    var e=document.createElement('div');e.className='rdrow'+(ok?' ok':'');
+    var st=ok?'<span class="ck">✓</span>':(r[3]==='manual'?'<span class="rs man">Tap when done</span>':'<span class="rs">Start →</span>');
+    e.innerHTML='<span class="ri">'+r[1]+'</span><span class="rl">'+esc(r[2])+'</span>'+st;
+    e.onclick=function(){readyTap(r,e);};box.appendChild(e);
+  });
+  $('rdCount').textContent=n+' / '+tot;
+  $('rdBar').style.width=(n/tot*100)+'%';
+  $('readyCard').classList.toggle('all',all);
+  $('rdDone').innerHTML=all?'🌟 <b>You\'re Ramadan ready!</b> Mashallah — you\'re all set. 🏮'
+    :(n===0?'Tap a step to start — you\'ve got this! ✨':'Keep going — '+(tot-n)+' more to be Ramadan ready! ✨');
+  // big celebration the first time every step is done (only when they can see it)
+  if(all&&!FLAGS.ramReady&&$('vToday').classList.contains('on')){
+    setFlag('ramReady');checkBadges();setTimeout(function(){celebrateBig('Ramadan ready! 🌟');toast('🏅 New badge: Ramadan Ready!');},300);
+  }
+}
+function readyTap(r,el){
+  buzz(14);
+  if(r[3]==='manual'){
+    if(r[4]&&r[4]()){toast('Already done — mashallah! ✓');return;}
+    var i=RDM.indexOf(r[0]);
+    if(i>-1){RDM.splice(i,1);}
+    else{RDM.push(r[0]);addStar(1);celebrate(el,{word:'Mashallah! 🌟'});}
+    jset('ll_play_ready',RDM);paintReady();return;
+  }
+  if(readyDone(r)){toast('Already done — mashallah! ✓');return;}
+  if(r[3]==='lesson'){go('vLearn');setTimeout(function(){openLesson(r[0]);},180);return;}
+  if(r[3]==='pray'){var p=$('prayCard');if(p)p.scrollIntoView({behavior:'smooth',block:'center'});toast('After you pray, tap that prayer to tick it ✓');return;}
+  if(r[3]==='dua'){var d=$('duaCard');if(d)d.scrollIntoView({behavior:'smooth',block:'center'});toast('Learn it, then tap “I learned it ✓”');return;}
+}
+
 function paintToday(){
+  paintReady();
   paintPrayers();
   // today's deed quick card
   var next=DAYS.length; // count lit; next day to do = next+1
@@ -1095,8 +1321,10 @@ function tickPrayers(){
 }
 function togglePrayed(key){
   var k='ll_play_prayed_'+todayKey();var arr=prayedToday();var i=arr.indexOf(key);
+  var first=!FLAGS.prayedOnce;
   if(i>-1)arr.splice(i,1);else{arr.push(key);buzz(30);setFlag('prayedOnce');checkBadges();}
-  jset(k,arr);paintPrayers();
+  jset(k,arr);paintPrayers();paintReady();
+  if(i<0&&first)toast('✓ Ticked off your Get Ramadan Ready list!');
 }
 $('plocBtn').onclick=openLoc;
 
@@ -1329,17 +1557,24 @@ function paintDua(){var d=DUAS[duaIx];
 }
 $('duaNext').onclick=function(){duaIx=(duaIx+1)%DUAS.length;paintDua();buzz(14);};
 $('duaHear').onclick=function(){var d=DUAS[duaIx];speak(d[2]+'. '+d[3]);};
-$('duaLearn').onclick=function(){if(DUASL.indexOf(duaIx)<0){DUASL.push(duaIx);jset('ll_play_duas',DUASL);addStar(1);celebrate($('duaLearn'),{word:'Learned it! 🤲'});paintDua();checkBadges();}};
+$('duaLearn').onclick=function(){if(DUASL.indexOf(duaIx)<0){DUASL.push(duaIx);jset('ll_play_duas',DUASL);addStar(1);celebrate($('duaLearn'),{word:'Learned it! 🤲'});paintDua();checkBadges();paintReady();}};
 
 /* ========================================================= LEARN */
 var curLesson=null,lPage=0;
 function renderLearnList(){
-  var box=$('learnList');box.innerHTML='';
-  LESSONS.forEach(function(L){var read=LEARNED.indexOf(L.id)>-1;
-    var e=document.createElement('div');e.className='lrow'+(read?' read':'');
+  var box=$('learnList');box.innerHTML='';var lastSec=null;
+  LESSONS.forEach(function(L){var read=LEARNED.indexOf(L.id)>-1;var sec=L.sec||'stories';
+    if(sec!==lastSec){lastSec=sec;var hd=document.createElement('div');hd.className='lsec';hd.textContent=sec==='ready'?'🏮 Get Ramadan ready':'📖 Ramadan stories';box.appendChild(hd);}
+    var e=document.createElement('div');e.className='lrow'+(sec==='ready'?' ready':'')+(read?' read':'');
     e.innerHTML='<span class="li">'+L.ico+'</span><span class="lt"><span class="a">'+esc(L.title)+'</span><span class="b">'+esc(L.blurb)+'</span></span><span class="lg">'+(read?'✓':'→')+'</span>';
     e.onclick=function(){openLesson(L.id);};box.appendChild(e);
   });
+}
+// pure-Arabic lines render bigger + right-to-left; everything else stays plain text
+function lessonHTML(t){
+  return String(t).split('\n').map(function(line){
+    return (/[؀-ۿ]/.test(line)&&!/[A-Za-z]/.test(line))?'<span class="ar">'+esc(line)+'</span>':esc(line);
+  }).join('\n');
 }
 function showLesson(id){ // null = menu
   $('lMenu').classList.toggle('on',!id);
@@ -1353,7 +1588,7 @@ function openLesson(id){
 function renderLessonPage(){
   var L=curLesson;if(!L)return;
   $('lIco').textContent=L.ico;$('lTitle').textContent=L.title;
-  $('lPage').textContent=L.pages[lPage];
+  $('lPage').innerHTML='<div class="lpin">'+lessonHTML(L.pages[lPage])+'</div>';
   var dots='';for(var i=0;i<L.pages.length;i++)dots+='<i class="'+(i===lPage?'on':'')+'"></i>';$('lDots').innerHTML=dots;
   $('lPrev').style.visibility=lPage>0?'visible':'hidden';
   var last=lPage===L.pages.length-1;
@@ -1364,7 +1599,8 @@ $('lNext').onclick=function(){
   var L=curLesson;if(!L)return;
   if(lPage<L.pages.length-1){lPage++;renderLessonPage();buzz(10);return;}
   // finished
-  if(LEARNED.indexOf(L.id)<0){LEARNED.push(L.id);jset('ll_play_learned',LEARNED);addStar(1);celebrate($('lNext'),{word:'Mashallah! 📖'});checkBadges();}
+  if(LEARNED.indexOf(L.id)<0){LEARNED.push(L.id);jset('ll_play_learned',LEARNED);addStar(1);celebrate($('lNext'),{word:'Mashallah! 📖'});checkBadges();
+    if(L.sec==='ready')setTimeout(function(){toast('✓ Ticked off your Get Ramadan Ready list!');},700);}
   showLesson(null);
 };
 $('lHear').onclick=function(){if(curLesson)speak(curLesson.pages[lPage].replace(/[؀-ۿ]/g,''));};
@@ -1372,6 +1608,7 @@ $('lBack').onclick=function(){showLesson(null);};
 
 /* ========================================================= REWARDS + BADGES */
 var BADGES=[
+ ['ready','🏮','Ramadan Ready',function(){return !!FLAGS.ramReady;}],
  ['first','🌱','First Step',function(){return DAYS.length>=1;}],
  ['week','📅','One Week',function(){return DAYS.length>=7;}],
  ['stars','⭐','Ten Stars',function(){return STARS>=10;}],
@@ -1393,8 +1630,8 @@ function checkBadges(){
 function paintRewards(){
   checkBadges();
   $('rwLine').innerHTML="You've collected <b>"+STARS+"</b> "+(STARS===1?'star':'stars')+" &amp; lit <b>"+DAYS.length+"</b> "+(DAYS.length===1?'lantern':'lanterns');
-  var box=$('badges');box.innerHTML='';
-  BADGES.forEach(function(b){var got=b[3]();var e=document.createElement('div');e.className='badge'+(got?' got':'');
+  var box=$('badges');box.innerHTML='';var earned=jget('ll_play_badges',[]);
+  BADGES.forEach(function(b){var got=b[3]()||earned.indexOf(b[0])>-1;var e=document.createElement('div');e.className='badge'+(got?' got':'');
     e.innerHTML='<div class="be">'+b[1]+'</div><div class="bn">'+b[2]+'</div>';box.appendChild(e);});
   var cw=$('certWrap');
   if(DAYS.length>=30){
@@ -1427,11 +1664,11 @@ function paintGreet(){$('greet').textContent=NAME?('Assalamu alaikum, '+NAME+'! 
 window.__llStart=function(){
   paintAges();paintGreet();paintStars();
   paintJourney();newGame();newNames();paintDua();buildTray();renderLearnList();
-  paintToday();tickFast();
+  paintToday();tickFast();tickRamadan();
   checkBadges();
   maybeName();
   // live tickers (countdown + prayer reminders)
-  setInterval(function(){tickFast();},1000);
+  setInterval(function(){tickFast();tickRamadan();},1000);
   setInterval(function(){tickPrayers();},5000);
   tickPrayers();
 };

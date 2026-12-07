@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Little Lanterns — The Ramadan Game for Muslim Kids (Ages 4–11)</title>
-<meta name="description" content="A festive Ramadan game for Muslim kids 4–11 — a glowing fast-breaking countdown, prayer times for your city, a 30-day good-deeds journey, fun games, gentle stories and duas. Plays in any browser. Instant access, A$10.">
+<meta name="description" content="A festive Ramadan game for Muslim kids 4–11 — a live countdown to Ramadan, step-by-step lessons on how to make wudu, pray and fast, an iftar countdown, prayer times for your city, a 30-day good-deeds journey, games, stories and duas. Plays in any browser. Instant access, A$10.">
 <meta property="og:title" content="Little Lanterns — The Ramadan Game for Kids">
-<meta property="og:description" content="Give your kids a Ramadan they'll look forward to: an iftar countdown, prayer times, a 30-day journey, games, stories and duas. Plays on any phone — no app. A$10.">
+<meta property="og:description" content="Count down to Ramadan with your kids and get them ready: learn wudu, how to pray and how to fast. Then an iftar countdown, prayer times, a 30-day journey, games, stories and duas. Plays on any phone — no app. A$10.">
 <meta property="og:image" content="https://little-lanterns-tnxx.netlify.app/assets/cover.png">
 <meta property="og:image:width" content="2560">
 <meta property="og:image:height" content="1440">
@@ -66,6 +66,40 @@ nav .btn{padding:10px 22px;font-size:15px;}
 .hero .burst{position:absolute;top:-14px;right:4px;background:var(--coral);color:#fff;font-family:'Baloo 2',sans-serif;font-weight:800;
   width:92px;height:92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);box-shadow:0 10px 20px rgba(0,0,0,.3);font-size:12px;text-align:center;line-height:1.15;z-index:3;}
 .burst b{font-size:24px;}
+
+/* live Ramadan countdown (hero) */
+.ramcd{margin:22px 0 4px;background:rgba(255,255,255,.06);border:1px solid rgba(242,193,78,.35);border-radius:20px;
+  padding:16px 18px 14px;max-width:520px;box-shadow:0 0 0 1px rgba(242,193,78,.06),0 14px 40px rgba(0,0,0,.25);position:relative;overflow:hidden;}
+.ramcd::before{content:"";position:absolute;inset:-40% -20% auto auto;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(242,193,78,.22),transparent 65%);animation:cdglow 4s ease-in-out infinite;pointer-events:none;}
+@keyframes cdglow{0%,100%{opacity:.6;transform:scale(1);}50%{opacity:1;transform:scale(1.12);}}
+.ramcd .cdhead{font-family:'Baloo 2',sans-serif;color:var(--gold);font-size:17px;letter-spacing:.02em;position:relative;}
+.ramcd .cdboxes{display:flex;gap:10px;margin:10px 0 8px;position:relative;}
+.ramcd .cdb{flex:1;background:rgba(11,15,38,.55);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 4px 6px;text-align:center;min-width:0;}
+.ramcd .cdb b{display:block;font-family:'Baloo 2',sans-serif;font-size:32px;line-height:1;color:#fff;font-variant-numeric:tabular-nums;}
+.ramcd .cdb.big b{color:var(--gold);text-shadow:0 0 18px rgba(242,193,78,.45);}
+.ramcd .cdb span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#aab0d0;margin-top:4px;}
+.ramcd .cdwhen{font-size:14px;color:#cdd3ef;position:relative;}
+.ramcd .cdwhen b{color:#fff;}
+.ramcd.isram .cdboxes{display:none;}
+
+/* get Ramadan ready section */
+.ready{background:linear-gradient(180deg,#fff,var(--cream));}
+.ready .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;}
+.rcards{display:grid;gap:14px;}
+.rcard{display:flex;gap:14px;background:#fff;border:1px solid #ecdfc4;border-radius:16px;padding:18px 20px;align-items:flex-start;
+  box-shadow:0 8px 22px rgba(24,32,67,.06);}
+.rcard .ic{font-size:30px;line-height:1;flex:none;width:44px;height:44px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;}
+.rcard h3{color:var(--navy);font-size:19px;margin-bottom:3px;}
+.rcard p{font-size:15px;color:#5c6076;}
+.rlist{margin-top:18px;background:var(--navy);border-radius:18px;padding:18px 20px;color:#dde1f2;}
+.rlist h3{font-family:'Baloo 2',sans-serif;color:var(--gold);font-size:19px;margin-bottom:8px;}
+.rlist ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:14.5px;}
+.rlist li{display:flex;gap:8px;align-items:flex-start;}
+.rlist li::before{content:"✓";color:var(--teal);font-weight:800;}
+.rlist p{font-size:13.5px;color:#aab0d0;margin-top:10px;}
+.ready .phone{display:flex;justify-content:center;}
+.ready .phone img{width:290px;border-radius:30px;box-shadow:0 26px 56px rgba(24,32,67,.35);border:7px solid #0b0f26;}
 
 /* sections */
 section{padding:56px 0;}
@@ -161,6 +195,11 @@ footer a{color:#aab0d0;}
   .gallery{grid-template-columns:repeat(2,1fr);}
   .inside ul{grid-template-columns:1fr;}
   .navlinks a.play{display:none;}
+  .ramcd{margin-left:auto;margin-right:auto;text-align:center;}
+  .ramcd .cdb b{font-size:27px;}
+  .ready .grid{grid-template-columns:1fr;}
+  .rcard{text-align:left;}
+  .rlist ol{grid-template-columns:1fr;}
 }
 /* local fonts — brand display is Patrick Hand (hand-lettered); kept under the 'Baloo 2' name so every heading rule picks it up. Body stays Nunito for readability. */
 @font-face{font-family:'Baloo 2';src:url('fonts/PatrickHand.ttf');}
@@ -182,7 +221,17 @@ footer a{color:#aab0d0;}
     <div>
       <div class="eyebrow">For Ramadan 2027 · Ages 4–11</div>
       <h1>Give them a Ramadan they'll <span class="hl">actually look forward to.</span></h1>
-      <p class="lead">Little Lanterns turns the whole month into a daily adventure your kids want to open every single day — a glowing countdown to iftar, prayer times for your city, a 30-day good-deeds journey, fun games, gentle stories and duas. It plays right in the browser. No app store, no sign-up.</p>
+      <p class="lead">From the day you get it, Little Lanterns counts down to Ramadan with your kids — and gets them ready for it: how to make wudu, how to pray step by step, and how to fast. Then, all month long: a glowing countdown to iftar, prayer times for your city, a 30-day good-deeds journey, games, stories and duas. It plays right in the browser. No app store, no sign-up.</p>
+      <div class="ramcd" id="ramCd" hidden>
+        <div class="cdhead" id="cdHead">🌙 Ramadan 2027 begins in</div>
+        <div class="cdboxes">
+          <div class="cdb big"><b id="cdD">–</b><span id="cdDU">days</span></div>
+          <div class="cdb"><b id="cdH">–</b><span>hrs</span></div>
+          <div class="cdb"><b id="cdM">–</b><span>min</span></div>
+          <div class="cdb"><b id="cdS">–</b><span>sec</span></div>
+        </div>
+        <div class="cdwhen" id="cdWhen"></div>
+      </div>
       <div class="ctas">
         <a href="https://littlelanternsau.gumroad.com/l/vytocl" class="btn" data-buy>Get the game — A$10</a>
         <a href="#how" class="btn ghost">See how it works</a>
@@ -195,7 +244,7 @@ footer a{color:#aab0d0;}
     </div>
     <div class="shotwrap">
       <div class="burst">only<br><b>A$10</b></div>
-      <img src="assets/shot-today.png" alt="Little Lanterns — the live iftar countdown and today's prayer times">
+      <img src="assets/shot-today.png" alt="Little Lanterns — the live countdown to Ramadan and the Get Ramadan Ready checklist">
     </div>
   </div>
 </header>
@@ -204,6 +253,35 @@ footer a{color:#aab0d0;}
   <div class="wrap">
     <h2>Other kids get advent calendars and countdowns — a whole season that feels like it's theirs.</h2>
     <p>We wanted our kids to feel that way about Ramadan: the best, most exciting month of the year — not just "the month we don't eat." So we built something they can open, play and tick off every single day, all the way to Eid.</p>
+  </div>
+</section>
+
+<section class="ready" id="ready">
+  <div class="wrap">
+    <div class="sec-title"><div class="kick">Before Ramadan even starts</div><h2>It teaches them how to pray and how to fast</h2><p>The countdown to Ramadan starts ticking the day you open it — and the wait turns into a plan. Short, gentle lessons written for kids, with the Arabic, an easy transliteration and the meaning.</p></div>
+    <div class="grid">
+      <div>
+        <div class="rcards">
+          <div class="rcard"><div class="ic">💧</div><div><h3>How to make wudu</h3><p>Every step in the right order — hands, mouth, nose, face, arms, head, ears, feet — then the dua after wudu.</p></div></div>
+          <div class="rcard"><div class="ic">🕌</div><div><h3>How to pray, step by step</h3><p>The five prayers and their rak'ahs, facing the Qiblah, Allahu Akbar, <b>Al-Fatihah</b> and <b>Al-Ikhlas</b> in Arabic, ruku, sujud, the tashahhud and the salam.</p></div></div>
+          <div class="rcard"><div class="ic">🌙</div><div><h3>How to fast</h3><p>Suhoor, the intention, what breaks a fast (and what doesn't), the iftar dua, who doesn't have to fast — and a practice fast sized for little ones.</p></div></div>
+        </div>
+        <div class="rlist">
+          <h3>🏮 The Get Ramadan Ready checklist</h3>
+          <ol>
+            <li>Learn how to make wudu</li>
+            <li>Learn how to pray</li>
+            <li>Learn how to fast</li>
+            <li>Pray a prayer &amp; tick it off</li>
+            <li>Learn a dua by heart</li>
+            <li>Try a practice fast</li>
+            <li>Pray together with the family</li>
+          </ol>
+          <p>Tick off all seven and they earn the <b style="color:#fff">Ramadan Ready</b> badge — with a big celebration. 🌟</p>
+        </div>
+      </div>
+      <div class="phone"><img src="assets/shot-lesson.png" alt="The How to pray lesson — Al-Fatihah in Arabic"></div>
+    </div>
   </div>
 </section>
 
@@ -222,6 +300,9 @@ footer a{color:#aab0d0;}
   <div class="wrap">
     <div class="sec-title"><div class="kick">What's inside</div><h2>A whole month of Ramadan, in one little game</h2></div>
     <div class="features">
+      <div class="feat"><div class="ic">🌙</div><h3>Countdown to Ramadan</h3><p>Ticks down to the first day of Ramadan — days, hours, minutes and seconds — from the moment you open it. Then it switches to Day 1, Day 2… all the way to Eid.</p></div>
+      <div class="feat"><div class="ic">✅</div><h3>Get Ramadan Ready</h3><p>A seven-step checklist that turns the wait into a plan: learn wudu, learn to pray, learn to fast, try it out — and earn the Ramadan Ready badge.</p></div>
+      <div class="feat"><div class="ic">🕌</div><h3>Learn to pray &amp; fast</h3><p>Step-by-step lessons for kids: wudu, salah with Al-Fatihah and Al-Ikhlas, and how fasting works — Arabic, transliteration and meaning.</p></div>
       <div class="feat"><div class="ic">⏳</div><h3>Fast-breaking countdown</h3><p>A glowing timer counts down to iftar, with a little celebration and the iftar dua the moment it's time to eat. Little ones can set a shorter "practice" fast.</p></div>
       <div class="feat"><div class="ic">🕌</div><h3>Prayer times for your city</h3><p>Today's five prayers, the next one highlighted with a countdown and a gentle "it's time to pray" nudge, and a tap to tick each one off.</p></div>
       <div class="feat"><div class="ic">🏮</div><h3>30-day Ramadan journey</h3><p>One good deed a day lights a lantern — all the way from the first night to Eid.</p></div>
@@ -263,6 +344,12 @@ footer a{color:#aab0d0;}
   <div class="wrap">
     <div class="sec-title"><div class="kick">Everything you get</div><h2>In one unlock</h2></div>
     <ul>
+      <li><span class="chk">✓</span><span><b>Live countdown to Ramadan 2027</b>, then Day 1 → 30</span></li>
+      <li><span class="chk">✓</span><span><b>Get Ramadan Ready</b> checklist + badge</span></li>
+      <li><span class="chk">✓</span><span>Learn <b>how to make wudu</b>, step by step</span></li>
+      <li><span class="chk">✓</span><span>Learn <b>how to pray</b> — Al-Fatihah &amp; Al-Ikhlas in Arabic</span></li>
+      <li><span class="chk">✓</span><span>Learn <b>how to fast</b> — suhoor, intention, iftar dua</span></li>
+      <li><span class="chk">✓</span><span>A day in Ramadan, from suhoor to taraweeh</span></li>
       <li><span class="chk">✓</span><span><b>Fast-breaking iftar countdown</b> + practice-fast mode</span></li>
       <li><span class="chk">✓</span><span><b>Prayer times</b> for your city, with nudges</span></li>
       <li><span class="chk">✓</span><span><b>30-day good-deeds journey</b> to Eid</span></li>
@@ -307,6 +394,8 @@ footer a{color:#aab0d0;}
 <section class="faq">
   <div class="wrap">
     <div class="sec-title"><h2>A few common questions</h2></div>
+    <details><summary>When should we start?</summary><p>Now! The game counts down to Ramadan from the day you first open it, and the Get Ramadan Ready checklist gives your kids something to learn and practise while they wait. Ramadan 2027 is expected to begin on <b>Monday 8 February 2027</b>. The exact day depends on the moon sighting, so it may be a day either side. Once Ramadan starts, the game switches to Day 1, Day 2 and so on, all the way to Eid.</p></details>
+    <details><summary>Does it really teach my child how to pray?</summary><p>Yes, gently and at their pace. There are step-by-step lessons on wudu, salah (with Al-Fatihah and Al-Ikhlas in Arabic, a simple transliteration and the meaning) and fasting, written for children. Families and schools of thought differ in small details, so the lessons end with "follow how your family prays". It's a lovely one to do together.</p></details>
     <details><summary>How do I get it?</summary><p>It's an instant digital unlock. The moment you pay, Gumroad gives you an unlock key. Open the game, pop the key in once, and it's unlocked on that device — no app store, no sign-up.</p></details>
     <details><summary>What do my kids play it on?</summary><p>Any phone, tablet or computer with a web browser. It plays right in the browser and remembers their stars and progress on that device.</p></details>
     <details><summary>What ages does it suit?</summary><p>Roughly 4 to 11. There are three age modes (4–6, 7–9, 10–11) so it grows with them — the little ones love the countdown and games, the older ones get more from the stories and journey.</p></details>
@@ -337,6 +426,48 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!GUMROAD_URL) return;
   document.querySelectorAll('[data-buy]').forEach(function (a) { a.href = GUMROAD_URL; });
 });
+
+/* Live countdown to Ramadan — the same date list the game uses, so the two
+   always agree. Dates are astronomical estimates; the real start can move a
+   day either side with the moon sighting. Counts to local midnight. */
+(function () {
+  var DATES = ['2027-02-08','2028-01-28','2029-01-17','2030-01-06','2030-12-26','2031-12-15'];
+  var DAY = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var box = document.getElementById('ramCd'); if (!box) return;
+  function next() {
+    var now = Date.now();
+    for (var i = 0; i < DATES.length; i++) {
+      var p = DATES[i].split('-'), s = new Date(+p[0], +p[1] - 1, +p[2]);
+      if (now < s.getTime() + 30 * 86400000) return s;
+    }
+    return null;
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function $(id) { return document.getElementById(id); }
+  function tick() {
+    var s = next(); if (!s) { box.hidden = true; return; }
+    box.hidden = false;
+    var diff = s.getTime() - Date.now(), y = s.getFullYear();
+    var when = DAY[s.getDay()] + ' ' + s.getDate() + ' ' + MON[s.getMonth()] + ' ' + y;
+    if (diff > 0) {
+      var t = Math.floor(diff / 1000), d = Math.floor(t / 86400);
+      $('cdHead').textContent = '🌙 Ramadan ' + y + ' begins in';
+      $('cdD').textContent = d; $('cdDU').textContent = d === 1 ? 'day' : 'days';
+      $('cdH').textContent = pad(Math.floor(t % 86400 / 3600));
+      $('cdM').textContent = pad(Math.floor(t % 3600 / 60));
+      $('cdS').textContent = pad(t % 60);
+      $('cdWhen').innerHTML = 'Expected <b>' + when + '</b> · the game counts down with them from the day you get it';
+      box.classList.remove('isram');
+    } else {
+      var n = Math.floor(-diff / 86400000) + 1;
+      $('cdHead').textContent = '🌙 Ramadan Mubarak! Today is Day ' + n + ' of 30';
+      $('cdWhen').innerHTML = 'It’s not too late — jump in today and light the rest of the lanterns to Eid.';
+      box.classList.add('isram');
+    }
+  }
+  tick(); setInterval(tick, 1000);
+})();
 </script>
 
 </body>
