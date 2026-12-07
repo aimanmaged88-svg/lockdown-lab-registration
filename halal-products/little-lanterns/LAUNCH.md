@@ -36,11 +36,9 @@ celebration animations on every right answer.
    unlocked the game yet. Buy it with the free test code (see below),
    then: key on the receipt → tap **Play** → enter the key → game unlocks.
    Afterwards Claude can free that key so it doesn't count against you.
-2. **Delete the first two cover images on Gumroad.** The product now has 3 images:
-   #1 = the OLD printable-pack cover (still the main image!), #2 = the earlier game cover,
-   #3 = the new "Get them Ramadan ready" cover (`site/assets/cover2.png`, added 7 Dec).
-   Gumroad's API can't delete or reorder covers, so in the editor delete #1 and #2;
-   the new one then becomes the main image automatically.
+2. ~~Delete the first two cover images on Gumroad~~ ✅ Done 7 Dec 2026: the old printable-pack
+   and earlier game covers are gone; "Get them Ramadan ready" (`site/assets/cover2.png`)
+   is now the only cover (confirmed via the Gumroad API).
 3. ~~Approve the refreshed listing copy~~ ✅ Done 7 Dec 2026: the Gumroad description,
    summary and "Inside" row now lead with the Ramadan countdown + learn to pray & fast.
 
@@ -71,4 +69,4 @@ backup master key for demos/gifting; only its hash is in the page.) Switched pho
 ## If you want to change the price, copy, or cover later
 - Price / description / tags / cover: Gumroad product editor (`vytocl`).
 - Game or landing page: edit in `halal-products/little-lanterns/site/`, then redeploy
-  (Claude can do this). The cover is regenerated from `site/assets/cover.src.html`.
+  (Claude can do this). The cover is regenerated from `site/assets/cover2.src.html` (render → `cover2.png`).
