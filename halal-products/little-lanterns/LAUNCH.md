@@ -22,8 +22,9 @@ sign-up. Target: Ramadan 2027 (begins ~Feb 2027).
 
 **What's in the game:** a live countdown to Ramadan (switches to Day 1–30 once it starts),
 a 7-step **Get Ramadan Ready** checklist + badge, step-by-step lessons on **wudu, how to
-pray (Al-Fatihah & Al-Ikhlas in Arabic) and how to fast**, an iftar countdown (+ practice
-fast), prayer times for your city, a 30-day lantern journey, 5 games, 6 Ramadan stories,
+pray (Al-Fatihah & Al-Ikhlas line by line in Arabic + English) and how to fast**, an iftar countdown (+ practice
+fast), prayer times for your city, a 30-day lantern journey, 6 games (incl. Build Your Suhoor
+& Iftar with real dishes from 24 countries — sources in `WORLD-FOODS.md`), 6 Ramadan stories,
 Dua of the Day with sound, 13 badges + a named certificate, 3 age modes, and big
 celebration animations on every right answer.
 
