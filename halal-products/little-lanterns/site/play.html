@@ -820,7 +820,9 @@ function todayKey(){var d=new Date();return ''+d.getFullYear()+pad(d.getMonth()+
 
 /* ========================================================= LICENSE GATE */
 (function(){
-  var MASTER='LANTERN2027'; // backup/demo master key
+  // Backup/demo master key: only its salted SHA-256 lives here, never the key
+  // itself (this page and the repo are public). Rotate by swapping the hash.
+  var MASTER_SHA='e2c78284960b76e8c45e5c07d59e2987263fd61a76a0c31f5976be7165b4728e';
   var LICENSE_URL='https://ymuwuhvqqftgpxwhzoub.supabase.co/functions/v1/ll-license';
   var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InltdXd1aHZxcWZ0Z3B4d2h6b3ViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NjUyMzgsImV4cCI6MjA5OTI0MTIzOH0.sOkWQpulWj_ZSqMNSV7YP55T70UFSm2mP5e5xapQyQo';
   var norm=function(s){return (s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');};
@@ -830,11 +832,20 @@ function todayKey(){var d=new Date();return ''+d.getFullYear()+pad(d.getMonth()+
   function unlock(key){LSet('ll_play_unlocked','1');if(key)LSet('ll_play_key',key);open();}
   function already(){return LS('ll_play_unlocked','')==='1';}
 
+  function sha256hex(s){
+    try{
+      if(!(window.crypto&&crypto.subtle&&window.TextEncoder))return Promise.resolve('');
+      return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){
+        return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+      },function(){return '';});
+    }catch(e){return Promise.resolve('');}
+  }
   function claim(rawKey,cb){
     var key=norm(rawKey);
     if(!key){cb({ok:false,msg:'Pop in your unlock key 🌙'});return;}
-    if(key===norm(MASTER)){cb({ok:true});return;} // master/demo
     btn.disabled=true;btn.textContent='Checking…';
+    sha256hex('ll:'+key).then(function(h){
+    if(h&&h===MASTER_SHA){btn.disabled=false;btn.textContent='Unlock the game 🌙';cb({ok:true});return;} // master/demo
     fetch(LICENSE_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':ANON,'Authorization':'Bearer '+ANON},
       body:JSON.stringify({action:'claim',key:rawKey.trim(),device:device()})})
       .then(function(r){return r.json();})
@@ -849,6 +860,7 @@ function todayKey(){var d=new Date();return ''+d.getFullYear()+pad(d.getMonth()+
         }
       })
       .catch(function(){btn.disabled=false;btn.textContent='Unlock the game 🌙';cb({ok:false,msg:"Couldn't reach the server — check your internet and try again 🌙"});});
+    });
   }
   function tryInput(){var v=$('gateCode').value;errEl.textContent='';claim(v,function(res){if(res.ok)unlock(res.key);else errEl.textContent=res.msg;});}
 
@@ -1672,7 +1684,7 @@ window.__llStart=function(){
   setInterval(function(){tickPrayers();},5000);
   tickPrayers();
 };
-// if the gate unlocked before __llStart was defined (sync master/?key or already-unlocked), run it now
+// if the gate unlocked before __llStart was defined (already-unlocked device), run it now
 if(window.__llPending){window.__llPending=false;window.__llStart();}
 </script>
 </body>

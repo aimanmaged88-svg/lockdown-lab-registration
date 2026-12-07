@@ -9,45 +9,37 @@ sign-up. Target: Ramadan 2027 (begins ~Feb 2027).
 
 ---
 
-## ✅ Done & live
+## ✅ Done & live (checked 7 Dec 2026)
 
 | Thing | Status | Where |
 |---|---|---|
-| **The game** | Live, QA-passed (34 checks, no errors) | https://little-lanterns-tnxx.netlify.app/play.html |
-| **Landing / sales page** | Rewritten to sell the game, direct checkout links | https://little-lanterns-tnxx.netlify.app |
-| **Sales cover (2560×1440)** | Built + uploaded to Gumroad | `site/assets/cover.png` |
-| **Gumroad listing** | Published, A$10 AUD, great description, tags, receipt | https://littlelanternsau.gumroad.com/l/vytocl |
-| **Store payments** | Ready — email confirmed, payout method connected | — |
-| **Unlock backend** | `ll-license` edge function ACTIVE (v2) on `lockdown-lab` Supabase | — |
+| **The game** | Live; full QA green (35 checks + countdown, checklist & celebration tests, no errors) | https://little-lanterns-tnxx.netlify.app/play.html |
+| **Landing / sales page** | Live countdown to Ramadan, "teaches them to pray & fast" section, direct checkout | https://little-lanterns-tnxx.netlify.app |
+| **Gumroad listing** | Published, A$10 AUD, old PDFs removed, receipt points to the game | https://littlelanternsau.gumroad.com/l/vytocl |
+| **Store payments** | Ready: email confirmed, payout method connected, nothing missing | — |
+| **Unlock backend** | `ll-license` edge function ACTIVE (v2) | — |
+| **Backup master key** | Rotated 7 Dec 2026. Only a hash is in the page; the key itself is NOT in this repo (ask Claude / your chat history) | — |
 
-**What's in the game:** iftar fast-breaking countdown (+ practice-fast mode), prayer
-times for your city with nudges, a 30-day lantern journey, 5 games, 6 Ramadan stories
-(why we fast, the origins, the Night of Power, the ten companions, the caliphs, the Five
-Pillars), Dua of the Day with sound, badges + a named finisher certificate, 3 age modes.
+**What's in the game:** a live countdown to Ramadan (switches to Day 1–30 once it starts),
+a 7-step **Get Ramadan Ready** checklist + badge, step-by-step lessons on **wudu, how to
+pray (Al-Fatihah & Al-Ikhlas in Arabic) and how to fast**, an iftar countdown (+ practice
+fast), prayer times for your city, a 30-day lantern journey, 5 games, 6 Ramadan stories,
+Dua of the Day with sound, 13 badges + a named certificate, 3 age modes, and big
+celebration animations on every right answer.
 
 ---
 
-## 🔴 Before you launch — only you can do these (I can't via API)
+## 🔴 Before you launch — only you can do these
 
-1. **Remove the 2 old PDF files from the Gumroad product.** ⚠️ _Most important._
-   The product still has the old "Ramadan Activity Pack" PDF attached (twice). Buyers of
-   the **game** should NOT get a PDF — they get an unlock key + the Play button.
-   → Gumroad → edit product `vytocl` → **Content** → delete both PDF files.
-
-2. **Make the new cover the main image.** I uploaded the new cover (the one with the
-   phone + countdown); it's currently the 2nd image.
-   → In the product editor, **drag the new cover to first**, and you can delete the old one.
-
-3. **Confirm license keys are ON + do a test purchase.**
-   The unlock works by Gumroad giving each buyer a license key. Confirm
-   "Generate a unique license key per sale" is ON (product settings), then run one test
-   purchase to check the whole flow: key shows on the receipt → tap **Play** → enter the
-   key → game unlocks.
-   → _Want a free test? Reply "make a test code" and I'll generate a 100%-off single-use
-   discount code so you can test buy→key→unlock without spending a cent._
-
-4. **Confirm the "Play Little Lanterns" button** appears on the download page (the receipt
-   references it). If it's missing, tell me and I'll add the link.
+1. **Do one real test purchase.** ⚠️ _The only thing never proven end-to-end._ Gumroad
+   shows 0 sales and the unlock database has 0 claims, so a real buyer's key has never
+   unlocked the game yet. Buy it (or ask Claude for a 100%-off single-use test code),
+   then: key on the receipt → tap **Play** → enter the key → game unlocks.
+   Afterwards Claude can free that key so it doesn't count against you.
+2. **Check the main cover image.** Open the product page: the first image should be the
+   new one (phone + countdown). If not, drag it to first in the editor.
+3. **Approve the refreshed listing copy** (Claude drafted it to mention the Ramadan
+   countdown + learn to pray & fast; it goes live once you say yes).
 
 ---
 
@@ -66,8 +58,8 @@ Pillars), Dua of the Day with sound, badges + a named finisher certificate, 3 ag
 
 Buy on Gumroad → Gumroad issues a unique **license key** → buyer opens `play.html`, enters
 the key once → the game calls the `ll-license` function, which verifies the key with
-Gumroad and binds it to that device → unlocked, progress saved locally. (There's a backup
-master/demo key baked in for testing: `LANTERN2027`.) Switched phones? A buyer DMs
+Gumroad and binds it to that device → unlocked, progress saved locally. (There's also a private
+backup master key for demos/gifting; only its hash is in the page.) Switched phones? A buyer DMs
 @littlelanternsau and you free the device.
 
 ## If you want to change the price, copy, or cover later
