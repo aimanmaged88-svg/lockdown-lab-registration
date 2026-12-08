@@ -304,6 +304,34 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
 .badge .be{font-size:34px;filter:grayscale(1);}
 .badge.got .be{filter:none;}
 .badge .bn{font-family:'Hand';font-size:12px;color:#cdd3ef;margin-top:2px;line-height:1.1;}
+.badge{cursor:pointer;position:relative;border-radius:14px;padding:6px 2px;-webkit-tap-highlight-color:transparent;}
+.badge:active{transform:scale(.93);}
+.badge.trk{opacity:.9;background:rgba(242,193,78,.1);box-shadow:0 0 0 2px rgba(242,193,78,.55) inset;}
+.badge.trk .be{filter:grayscale(.35);}
+.badge .bm{height:4px;border-radius:3px;background:rgba(255,255,255,.14);margin:5px 10px 0;overflow:hidden;}
+.badge .bm i{display:block;height:100%;background:var(--gold);border-radius:3px;}
+.badge .bpin{position:absolute;top:-6px;right:0;font-size:15px;}
+.rwhint{text-align:center;font-family:'Hand';font-size:15px;color:#8a93c0;margin-top:8px;}
+/* badge "how to earn it" sheet */
+.bsico{font-size:66px;line-height:1.1;filter:grayscale(1);opacity:.5;}
+.bsico.got{filter:none;opacity:1;animation:bsglow 2.4s ease-in-out infinite;}
+@keyframes bsglow{0%,100%{transform:scale(1);text-shadow:0 0 0 transparent;}50%{transform:scale(1.07);text-shadow:0 0 22px rgba(242,193,78,.75);}}
+.bsstat{display:inline-block;font-family:'Hand';font-size:16px;padding:4px 14px;border-radius:20px;background:rgba(255,255,255,.08);color:#cdd3ef;margin-top:8px;}
+.bsstat.got{background:rgba(47,163,155,.28);color:#9ff0e6;}
+.bshow{text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:13px 14px;margin-top:14px;color:#e6e9fb;font-size:14.5px;line-height:1.5;}
+.bshow .bht{font-family:'Hand';color:var(--gold);font-size:18px;display:block;margin-bottom:4px;}
+.bsbar{height:12px;border-radius:7px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:12px;}
+.bsbar i{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,var(--gold),#2fa39b);transition:width .6s ease;}
+.bsprog{font-family:'Hand';font-size:16px;color:#cdd3ef;margin-top:6px;text-align:center;}
+#bsTrack.on{background:rgba(242,193,78,.2);color:var(--gold);}
+/* tracked badge card on Today */
+.trkcard{position:relative;cursor:pointer;border:1px solid rgba(242,193,78,.45);}
+.trkcard .trkt .a b{color:var(--gold);}
+.trkcard .bsbar{height:8px;margin-top:7px;}
+.trkx{position:absolute;top:6px;right:8px;background:none;border:none;color:#8a93c0;font-size:15px;cursor:pointer;padding:6px;}
+/* "here it is" glow when a Go button jumps to a card */
+.llhl{animation:llhl 1.9s ease-out;}
+@keyframes llhl{0%{box-shadow:0 0 0 0 rgba(242,193,78,.95);}35%{box-shadow:0 0 0 9px rgba(242,193,78,.45);}100%{box-shadow:0 0 0 0 rgba(242,193,78,0);}}
 .cert{margin-top:18px;background:linear-gradient(160deg,#fff,#fbf3e2);color:var(--ink);border-radius:18px;padding:22px 18px;text-align:center;border:3px solid var(--gold);}
 .cert .cl{font-size:34px;}
 .cert h3{font-family:'Hand';font-size:26px;color:var(--gold-d);margin-top:4px;}
@@ -420,6 +448,24 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
     <input id="nameIn" placeholder="your first name" maxlength="18" autocomplete="off">
     <button class="btn" id="nameSave">That's me! ✨</button>
     <button class="btn ghost" id="nameSkip">Skip for now</button>
+  </div>
+</div>
+
+<!-- ===================== BADGE POP (how to earn it) ===================== -->
+<div class="pop" id="badgePop">
+  <div class="sheet">
+    <div class="bsico" id="bsIco">⭐</div>
+    <h3 id="bsName">Badge</h3>
+    <div class="bsstat" id="bsStat">Not yet</div>
+    <div class="bshow"><span class="bht" id="bsHowT">How to earn it</span><span id="bsHow"></span>
+      <div id="bsProgW"><div class="bsbar"><i id="bsBar"></i></div><div class="bsprog" id="bsProg"></div></div>
+    </div>
+    <button class="btn" id="bsGo">Let's go ➜</button>
+    <div class="learnrow" style="margin-top:4px">
+      <button class="btn ghost sm" id="bsHear">🔊 Hear it</button>
+      <button class="btn ghost sm" id="bsTrack">📌 Track it</button>
+    </div>
+    <button class="btn ghost" id="bsClose">Close</button>
   </div>
 </div>
 
@@ -575,6 +621,17 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
         <path d="M235 73 a7 7 0 1 0 4 12 a9 9 0 1 1 -4 -12 Z" fill="#f2c14e" opacity=".9"/>
       </svg>
       <div class="eyebrow" id="heroEyebrow">Ramadan is coming</div>
+    </div>
+
+    <!-- the badge they chose to track -->
+    <div class="card trkcard" id="trkCard" style="display:none">
+      <div class="qd">
+        <div class="qi" id="trkIco">⭐</div>
+        <div class="qt trkt"><div class="a">📌 Going for <b id="trkName"></b></div><div class="b" id="trkHow"></div>
+          <div class="bsbar" id="trkBarW"><i id="trkBar"></i></div></div>
+        <div class="go">Go →</div>
+      </div>
+      <button class="trkx" id="trkX" title="Stop tracking">✕</button>
     </div>
 
     <!-- Ramadan countdown -->
@@ -770,6 +827,7 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
     <div class="card">
       <div class="eyebrow">Your rewards ⭐</div>
       <div class="prog" style="text-align:center" id="rwLine">You've collected <b>0</b> stars</div>
+      <div class="rwhint">Tap any badge to see how to earn it 👆</div>
       <div class="badges" id="badges"></div>
       <div id="certWrap"></div>
     </div>
@@ -1286,7 +1344,7 @@ $('iftarHear').onclick=function(){speak("Allahumma laka sumtu wa 'ala rizqika af
 $('iftarClose').onclick=function(){$('iftarPop').classList.remove('on');};
 // safety net: tapping the dark backdrop (outside the sheet) closes a dismissable popup,
 // so a young player is never stuck behind a modal if they miss the button.
-['iftarPop','missionPop','locSheet','fastSheet'].forEach(function(id){
+['iftarPop','missionPop','locSheet','fastSheet','badgePop'].forEach(function(id){
   var el=$(id); if(el) el.addEventListener('click',function(e){ if(e.target===el) el.classList.remove('on'); });
 });
 
@@ -1382,8 +1440,8 @@ function readyTap(r,el){
     if(r[4]&&r[4]()){toast('Already done — mashallah! ✓');return;}
     var i=RDM.indexOf(r[0]);
     if(i>-1){RDM.splice(i,1);}
-    else{RDM.push(r[0]);addStar(1);celebrate(el,{word:'Mashallah! 🌟'});}
-    jset('ll_play_ready',RDM);paintReady();return;
+    else{RDM.push(r[0]);addStar(1);celebrate(el,{word:'Mashallah! 🌟'});if(r[0]==='practice')setFlag('fastDone');}
+    jset('ll_play_ready',RDM);paintReady();checkBadges();return;
   }
   if(readyDone(r)){toast('Already done — mashallah! ✓');return;}
   if(r[3]==='lesson'){go('vLearn');setTimeout(function(){openLesson(r[0]);},180);return;}
@@ -1392,7 +1450,7 @@ function readyTap(r,el){
 }
 
 function paintToday(){
-  paintReady();
+  paintReady();paintTracker();
   paintPrayers();
   // today's deed quick card
   var next=DAYS.length; // count lit; next day to do = next+1
@@ -1643,6 +1701,7 @@ function answerQ(el,chosen,correct){
 }
 function endQuiz(){
   var perfect=qRight===qList.length&&qList.length>0;
+  var qb=jget('ll_play_qbest',null);if(qList.length&&(!qb||qRight/qList.length>qb[0]/qb[1]))jset('ll_play_qbest',[qRight,qList.length]);
   if(perfect){FLAGS.quizAce=true;jset('ll_play_flags',FLAGS);celebrateBig('Perfect! 🌟');}
   else if(qRight>0){confetti();}
   checkBadges();
@@ -1829,17 +1888,115 @@ var BADGES=[
  ['names','🤍','Name Knower',function(){return !!FLAGS.namesWin;}],
  ['keeper','👑','Lantern Keeper',function(){return DAYS.length>=30;}]
 ];
-function checkBadges(){
+// how to earn each badge: h = how (text), p = progress [have, need], go = button label, act = take them there
+function lessonsDone(){var n=0;LESSONS.forEach(function(L){if(LEARNED.indexOf(L.id)>-1)n++;});return n;}
+function closeBadge(){$('badgePop').classList.remove('on');}
+function flashCard(id,msg){
+  go('vToday');
+  setTimeout(function(){var el=$(id);if(!el)return;el.scrollIntoView({behavior:rmotion()?'auto':'smooth',block:'center'});
+    document.querySelectorAll('.llhl').forEach(function(x){x.classList.remove('llhl');});void el.offsetWidth;el.classList.add('llhl');
+    setTimeout(function(){el.classList.remove('llhl');},2000);if(msg)toast(msg);},140);
+}
+function goGame(g){go('vGames');showGame(g);}
+function goLantern(){var d=1;while(d<30&&hasDay(d))d++;go('vJourney');setTimeout(function(){openMission(d);},260);}
+function goDua(){for(var i=0;i<DUAS.length;i++){if(DUASL.indexOf(i)<0){duaIx=i;break;}}paintDua();flashCard('duaCard','Say it until you know it, then tap “I learned it ✓”');}
+function goLesson(){var L=LESSONS.filter(function(x){return LEARNED.indexOf(x.id)<0;})[0]||LESSONS[0];go('vLearn');setTimeout(function(){openLesson(L.id);},180);}
+var LANT_GO='Light a lantern 🏮';
+var BHOW={
+ ready:{h:'Finish all 7 steps on your “Get Ramadan ready” list on the Today page — learn wudu, prayer and fasting, then practise them!',
+   p:function(){return [readyCount(),READY.length];},u:'steps done',go:'Show me my list 🏮',act:function(){flashCard('readyCard','Tap a step to start it ✨');}},
+ first:{h:'Light your very first lantern! Open your Journey, tap Day 1 and do its good deed.',
+   p:function(){return [Math.min(DAYS.length,1),1];},u:'lantern lit',go:LANT_GO,act:goLantern},
+ week:{h:'Light 7 lanterns on your Journey — one good deed for each day.',
+   p:function(){return [Math.min(DAYS.length,7),7];},u:'lanterns lit',go:LANT_GO,act:goLantern},
+ stars:{h:'Collect 10 stars ⭐ You get a star every time you light a lantern, do a spun good deed, learn a dua, finish a lesson or tick a Ramadan-ready step.',
+   p:function(){return [Math.min(STARS,10),10];},u:'stars',go:'Spin a good deed 🎡',act:function(){goGame('spin');}},
+ half:{h:'Light 15 lanterns — that’s halfway through Ramadan!',
+   p:function(){return [Math.min(DAYS.length,15),15];},u:'lanterns lit',go:LANT_GO,act:goLantern},
+ faster:{h:'Do a fast, or a little fast if you’re still small. Keep Little Lanterns open when the countdown reaches iftar — or tick “Try a practice fast” on your Get Ramadan ready list.',
+   go:'Go to my fast ⏳',act:function(){flashCard('fastCard','When the ring reaches iftar, the star is yours! 🌙');}},
+ prayer:{h:'Pray one of the five prayers, then tap it on Today’s prayers to tick it off ✓',
+   go:'Show my prayers 🕌',act:function(){flashCard('prayCard','After you pray, tap that prayer to tick it ✓');}},
+ duas:{h:function(){return 'Learn all '+DUAS.length+' duas by heart. Read the dua on the Today page, say it until you know it, then tap “I learned it ✓”. Tap “Another dua” for the next one.';},
+   p:function(){return [DUASL.length,DUAS.length];},u:'duas learned',go:'Learn a dua 🤲',act:goDua},
+ scholar:{h:'Read every lesson in Learn, right to the last page.',
+   p:function(){return [lessonsDone(),LESSONS.length];},u:'lessons finished',go:'Read the next lesson 📖',act:goLesson},
+ quiz:{h:'Play the Ramadan Quiz and get every single question right.',
+   p:function(){var b=jget('ll_play_qbest',null);return b?[b[0],b[1]]:null;},pt:function(v){return 'Best score so far: '+v[0]+' / '+v[1];},go:'Play the quiz ❓',act:function(){goGame('quiz');}},
+ match:{h:'Play Memory Match and find all the pairs.',go:'Play Memory Match 🧩',act:function(){goGame('match');}},
+ names:{h:'Play Allah’s Names and match every name to its meaning.',go:'Play Allah’s Names 🤍',act:function(){goGame('names');}},
+ keeper:{h:'Light all 30 lanterns on your Journey. You’ll get a certificate with your name on it too! 🏆',
+   p:function(){return [DAYS.length,30];},u:'lanterns lit',go:LANT_GO,act:goLantern}
+};
+function badgeById(id){return BADGES.filter(function(b){return b[0]===id;})[0];}
+function badgeGot(b){return b[3]()||jget('ll_play_badges',[]).indexOf(b[0])>-1;}
+function badgeHow(id){var x=BHOW[id];return x?(typeof x.h==='function'?x.h():x.h):'';}
+function badgeProg(id){var x=BHOW[id];return x&&x.p?x.p():null;}
+function badgeGo(id){var x=BHOW[id];closeBadge();if(x&&x.act)x.act();}
+var TRACK=LS('ll_play_track','');
+function setTrack(id){TRACK=id||'';LSet('ll_play_track',TRACK);paintTracker();}
+var bsCur=null;
+function openBadge(id){
+  var b=badgeById(id);if(!b)return;bsCur=id;var got=badgeGot(b),x=BHOW[id]||{};
+  var ic=$('bsIco');ic.textContent=b[1];ic.classList.toggle('got',got);
+  $('bsName').textContent=b[2];
+  var st=$('bsStat');st.classList.toggle('got',got);st.textContent=got?'Earned ✓ Mashallah!':'🔒 Not yet — you can do it!';
+  $('bsHowT').textContent=got?'How you earned it':'How to earn it';
+  $('bsHow').textContent=badgeHow(id);
+  var v=got?null:badgeProg(id),pw=$('bsProgW');
+  if(v&&v[1]>0){pw.style.display='block';$('bsBar').style.width='0';
+    $('bsProg').textContent=x.pt?x.pt(v):(v[0]+' / '+v[1]+' '+(x.u||'')+(v[1]-v[0]>0?' — '+(v[1]-v[0])+' to go!':''));
+    setTimeout(function(){$('bsBar').style.width=Math.min(100,v[0]/v[1]*100)+'%';},60);}
+  else pw.style.display='none';
+  var gb=$('bsGo');gb.style.display=(got||!x.act)?'none':'block';gb.textContent=x.go||'Let\'s go ➜';
+  var tb=$('bsTrack');tb.style.display=got?'none':'block';tb.classList.toggle('on',TRACK===id);
+  tb.textContent=TRACK===id?'📌 Tracking ✓':'📌 Track it';tb.title=TRACK===id?'Tap to stop tracking':'Show it on my Today page';
+  $('badgePop').classList.add('on');buzz(14);
+}
+$('bsGo').onclick=function(){if(bsCur)badgeGo(bsCur);buzz(14);};
+$('bsHear').onclick=function(){var b=badgeById(bsCur);if(b)speak(b[2]+'. '+badgeHow(bsCur));};
+$('bsClose').onclick=closeBadge;
+$('bsTrack').onclick=function(){
+  var b=badgeById(bsCur);if(!b)return;
+  if(TRACK===bsCur){setTrack('');toast('Stopped tracking '+b[2]);}
+  else{setTrack(bsCur);toast('📌 Tracking '+b[2]+' — it\'s on your Today page!');}
+  openBadge(bsCur);if($('vRewards').classList.contains('on'))paintRewards();
+};
+function paintTracker(){
+  var c=$('trkCard');if(!c)return;var b=TRACK?badgeById(TRACK):null;
+  if(!b||badgeGot(b)){c.style.display='none';return;}
+  c.style.display='block';
+  $('trkIco').textContent=b[1];$('trkName').textContent=b[2];
+  var v=badgeProg(TRACK),x=BHOW[TRACK]||{};
+  if(v&&v[1]>0){$('trkBarW').style.display='block';$('trkBar').style.width=Math.min(100,v[0]/v[1]*100)+'%';
+    $('trkHow').textContent=x.pt?x.pt(v):(v[0]+' / '+v[1]+' '+(x.u||''));}
+  else{$('trkBarW').style.display='none';$('trkHow').textContent='Tap → '+(x.go||'start');}
+}
+$('trkCard').onclick=function(e){if(e.target.id==='trkX')return;if(TRACK)badgeGo(TRACK);buzz(14);};
+$('trkX').onclick=function(e){e.stopPropagation();setTrack('');toast('Stopped tracking — pick another in Rewards ⭐');};
+
+function checkBadges(silent){
   var earned=jget('ll_play_badges',[]);var fresh=[];
   BADGES.forEach(function(b){if(b[3]()&&earned.indexOf(b[0])<0){earned.push(b[0]);fresh.push(b);}});
-  if(fresh.length){jset('ll_play_badges',earned);}
+  if(fresh.length){jset('ll_play_badges',earned);
+    var tr=fresh.filter(function(b){return b[0]===TRACK;})[0];
+    if(tr){setTrack('');setTimeout(function(){chimeWin();toast('🏅 You earned '+tr[2]+' — the badge you were going for! Mashallah!');},1900);}
+    else if(!silent){var nb=fresh.filter(function(b){return b[0]!=='ready';})[0];
+      if(nb)setTimeout(function(){toast('🏅 New badge: '+nb[2]+'! See it in Rewards ⭐');},1900);}
+  }
+  paintTracker();
 }
 function paintRewards(){
   checkBadges();
   $('rwLine').innerHTML="You've collected <b>"+STARS+"</b> "+(STARS===1?'star':'stars')+" &amp; lit <b>"+DAYS.length+"</b> "+(DAYS.length===1?'lantern':'lanterns');
   var box=$('badges');box.innerHTML='';var earned=jget('ll_play_badges',[]);
-  BADGES.forEach(function(b){var got=b[3]()||earned.indexOf(b[0])>-1;var e=document.createElement('div');e.className='badge'+(got?' got':'');
-    e.innerHTML='<div class="be">'+b[1]+'</div><div class="bn">'+b[2]+'</div>';box.appendChild(e);});
+  BADGES.forEach(function(b){var got=b[3]()||earned.indexOf(b[0])>-1;var e=document.createElement('div');
+    var trk=!got&&TRACK===b[0];e.className='badge'+(got?' got':'')+(trk?' trk':'');
+    var v=got?null:badgeProg(b[0]);
+    e.innerHTML=(trk?'<span class="bpin">📌</span>':'')+'<div class="be">'+b[1]+'</div><div class="bn">'+b[2]+'</div>'+
+      (v&&v[1]>1?'<div class="bm"><i style="width:'+Math.min(100,v[0]/v[1]*100)+'%"></i></div>':'');
+    e.setAttribute('role','button');e.setAttribute('aria-label',b[2]+(got?' — earned':' — tap to see how to earn it'));
+    e.onclick=function(){openBadge(b[0]);};box.appendChild(e);});
   var cw=$('certWrap');
   if(DAYS.length>=30){
     cw.innerHTML='<div class="cert"><div class="cl">🏮</div><h3>Ramadan Journey Complete!</h3>'+
@@ -1872,7 +2029,7 @@ window.__llStart=function(){
   paintAges();paintGreet();paintStars();
   paintJourney();newGame();newNames();paintDua();renderLearnList();
   paintToday();tickFast();tickRamadan();
-  checkBadges();
+  checkBadges(true);
   maybeName();
   // live tickers (countdown + prayer reminders)
   setInterval(function(){tickFast();tickRamadan();},1000);
