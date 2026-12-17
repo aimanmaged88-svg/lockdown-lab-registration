@@ -22,8 +22,8 @@ Little Lanterns 🏮 Ramadan for kids
 **Bio** (fits Instagram's 150-character limit):
 ```
 The Ramadan game for Muslim kids 🏮
-Iftar countdown · prayer times · 30-day journey · games, stories & duas
-Ages 4–11 · from A$10 👇
+Countdown to Ramadan · learn to pray & fast · daily deeds, games & duas
+Ages 4–11 · A$10 👇
 ```
 
 _Alternative, warmer bio:_
@@ -47,25 +47,29 @@ pay page. (If you ever want the one-tap version, the direct buy link is
 ## 2. Launch carousel caption (post all 6 slides)
 
 ```
-This Ramadan, give the kids something that's theirs. 🏮
+Ramadan is less than 8 weeks away. Start the countdown with your kids today. 🏮
 
-Little Lanterns is a gentle little game that makes the month feel real for children
-aged 4–11 — without screens full of noise.
+Little Lanterns is a Ramadan game for Muslim kids aged 4–11. It gets them ready
+before the month starts, then turns every day of Ramadan into something they
+look forward to.
 
-Every day they get:
-🌙 a glowing countdown to iftar (with a practice-fast mode for the little ones)
-🕌 prayer times for your city, with soft reminders
-✨ a 30-day lantern journey — one good deed, one lantern, at a time
-🎮 simple games, 6 short Ramadan stories & a Dua of the Day
-🏅 badges and a certificate with their name on it when they finish the month
+Before Ramadan:
+🌙 a live countdown to the first day of Ramadan
+🕌 learn to make wudu, pray step by step and fast, with Al-Fatihah shown line by
+line in Arabic, transliteration and English
+✅ a "Get Ramadan Ready" checklist, and a badge when they finish it
 
-No app store. No sign-up. It opens right in the browser and remembers where
-they're up to.
+All month:
+⏳ a glowing countdown to iftar (with a practice-fast mode for little ones)
+🕌 prayer times for your city
+🏮 a 30-day lantern journey, one good deed a day
+🌍 build your suhoor and iftar with real dishes from 24 countries
+🎮 games, stories, duas and badges, plus a certificate with their name on it at Eid
 
-Built with love for Ramadan 2027. One-off A$10 — yours for the whole family.
+No app store. No sign-up. It opens in any browser on a phone, tablet or computer.
 
-Tap the link in our bio to take a look 👆
-Follow @littlelanternsau — we'll share tips, duas and little moments all month.
+One-off A$10 for the whole family. Tap the link in our bio 👆
+Follow @littlelanternsau for tips, duas and little moments all month.
 
 #Ramadan #RamadanKids #MuslimKids #Ramadan2027 #IslamicKids #MuslimParenting
 #Ramadhan #MuslimFamily #IslamForKids #RamadanCountdown #HalalKids #Deen
