@@ -22,10 +22,11 @@ sign-up. Target: Ramadan 2027 (begins ~Feb 2027).
 
 **What's in the game:** a live countdown to Ramadan (switches to Day 1–30 once it starts),
 a 7-step **Get Ramadan Ready** checklist + badge, step-by-step lessons on **wudu, how to
-pray (Al-Fatihah & Al-Ikhlas line by line in Arabic + English) and how to fast**, an iftar countdown (+ practice
+pray (Al-Fatihah & Al-Ikhlas line by line in Arabic + English, and both recited by
+Sheikh Saad Al-Ghamdi — see `AUDIO-SOURCES.md`) and how to fast**, an iftar countdown (+ practice
 fast), prayer times for your city, a 30-day lantern journey, 6 games (incl. Build Your Suhoor
 & Iftar with real dishes from 24 countries — sources in `WORLD-FOODS.md`), 6 Ramadan stories,
-Dua of the Day with sound, 13 badges + a named certificate, 3 age modes, and big
+Dua of the Day, 13 badges + a named certificate, 3 age modes, and big
 celebration animations on every right answer.
 
 ---
@@ -50,9 +51,9 @@ it's in your chat with Claude, not in this public repo._
 
 ## 🟡 Nice next (not blockers)
 
-- **Voice/sound:** ElevenLabs is ready to generate kid-friendly voice lines (iftar cheer,
-  prayer nudge, badge celebration) — it's just blocked by a failed/incomplete invoice on
-  your ElevenLabs account. Clear it at elevenlabs.io → Billing, and I'll bake the audio in.
+- **Voice/sound:** decided 17 Dec 2026 — NO AI or browser text-to-speech anywhere in the game.
+  The only voice is the real Qur'an recitation (Sheikh Saad Al-Ghamdi, public-domain upload)
+  on the salah lesson. More surahs can be added the same way (`@quran:<nnn>` marker).
 - **Richer art set:** I can generate a badge-icon set / IG launch posts via Canva.
 - **Instagram launch posts** for @littlelanternsau — I can draft captions + make the
   images, but posting is always manual (never automated).

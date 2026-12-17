@@ -28,7 +28,11 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
 .age{font-family:'Hand';font-size:15px;padding:7px 12px;border-radius:40px;background:rgba(255,255,255,.07);
   color:#cdd3ef;border:2px solid transparent;cursor:pointer;transition:.15s;}
 .age.on{background:rgba(242,193,78,.18);color:var(--gold);border-color:var(--gold);}
-.card{background:rgba(255,255,255,.05);border:1px solid rgba(242,193,78,.25);border-radius:22px;padding:22px 18px;}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(242,193,78,.25);border-radius:22px;padding:22px 18px;
+  position:relative;isolation:isolate;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -14px 30px rgba(8,11,30,.16),0 12px 30px rgba(6,9,26,.28);}
+/* card texture: a soft top sheen + fine grain, drawn under the content */
+.card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 40%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .55 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:auto,180px 180px;opacity:.32;mix-blend-mode:soft-light;}
 .card+.card{margin-top:14px;}
 .view{display:none;} .view.on{display:block;animation:fade .25s ease;}
 @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
@@ -44,6 +48,11 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
 /* ---------- starry sky ---------- */
 .sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
 .star{position:absolute;background:#fff;border-radius:50%;opacity:.5;animation:twinkle linear infinite;}
+/* texture: a faint eight-point-star lattice (khatam) + soft film grain behind everything */
+.sky::before{content:"";position:absolute;inset:-40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23f2c14e' stroke-width='1'%3E%3Crect x='23' y='23' width='26' height='26'/%3E%3Crect x='23' y='23' width='26' height='26' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3Cpath d='M0 36h17.6M54.4 36H72M36 0v17.6M36 54.4V72M0 0l13 13M72 0L59 13M0 72l13-13M72 72L59 59'/%3E%3C/g%3E%3C/svg%3E");background-size:72px 72px;opacity:.055;
+  -webkit-mask-image:radial-gradient(ellipse 85% 70% at 50% 18%,#000 0%,rgba(0,0,0,.55) 55%,transparent 100%);
+          mask-image:radial-gradient(ellipse 85% 70% at 50% 18%,#000 0%,rgba(0,0,0,.55) 55%,transparent 100%);}
+.sky::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .55 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px;opacity:.06;mix-blend-mode:overlay;}
 @keyframes twinkle{0%,100%{opacity:.15;}50%{opacity:.85;}}
 
 /* ---------- today hero ---------- */
@@ -297,6 +306,40 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
 .lrowbtn{display:flex;gap:8px;}
 .lrowbtn .btn{margin-top:4px;}
 
+/* ---------- Qur'an recitation player (a real recording — no synthetic voices anywhere) ---------- */
+.qplay{display:flex;align-items:center;gap:13px;margin:4px 0 16px;padding:13px 14px;border-radius:20px;text-align:left;white-space:normal;
+  position:relative;overflow:hidden;border:1px solid rgba(242,193,78,.5);
+  background:linear-gradient(135deg,rgba(242,193,78,.2),rgba(47,163,155,.16) 60%,rgba(24,32,67,.4));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 26px rgba(6,9,26,.35);}
+.qplay::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23f2c14e' stroke-width='1'%3E%3Crect x='23' y='23' width='26' height='26'/%3E%3Crect x='23' y='23' width='26' height='26' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3Cpath d='M0 36h17.6M54.4 36H72M36 0v17.6M36 54.4V72M0 0l13 13M72 0L59 13M0 72l13-13M72 72L59 59'/%3E%3C/g%3E%3C/svg%3E") 6px center/54px 54px;opacity:.16;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 22%,rgba(0,0,0,.28) 46%,rgba(0,0,0,.28));mask-image:linear-gradient(90deg,#000 0,#000 22%,rgba(0,0,0,.28) 46%,rgba(0,0,0,.28));}
+.qplay::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .55 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px;opacity:.22;mix-blend-mode:soft-light;pointer-events:none;}
+.qplay>*{position:relative;z-index:1;}
+.qbtn{flex:0 0 auto;width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;position:relative;
+  background:radial-gradient(circle at 35% 30%,#ffe199,var(--gold) 55%,var(--gold-d));color:var(--navy);
+  box-shadow:0 6px 18px rgba(217,163,48,.45),inset 0 -3px 6px rgba(150,100,10,.35),inset 0 2px 3px rgba(255,255,255,.6);
+  display:flex;align-items:center;justify-content:center;transition:transform .15s;}
+.qbtn:active{transform:scale(.92);}
+.qbtn svg{width:22px;height:22px;fill:var(--navy);}
+.qbtn::before,.qbtn::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(242,193,78,.6);opacity:0;}
+.qplay.on .qbtn::before{animation:qring 2.2s ease-out infinite;}
+.qplay.on .qbtn::after{animation:qring 2.2s ease-out 1.1s infinite;}
+@keyframes qring{0%{transform:scale(1);opacity:.7;}100%{transform:scale(1.75);opacity:0;}}
+.qinfo{flex:1;min-width:0;}
+.qt{font-family:'Hand';font-size:19px;color:#fff;line-height:1.1;display:flex;align-items:center;gap:8px;}
+.qt .qar{font-family:'Ar';font-size:17px;color:var(--gold);}
+.qby{font-size:12px;color:#c8cfee;margin-top:3px;}
+.qbar{height:9px;border-radius:6px;background:rgba(10,14,34,.45);margin-top:9px;cursor:pointer;position:relative;overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.35);}
+.qbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:linear-gradient(90deg,var(--gold),#7fd8c9);transition:width .28s linear;}
+.qrow{display:flex;justify-content:space-between;align-items:center;margin-top:5px;}
+.qtime{font-size:11.5px;color:#aeb6e0;font-variant-numeric:tabular-nums;}
+.qwave{display:inline-flex;gap:2px;align-items:flex-end;height:13px;opacity:.35;transition:opacity .3s;}
+.qplay.on .qwave{opacity:1;}
+.qwave b{width:3px;height:4px;background:var(--gold);border-radius:2px;}
+.qplay.on .qwave b{animation:qw 1.1s ease-in-out infinite;}
+.qwave b:nth-child(2){animation-delay:.18s!important;}.qwave b:nth-child(3){animation-delay:.36s!important;}.qwave b:nth-child(4){animation-delay:.54s!important;}.qwave b:nth-child(5){animation-delay:.72s!important;}
+@keyframes qw{0%,100%{height:3px;}50%{height:13px;}}
+
 /* ---------- Rewards / badges ---------- */
 .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;}
 .badge{text-align:center;opacity:.4;transition:.3s;}
@@ -351,7 +394,7 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
 /* ---------- popups ---------- */
 .pop{position:fixed;inset:0;background:rgba(10,14,34,.8);z-index:80;display:none;align-items:center;justify-content:center;padding:22px;}
 .pop.on{display:flex;animation:fade .2s;}
-.sheet{background:linear-gradient(170deg,#1b2246,#28315f);border:1px solid rgba(242,193,78,.4);border-radius:22px;padding:24px 20px;max-width:360px;width:100%;text-align:center;max-height:88vh;overflow:auto;}
+.sheet{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .14 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px,linear-gradient(170deg,#1b2246,#28315f);border:1px solid rgba(242,193,78,.4);border-radius:22px;padding:24px 20px;max-width:360px;width:100%;text-align:center;max-height:88vh;overflow:auto;}
 .sheet .pi{font-size:46px;}
 .sheet h3{font-family:'Hand';font-size:28px;color:var(--gold);margin-top:4px;}
 .sheet .md{font-family:'Hand';font-size:22px;color:#fff;margin:10px 4px;line-height:1.2;}
@@ -461,10 +504,7 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
       <div id="bsProgW"><div class="bsbar"><i id="bsBar"></i></div><div class="bsprog" id="bsProg"></div></div>
     </div>
     <button class="btn" id="bsGo">Let's go ➜</button>
-    <div class="learnrow" style="margin-top:4px">
-      <button class="btn ghost sm" id="bsHear">🔊 Hear it</button>
-      <button class="btn ghost sm" id="bsTrack">📌 Track it</button>
-    </div>
+    <button class="btn ghost sm" id="bsTrack">📌 Track it</button>
     <button class="btn ghost" id="bsClose">Close</button>
   </div>
 </div>
@@ -477,7 +517,6 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
     <div class="md" id="mpDeed"></div>
     <div class="mn" id="mpNote"></div>
     <button class="btn" id="mpLight">Light this lantern ⭐</button>
-    <button class="btn ghost" id="mpHear">🔊 Read it to me</button>
     <button class="btn ghost" id="mpClose">Close</button>
   </div>
 </div>
@@ -540,8 +579,7 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
       <div class="tl">Allahumma laka sumtu wa 'ala rizqika aftartu</div>
       <div class="en">“O Allah, for You I fasted, and with Your food I open my fast.”</div>
     </div>
-    <button class="btn" id="iftarHear">🔊 Hear the dua</button>
-    <button class="btn ghost" id="iftarClose">Bismillah — let's eat! 🤲</button>
+    <button class="btn" id="iftarClose">Bismillah — let's eat! 🤲</button>
   </div>
 </div>
 
@@ -692,10 +730,7 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
     <div class="card" id="duaCard">
       <div class="eyebrow">Dua of the day 🤲</div>
       <div class="dua" id="duaBody" style="margin-top:12px"></div>
-      <div class="learnrow">
-        <button class="btn ghost" id="duaHear">🔊 Hear it</button>
-        <button class="btn ghost" id="duaLearn">I learned it ✓</button>
-      </div>
+      <button class="btn ghost" id="duaLearn">I learned it ✓</button>
       <button class="btn sm" id="duaNext">Another dua 🔄</button>
       <div class="learned">Duas learned: <b id="duaLN">0</b> / <b id="duaLT">6</b> 🌙</div>
     </div>
@@ -747,7 +782,6 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
         <div class="eyebrow">Today's good deed</div>
         <div class="deed" id="deed"><span><span class="ico">🎡</span>Tap to spin your good deed!</span></div>
         <button class="btn" id="spinBtn">Spin my good deed ✨</button>
-        <button class="btn ghost" id="hearBtn" style="display:none">🔊 Hear it</button>
         <button class="btn ghost" id="didBtn" style="display:none">I did it! +1 star ⭐</button>
         <div class="doneline" id="doneLine">⭐ Mashallah! One step closer — go light today's lantern on your Journey!</div>
         <div class="stars">You've earned <b id="starN">0</b> good-deed stars ⭐</div>
@@ -817,7 +851,6 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
           <button class="btn ghost" id="lPrev">← Back</button>
           <button class="btn" id="lNext">Next →</button>
         </div>
-        <button class="btn ghost" id="lHear" style="margin-top:8px">🔊 Read it to me</button>
       </div>
     </div>
   </div>
@@ -859,7 +892,6 @@ function jget(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}c
 function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
 function buzz(ms){if(navigator.vibrate)try{navigator.vibrate(ms);}catch(e){}}
-function speak(t){try{if(!('speechSynthesis'in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.95;u.pitch=1.05;speechSynthesis.speak(u);}catch(e){}}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function confetti(){var e=['🌙','⭐','✨','💛','🏮'];for(var i=0;i<28;i++){(function(i){var s=document.createElement('div');s.className='confetti';s.textContent=e[i%e.length];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*2)+'s';s.style.animationDelay=(Math.random()*.4)+'s';s.style.fontSize=(18+Math.random()*22)+'px';document.body.appendChild(s);setTimeout(function(){s.remove();},4600);})(i);}}
 
@@ -1153,9 +1185,9 @@ var LESSONS=[
    "Salah is how we talk to Allah — five times every day! 🕌\n\n🌅 Fajr — 2 rak'ahs\n🕛 Dhuhr — 4 rak'ahs\n🌤️ Asr — 4 rak'ahs\n🌇 Maghrib — 3 rak'ahs\n🌙 Isha — 4 rak'ahs\n\nA rak'ah is one round of standing, bowing and going down to the ground.",
    "Getting ready ✨\n\n• Make wudu\n• Wear clean clothes, on a clean spot\n• Face the Qiblah — the direction of the Ka'bah in Makkah 🕋\n• In your heart, know which prayer you're about to pray",
    "1. Stand up straight, raise your hands up by your ears and say:\n\n“Allahu Akbar” — Allah is the Greatest!\n\nNow you're in salah. 🙏 Fold your right hand over your left, and look at the spot where your head will touch the ground.",
-   "2. Recite Al-Fatihah — the opening of the Qur'an. We say it in every rak'ah:\n\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\n~Bismillahir-Rahmanir-Raheem\n=In the name of Allah, the Most Kind, the Most Merciful.\n\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ\n~Alhamdu lillahi Rabbil-'alameen\n=All praise is for Allah, Lord of all the worlds.\n\nالرَّحْمَنِ الرَّحِيمِ\n~Ar-Rahmanir-Raheem\n=The Most Kind, the Most Merciful.\n\nمَالِكِ يَوْمِ الدِّينِ\n~Maliki yawmid-deen\n=Master of the Day of Judgement.",
-   "Al-Fatihah (keep going…)\n\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ\n~Iyyaka na'budu wa iyyaka nasta'een\n=You alone we worship, and You alone we ask for help.\n\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ\n~Ihdinas-siratal-mustaqeem\n=Guide us to the straight path —\n\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ\n~Siratal-ladheena an'amta 'alayhim, ghayril-maghdoobi 'alayhim wa lad-dalleen\n=the path of those You have blessed — not of those who earned Your anger, nor of those who went astray.\n\n…then say “Ameen!” 🤲\n=O Allah, please accept it.",
-   "3. In the first two rak'ahs, add a short surah after Al-Fatihah. A lovely one is Al-Ikhlas:\n\nقُلْ هُوَ اللَّهُ أَحَدٌ\n~Qul huwallahu ahad\n=Say: He is Allah, the One and Only.\n\nاللَّهُ الصَّمَدُ\n~Allahus-samad\n=Allah needs no one — and everyone needs Him.\n\nلَمْ يَلِدْ وَلَمْ يُولَدْ\n~Lam yalid wa lam yoolad\n=He has no children, and He has no parents.\n\nوَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ\n~Wa lam yakul-lahu kufuwan ahad\n=And there is nothing at all like Him.",
+   "2. Recite Al-Fatihah — the opening of the Qur'an. We say it in every rak'ah:\n\n@quran:001\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\n~Bismillahir-Rahmanir-Raheem\n=In the name of Allah, the Most Kind, the Most Merciful.\n\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ\n~Alhamdu lillahi Rabbil-'alameen\n=All praise is for Allah, Lord of all the worlds.\n\nالرَّحْمَنِ الرَّحِيمِ\n~Ar-Rahmanir-Raheem\n=The Most Kind, the Most Merciful.\n\nمَالِكِ يَوْمِ الدِّينِ\n~Maliki yawmid-deen\n=Master of the Day of Judgement.",
+   "Al-Fatihah (keep going…)\n\n@quran:001\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ\n~Iyyaka na'budu wa iyyaka nasta'een\n=You alone we worship, and You alone we ask for help.\n\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ\n~Ihdinas-siratal-mustaqeem\n=Guide us to the straight path —\n\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ\n~Siratal-ladheena an'amta 'alayhim, ghayril-maghdoobi 'alayhim wa lad-dalleen\n=the path of those You have blessed — not of those who earned Your anger, nor of those who went astray.\n\n…then say “Ameen!” 🤲\n=O Allah, please accept it.",
+   "3. In the first two rak'ahs, add a short surah after Al-Fatihah. A lovely one is Al-Ikhlas:\n\n@quran:112\nقُلْ هُوَ اللَّهُ أَحَدٌ\n~Qul huwallahu ahad\n=Say: He is Allah, the One and Only.\n\nاللَّهُ الصَّمَدُ\n~Allahus-samad\n=Allah needs no one — and everyone needs Him.\n\nلَمْ يَلِدْ وَلَمْ يُولَدْ\n~Lam yalid wa lam yoolad\n=He has no children, and He has no parents.\n\nوَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ\n~Wa lam yakul-lahu kufuwan ahad\n=And there is nothing at all like Him.",
    "4. Say “Allahu Akbar” and bow — hands on your knees, back flat. This is ruku'. Say 3 times:\n\n“Subhana Rabbiyal-'Adheem” — Glory be to my Lord, the Most Great.\n\n5. Stand back up saying “Sami'Allahu liman hamidah”, then “Rabbana wa lakal-hamd.”",
    "6. Say “Allahu Akbar” and go down into sujud — forehead, nose, hands, knees and toes on the ground. Say 3 times:\n\n“Subhana Rabbiyal-A'la” — Glory be to my Lord, the Most High. 🤲\n\n7. Sit up saying “Allahu Akbar”, then go down for a second sujud. That's one whole rak'ah! 🎉",
    "8. Stand up for the next rak'ah and do it all again.\n\nAfter every second rak'ah, and at the very end, sit and recite At-Tahiyyat — a beautiful greeting to Allah. At the very end we also send blessings on the Prophet ﷺ. Your family can help you learn these. 💛",
@@ -1279,6 +1311,7 @@ function dateAt(h){var d=new Date();d.setHours(0,0,0,0);return new Date(d.getTim
 /* ========================================================= NAV */
 var views=['vToday','vJourney','vGames','vLearn','vRewards'];
 function go(v){
+  qStop();
   views.forEach(function(x){$(x).classList.toggle('on',x===v);});
   document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);});
   if(v==='vToday'){paintToday();tickFast();tickRamadan();}
@@ -1340,7 +1373,6 @@ function maybeIftarCheer(){
 // track whether we were mid-fast this session (so the cheer only fires on a live cross)
 (function(){var now=new Date();var nowH=now.getHours()+now.getMinutes()/60;var tt=todaysTimes().t;
   if(nowH>=tt.fajr&&nowH<fastTargetHour())window.__fastWasCounting=true;})();
-$('iftarHear').onclick=function(){speak("Allahumma laka sumtu wa 'ala rizqika aftartu");};
 $('iftarClose').onclick=function(){$('iftarPop').classList.remove('on');};
 // safety net: tapping the dark backdrop (outside the sheet) closes a dismissable popup,
 // so a young player is never stuck behind a modal if they miss the button.
@@ -1594,7 +1626,6 @@ function openMission(d){
   $('missionPop').classList.add('on');
 }
 $('mpClose').onclick=function(){$('missionPop').classList.remove('on');};
-$('mpHear').onclick=function(){speak(MISSIONS[mpDay-1][1]);};
 $('mpLight').onclick=function(){
   if(hasDay(mpDay))return;
   DAYS.push(mpDay);saveDays();addStar(1);
@@ -1606,20 +1637,18 @@ $('mpLight').onclick=function(){
 };
 
 /* ========================================================= SPINNER */
-var deedEl=$('deed'),spinBtn=$('spinBtn'),hearBtn=$('hearBtn'),didBtn=$('didBtn');
+var deedEl=$('deed'),spinBtn=$('spinBtn'),didBtn=$('didBtn');
 var curDeed='',claimed=false;
 function paintStars(){var a=$('starN');if(a)a.textContent=STARS;}
-hearBtn.onclick=function(){if(curDeed)speak(curDeed);};
 function showDeed(d){deedEl.innerHTML='<span><span class="ico">'+d[0]+'</span>'+d[1]+'</span>';}
 spinBtn.onclick=function(){
   buzz(20);var pool=deedPool();var ticks=0,max=16+Math.floor(Math.random()*6);
-  deedEl.classList.add('spinning');spinBtn.disabled=true;didBtn.style.display='none';hearBtn.style.display='none';claimed=false;
+  deedEl.classList.add('spinning');spinBtn.disabled=true;didBtn.style.display='none';claimed=false;
   var iv=setInterval(function(){
     showDeed(pool[Math.floor(Math.random()*pool.length)]);ticks++;
     if(ticks>=max){clearInterval(iv);var f=pool[Math.floor(Math.random()*pool.length)];showDeed(f);curDeed=f[1];
       deedEl.classList.remove('spinning');spinBtn.disabled=false;spinBtn.textContent='Spin again 🔄';
-      didBtn.style.display='block';hearBtn.style.display='block';$('doneLine').style.display='none';buzz([30,40,30]);
-      if(BAND==='little')speak(curDeed);}
+      didBtn.style.display='block';$('doneLine').style.display='none';buzz([30,40,30]);}
   },70);
 };
 didBtn.onclick=function(){if(claimed)return;claimed=true;addStar(1);celebrate(didBtn,{word:'Great deed! 🌟'});didBtn.style.display='none';$('doneLine').style.display='block';checkBadges();};
@@ -1765,8 +1794,7 @@ function wbCount(mode){
 function wbFact(mode,d,c){
   var I=mode==='iftar',el=$((I?'ib':'sb')+'Fact');el.classList.remove('treat','wfin');
   if(!d){el.innerHTML='<div class="wfe">'+(I?'🍽️':'🥣')+'</div><div class="wfb"><div class="wft">'+(I?'Tap a food to put it on your plate — and learn where it\'s from! 🌍':'Tap a food to add it to your bowl. Pick a country to see what families eat for suhoor there! 🌍')+'</div></div>';return;}
-  el.innerHTML='<div class="wfe">'+d[0]+'</div><div class="wfb"><div class="wfn">'+esc(d[1])+(c?' <span class="wfc">· '+wbIco(c.r)+' '+esc(c.c)+'</span>':'')+'</div><div class="wft">'+esc(d[2])+'</div></div><button class="wfh" aria-label="Read it to me">🔊</button>';
-  el.querySelector('.wfh').onclick=function(){speak(d[1]+(c?', from '+c.c:'')+'. '+d[2].replace(/ﷺ/g,'peace be upon him'));};
+  el.innerHTML='<div class="wfe">'+d[0]+'</div><div class="wfb"><div class="wfn">'+esc(d[1])+(c?' <span class="wfc">· '+wbIco(c.r)+' '+esc(c.c)+'</span>':'')+'</div><div class="wft">'+esc(d[2])+'</div></div>';
   if(d[6]==='treat')el.classList.add('treat');void el.offsetWidth;el.classList.add('wfin');
 }
 function wbPlace(plate,emo){var e=document.createElement('div');e.className='pf';e.textContent=emo;
@@ -1803,11 +1831,11 @@ function suhoorGo(){
   if(!st.ready){var low=['e','s','w'].sort(function(a,b){return st[a]-st[b];})[0];
     var tip={e:'⚡ Energy needs a bit more — try oats, bread or rice!',s:'💪 Strong needs a bit more — try eggs, cheese or yoghurt!',w:'💧 Water needs a bit more — try water, watermelon or cucumber!'}[low];
     toast(tip);buzz(20);var b=$('sm_'+low);if(b){b.classList.remove('full');b.style.animation='none';void b.offsetWidth;b.style.animation='llnudge .42s';}return;}
-  celebrateBig('Bismillah! 🌙');speak("I'm fasting today for Allah");
+  celebrateBig('Bismillah! 🌙');
 }
 function iftarGo(){
   var plate=$('ibPlate');if(plate.children.length===0){wbPlace(plate,'🌴');wbPlace(plate,'💧');}
-  var n=Object.keys(WB.iftar.on).length;celebrateBig(n>=2?'A world iftar! 🌍':'Bismillah! 🤲');speak('Bismillah');
+  var n=Object.keys(WB.iftar.on).length;celebrateBig(n>=2?'A world iftar! 🌍':'Bismillah! 🤲');
   if(n>=2)setTimeout(function(){toast('Your iftar has food from '+n+' countries 🌍 — mashallah!');},500);
 }
 wbInit('iftar');wbInit('suhoor');
@@ -1820,7 +1848,6 @@ function paintDua(){var d=DUAS[duaIx];
   var learned=DUASL.indexOf(duaIx)>-1;var bt=$('duaLearn');bt.textContent=learned?'Learned ✓':'I learned it ✓';bt.disabled=learned;
 }
 $('duaNext').onclick=function(){duaIx=(duaIx+1)%DUAS.length;paintDua();buzz(14);};
-$('duaHear').onclick=function(){var d=DUAS[duaIx];speak(d[2]+'. '+d[3]);};
 $('duaLearn').onclick=function(){if(DUASL.indexOf(duaIx)<0){DUASL.push(duaIx);jset('ll_play_duas',DUASL);addStar(1);celebrate($('duaLearn'),{word:'Learned it! 🤲'});paintDua();checkBadges();paintReady();}};
 
 /* ========================================================= LEARN */
@@ -1837,12 +1864,46 @@ function renderLearnList(){
 // pure-Arabic lines render bigger + right-to-left; everything else stays plain text
 function lessonHTML(t){
   return String(t).split('\n').map(function(line){
+    if(line.indexOf('@quran:')===0)return qHTML(line.slice(7));
     if(line.charAt(0)==='~')return '<span class="ltl">'+esc(line.slice(1))+'</span>';
     if(line.charAt(0)==='=')return '<span class="len">'+esc(line.slice(1))+'</span>';
     return (/[؀-ۿ]/.test(line)&&!/[A-Za-z]/.test(line))?'<span class="ar">'+esc(line)+'</span>':esc(line);
-  }).join('\n');
+  }).join('\n').replace(/<!--q-->\n/g,'');
+}
+/* ---------- Qur'an recitation: Sheikh Saad Al-Ghamdi (public-domain recording, see AUDIO-SOURCES.md) ---------- */
+var SURAH={'001':['Al-Fatihah','الفاتحة',41],'112':['Al-Ikhlas','الإخلاص',16]};
+var QA=null,QID='';
+var Q_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+var Q_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.3"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.3"/></svg>';
+function qfmt(x){x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+pad(x%60);}
+function qHTML(id){var S=SURAH[id];if(!S)return '';
+  return '<div class="qplay" data-q="'+id+'"><button class="qbtn" aria-label="Play the recitation">'+Q_PLAY+'</button>'+
+    '<div class="qinfo"><div class="qt">Listen to '+S[0]+' <span class="qar">'+S[1]+'</span></div>'+
+    '<div class="qby">Recited by Sheikh Saad Al-Ghamdi</div><div class="qbar"><i></i></div>'+
+    '<div class="qrow"><span class="qtime">0:00 / '+qfmt(S[2])+'</span><span class="qwave"><b></b><b></b><b></b><b></b><b></b></span></div></div></div><!--q-->';}
+function qAudio(id){
+  if(QID!==id||!QA){if(QA)QA.pause();QA=new Audio('audio/quran/'+id+'.mp3');QA.preload='auto';QID=id;
+    ['timeupdate','play','pause','loadedmetadata'].forEach(function(ev){QA.addEventListener(ev,qPaint);});
+    QA.addEventListener('ended',function(){QA.currentTime=0;qPaint();});}
+  return QA;}
+function qPaint(){document.querySelectorAll('.qplay').forEach(function(p){var id=p.dataset.q,me=!!QA&&QID===id,on=me&&!QA.paused;
+  p.classList.toggle('on',on);var b=p.querySelector('.qbtn');b.innerHTML=on?Q_PAUSE:Q_PLAY;b.setAttribute('aria-label',on?'Pause the recitation':'Play the recitation');
+  var dur=(me&&isFinite(QA.duration)&&QA.duration)?QA.duration:(SURAH[id]?SURAH[id][2]:0),cur=me?QA.currentTime:0;
+  p.querySelector('.qbar i').style.width=(dur?Math.min(100,cur/dur*100):0)+'%';p.querySelector('.qtime').textContent=qfmt(cur)+' / '+qfmt(dur);});}
+function qStop(){if(QA&&!QA.paused)QA.pause();}
+function qWire(root){
+  root.querySelectorAll('.qplay').forEach(function(p){var id=p.dataset.q;
+    p.querySelector('.qbtn').onclick=function(){var a=qAudio(id);
+      if(a.paused){var pr=a.play();if(pr&&pr.catch)pr.catch(function(){toast('Tap play again to hear the recitation');});}else a.pause();buzz(10);};
+    p.querySelector('.qbar').onclick=function(e){var a=qAudio(id),r=this.getBoundingClientRect(),f=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+      var seek=function(){a.currentTime=f*((isFinite(a.duration)&&a.duration)||SURAH[id][2]);qPaint();};
+      if(a.readyState>=1)seek();else a.addEventListener('loadedmetadata',seek,{once:true});};
+  });
+  if(QA&&!root.querySelector('.qplay[data-q="'+QID+'"]'))qStop(); // the surah playing isn't on this page
+  qPaint();
 }
 function showLesson(id){ // null = menu
+  if(!id)qStop();
   $('lMenu').classList.toggle('on',!id);
   $('lReader').classList.toggle('on',!!id);
   if(!id)renderLearnList();
@@ -1854,7 +1915,7 @@ function openLesson(id){
 function renderLessonPage(){
   var L=curLesson;if(!L)return;
   $('lIco').textContent=L.ico;$('lTitle').textContent=L.title;
-  $('lPage').innerHTML='<div class="lpin">'+lessonHTML(L.pages[lPage])+'</div>';
+  $('lPage').innerHTML='<div class="lpin">'+lessonHTML(L.pages[lPage])+'</div>';qWire($('lPage'));
   var dots='';for(var i=0;i<L.pages.length;i++)dots+='<i class="'+(i===lPage?'on':'')+'"></i>';$('lDots').innerHTML=dots;
   $('lPrev').style.visibility=lPage>0?'visible':'hidden';
   var last=lPage===L.pages.length-1;
@@ -1869,7 +1930,6 @@ $('lNext').onclick=function(){
     if(L.sec==='ready')setTimeout(function(){toast('✓ Ticked off your Get Ramadan Ready list!');},700);}
   showLesson(null);
 };
-$('lHear').onclick=function(){if(curLesson)speak(curLesson.pages[lPage].replace(/[؀-ۿ]/g,'').replace(/^[~=]/gm,''));};
 $('lBack').onclick=function(){showLesson(null);};
 
 /* ========================================================= REWARDS + BADGES */
@@ -1954,7 +2014,6 @@ function openBadge(id){
   $('badgePop').classList.add('on');buzz(14);
 }
 $('bsGo').onclick=function(){if(bsCur)badgeGo(bsCur);buzz(14);};
-$('bsHear').onclick=function(){var b=badgeById(bsCur);if(b)speak(b[2]+'. '+badgeHow(bsCur));};
 $('bsClose').onclick=closeBadge;
 $('bsTrack').onclick=function(){
   var b=badgeById(bsCur);if(!b)return;
@@ -2013,7 +2072,7 @@ function paintAges(){document.querySelectorAll('.age').forEach(function(a){a.cla
 document.querySelectorAll('.age').forEach(function(a){a.onclick=function(){BAND=a.dataset.age;LSet('ll_play_age',BAND);paintAges();
   newGame();newNames();startQuiz();
   resetSpin();buzz(18);};});
-function resetSpin(){deedEl.innerHTML='<span><span class="ico">🎡</span>Tap to spin your good deed!</span>';spinBtn.textContent='Spin my good deed ✨';spinBtn.disabled=false;didBtn.style.display='none';hearBtn.style.display='none';claimed=false;curDeed='';$('doneLine').style.display='none';}
+function resetSpin(){deedEl.innerHTML='<span><span class="ico">🎡</span>Tap to spin your good deed!</span>';spinBtn.textContent='Spin my good deed ✨';spinBtn.disabled=false;didBtn.style.display='none';claimed=false;curDeed='';$('doneLine').style.display='none';}
 
 /* ========================================================= NAME POP */
 function maybeName(){
