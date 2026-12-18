@@ -4,7 +4,7 @@ _The Ramadan Game for Muslim kids (ages 4–11). Last updated by Claude, Dec 202
 
 **One-liner for investors:** A festive, browser-based Ramadan game for Muslim kids — a
 glowing iftar countdown, prayer times, a 30-day good-deeds journey, games, gentle
-stories and duas. Built, live, and selling at A$10 on Gumroad. No app store, no
+stories and duas. Built, live, and selling at A$9.99 on Gumroad (a Ramadan pass; A$4.99/yr to keep playing after Eid). No app store, no
 sign-up. Target: Ramadan 2027 (begins ~Feb 2027).
 
 ---
@@ -15,10 +15,24 @@ sign-up. Target: Ramadan 2027 (begins ~Feb 2027).
 |---|---|---|
 | **The game** | Live; full QA green (35 checks + countdown, checklist & celebration tests, no errors) | https://little-lanterns-tnxx.netlify.app/play.html |
 | **Landing / sales page** | Live countdown to Ramadan, "teaches them to pray & fast" section, direct checkout | https://little-lanterns-tnxx.netlify.app |
-| **Gumroad listing** | Published, A$10 AUD, old PDFs removed, receipt points to the game | https://littlelanternsau.gumroad.com/l/vytocl |
+| **Gumroad listing** | Published, A$9.99 AUD Ramadan pass, old PDFs removed, receipt points to the game | https://littlelanternsau.gumroad.com/l/vytocl |
 | **Store payments** | Ready: email confirmed, payout method connected, nothing missing | — |
-| **Unlock backend** | `ll-license` edge function ACTIVE (v2) | — |
+| **Unlock backend** | `ll-license` edge function ACTIVE (v3: Ramadan pass end dates + yearly plan) | — |
+| **Keep Playing (yearly)** | A$4.99/yr Gumroad membership, DRAFT until published · game shows a Keep Playing screen once a pass ends (13 Mar 2027 for this season) | https://littlelanternsau.gumroad.com/l/zmkwc |
 | **Backup master key** | Rotated 7 Dec 2026. Only a hash is in the page; the key itself is NOT in this repo (ask Claude / your chat history) | — |
+
+**Pricing (from 18 Dec 2026):**
+- **A$9.99 Ramadan pass** (Gumroad `vytocl`). Runs from the day it's bought right through the
+  next Ramadan and a few days of Eid. The server works out the end date from the purchase
+  date: anyone buying now through the last day of Ramadan 2027 plays until **13 Mar 2027**;
+  anyone buying after Eid gets the next Ramadan (until 1 Mar 2028).
+- **A$4.99/yr Keep Playing** (Gumroad `zmkwc`, membership). After the pass ends, the game shows
+  a "Keep your lanterns glowing" screen with their saved stars, lanterns and badges, a button
+  to subscribe, and a box for the yearly key. A yearly key only opens on a device that already
+  had a pass, so it can't be used as a cheaper way in. The game re-checks it about once a week;
+  if the membership ends, the Keep Playing screen comes back. Progress is never deleted.
+- Ramadan dates live in two places that must match: `RAMADAN_DATES` in `site/play.html` and
+  `RAMADAN_STARTS` in `backend/ll-license/index.ts`.
 
 **What's in the game:** a live countdown to Ramadan (switches to Day 1–30 once it starts),
 a 7-step **Get Ramadan Ready** checklist + badge, step-by-step lessons on **wudu, how to

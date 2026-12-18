@@ -3,27 +3,49 @@
 // then binds it to the first device that claims it. A shared key will not
 // open on any other device.
 //
-// Secrets required (set in Supabase → Edge Functions → ll-license):
-//   LL_PRODUCT_ID   = the Gumroad product ID (from the published product)
+// Pricing (v2, 18 Dec 2026):
+//   'pass'   — the A$9.99 game (Gumroad vytocl). Runs from purchase right through
+//              the next Ramadan and Eid: it ends EID_GRACE_DAYS after the first
+//              Ramadan that hadn't finished when the purchase was made.
+//   'yearly' — the A$4.99/yr Keep Playing membership (Gumroad zmkwc). Only
+//              activates on a device that has held a pass (it's a renewal, not a
+//              cheaper way in). Valid while the membership is active.
+//
+// Secrets (set in Supabase → Edge Functions → ll-license):
+//   LL_PRODUCT_ID / LL_PRODUCT_PERMALINK = override the baked-in pass product (optional)
+//   LL_YEARLY_ID  / LL_YEARLY_PERMALINK  = override the baked-in membership (optional)
 //   LL_ADMIN_PIN    = a PIN only Aiman knows, to reset a key when a buyer switches phones
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY are injected automatically.
 //
-// Public actions (anon key as Bearer + apikey, same as the other functions):
+// Public actions:
 //   {action:'claim', key, device}        -> activate / check this device
 //   {action:'reset', key, pin}           -> admin: free a key for a new device
 //
-// Returns: {ok:true,status:'activated'|'ok'} or {ok:false,reason:'badkey'|'refunded'|'inuse'|'...'}
+// Returns: {ok:true,status:'activated'|'ok',plan:'pass'|'yearly',until?:'YYYY-MM-DD'}
+//       or {ok:false,reason:'badkey'|'refunded'|'inuse'|'lapsed'|'needpass'|'...'}
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-// The Gumroad product id is public (it shows in product URLs), so it is safe to
-// bake in as a default. LL_PRODUCT_ID / LL_PRODUCT_PERMALINK env vars override.
-const PRODUCT_ID        = Deno.env.get("LL_PRODUCT_ID")        || "zPTMuq7b9nZBrGp0BeKkfw==";
-const PRODUCT_PERMALINK = Deno.env.get("LL_PRODUCT_PERMALINK") || "vytocl";
+// Gumroad product ids are public (they show in product URLs), so they are safe
+// to bake in as defaults. The env vars override.
+const PASS = {
+  id:        Deno.env.get("LL_PRODUCT_ID")        || "zPTMuq7b9nZBrGp0BeKkfw==",
+  permalink: Deno.env.get("LL_PRODUCT_PERMALINK") || "vytocl",
+};
+const YEARLY = {
+  id:        Deno.env.get("LL_YEARLY_ID")        || "iaJlYXniHHEnQJC-1uJbjQ==",
+  permalink: Deno.env.get("LL_YEARLY_PERMALINK") || "zmkwc",
+};
 const ADMIN_PIN  = Deno.env.get("LL_ADMIN_PIN")  ?? "";
 const SB_URL     = Deno.env.get("SUPABASE_URL")!;
 const SB_KEY     = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const GUMROAD_VERIFY = "https://api.gumroad.com/v2/licenses/verify";
+
+// Estimated first days of Ramadan — keep in step with RAMADAN_DATES in play.html.
+const RAMADAN_STARTS = ["2027-02-08", "2028-01-28", "2029-01-17", "2030-01-06", "2030-12-26", "2031-12-15"];
+const RAMADAN_DAYS = 30;     // a pass covers a Ramadan until it's over…
+const EID_GRACE_DAYS = 33;   // …and ends 33 days after it began: Eid plus a few days
+const DAY = 86400000;
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -34,6 +56,17 @@ const json = (b: unknown, s = 200) =>
   new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 
 const clean = (s: unknown) => String(s ?? "").trim();
+const ymd = (d: Date) => d.toISOString().slice(0, 10);
+
+// The day a pass bought at `sold` stops: Eid-plus-grace of the first Ramadan
+// that hadn't finished when it was bought.
+export function passUntil(sold: Date): string {
+  for (const s of RAMADAN_STARTS) {
+    const start = new Date(s + "T00:00:00Z").getTime();
+    if (sold.getTime() < start + RAMADAN_DAYS * DAY) return ymd(new Date(start + EID_GRACE_DAYS * DAY));
+  }
+  return ymd(new Date(sold.getTime() + 365 * DAY)); // past the table: a year
+}
 
 async function callGumroad(params: Record<string, string>) {
   try {
@@ -45,28 +78,41 @@ async function callGumroad(params: Record<string, string>) {
   }
 }
 
-// Ask Gumroad whether this key is a real, good-standing purchase of our product.
-// Tries product_id first, then product_permalink — Gumroad accepts either as the
-// product selector, and which one its verify API wants can vary by product.
-async function verifyWithGumroad(key: string) {
-  if (!PRODUCT_ID && !PRODUCT_PERMALINK) return { ok: false, reason: "notconfigured" };
+// Is this key a purchase of this product? Tries product_id, then
+// product_permalink (which one Gumroad's verify API wants can vary by product).
+async function findPurchase(key: string, prod: { id: string; permalink: string }) {
   const base = { license_key: key, increment_uses_count: "false" }; // we do our own per-device accounting
   const selectors = [
-    PRODUCT_ID ? { product_id: PRODUCT_ID } : null,
-    PRODUCT_PERMALINK ? { product_permalink: PRODUCT_PERMALINK } : null,
+    prod.id ? { product_id: prod.id } : null,
+    prod.permalink ? { product_permalink: prod.permalink } : null,
   ].filter(Boolean) as Record<string, string>[];
-
   let threw = false;
   for (const sel of selectors) {
     const { httpOk, d, threw: t } = await callGumroad({ ...base, ...sel });
     if (t) { threw = true; continue; }
-    if (httpOk && d?.success) {
-      const p = d.purchase ?? {};
-      if (p.refunded || p.chargebacked || p.disputed) return { ok: false, reason: "refunded" };
-      return { ok: true, email: clean(p.email) };
-    }
+    if (httpOk && d?.success) return { found: true, p: d.purchase ?? {}, threw };
   }
-  return { ok: false, reason: threw ? "gumroad_unreachable" : "badkey" };
+  return { found: false, p: null as any, threw };
+}
+
+const past = (t: unknown) => { const n = Date.parse(clean(t)); return !isNaN(n) && n <= Date.now(); };
+
+async function verifyWithGumroad(key: string) {
+  const pass = await findPurchase(key, PASS);
+  if (pass.found) {
+    const p = pass.p;
+    if (p.refunded || p.chargebacked || p.disputed) return { ok: false, reason: "refunded" };
+    const sold = new Date(clean(p.sale_timestamp) || clean(p.created_at) || Date.now());
+    return { ok: true, plan: "pass", until: passUntil(isNaN(sold.getTime()) ? new Date() : sold), email: clean(p.email) };
+  }
+  const yr = await findPurchase(key, YEARLY);
+  if (yr.found) {
+    const p = yr.p;
+    if (p.refunded || p.chargebacked || p.disputed) return { ok: false, reason: "refunded" };
+    if (past(p.subscription_ended_at) || clean(p.subscription_failed_at)) return { ok: false, reason: "lapsed" };
+    return { ok: true, plan: "yearly", email: clean(p.email) };
+  }
+  return { ok: false, reason: pass.threw || yr.threw ? "gumroad_unreachable" : "badkey" };
 }
 
 Deno.serve(async (req) => {
@@ -91,27 +137,34 @@ Deno.serve(async (req) => {
   const device = clean(payload.device);
   if (device.length < 6 || device.length > 80) return json({ ok: false, reason: "nodevice" }, 400);
 
-  // 1) must be a real purchase
-  const v = await verifyWithGumroad(key);
+  // 1) must be a real purchase in good standing
+  const v: any = await verifyWithGumroad(key);
   if (!v.ok) return json({ ok: false, reason: v.reason });
+  const good = (status: string) => json({ ok: true, status, plan: v.plan, ...(v.until ? { until: v.until } : {}) });
 
   // 2) bind strictly to one device
   const { data: row } = await sb.from("ll_licenses").select("device_id").eq("license_key", key).maybeSingle();
   if (!row) {
+    // a yearly key renews a game this device already has
+    if (v.plan === "yearly") {
+      const { data: had } = await sb.from("ll_licenses").select("license_key")
+        .eq("device_id", device).eq("plan", "pass").limit(1).maybeSingle();
+      if (!had) return json({ ok: false, reason: "needpass" });
+    }
     const { error } = await sb.from("ll_licenses").insert({
-      license_key: key, device_id: device, buyer_email: v.email || null,
+      license_key: key, device_id: device, buyer_email: v.email || null, plan: v.plan,
     });
     // if two devices race, the loser gets a unique-violation -> re-read below
     if (error) {
       const { data: r2 } = await sb.from("ll_licenses").select("device_id").eq("license_key", key).maybeSingle();
-      if (r2?.device_id === device) return json({ ok: true, status: "ok" });
+      if (r2?.device_id === device) return good("ok");
       return json({ ok: false, reason: "inuse" });
     }
-    return json({ ok: true, status: "activated" });
+    return good("activated");
   }
   if (row.device_id === device) {
     await sb.from("ll_licenses").update({ last_seen: new Date().toISOString() }).eq("license_key", key);
-    return json({ ok: true, status: "ok" });
+    return good("ok");
   }
   // bound to a different device -> strict refuse
   return json({ ok: false, reason: "inuse" });

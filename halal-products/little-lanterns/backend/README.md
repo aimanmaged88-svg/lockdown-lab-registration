@@ -41,3 +41,12 @@ Then:
 ## Buyer who switched phones (strict 1-device)
 `POST {action:'reset', key, pin:<LL_ADMIN_PIN>}` frees the key so they can
 re-activate on the new device.
+
+## Pricing v2 (18 Dec 2026) — Ramadan pass + yearly Keep Playing
+- `ll-license` v3 answers a good key with `{ok, plan, until?}`. `plan:'pass'` = the A$9.99
+  game (`vytocl`), `until` = Eid + a few days of the first Ramadan not yet over at purchase
+  time. `plan:'yearly'` = the A$4.99/yr membership (`zmkwc`); refused with `needpass` unless
+  the device already holds a pass, and `lapsed` once the membership has ended or failed.
+- Table `ll_licenses` gained `plan` (migration `migrations/ll_licenses_plan.sql`).
+- The membership must have **"Generate a unique license key per sale"** switched on in Gumroad,
+  like the main product, or its keys can't be verified.
