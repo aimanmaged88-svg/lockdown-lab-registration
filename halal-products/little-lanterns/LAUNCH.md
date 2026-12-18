@@ -18,7 +18,7 @@ sign-up. Target: Ramadan 2027 (begins ~Feb 2027).
 | **Gumroad listing** | Published, A$9.99 AUD Ramadan pass, old PDFs removed, receipt points to the game | https://littlelanternsau.gumroad.com/l/vytocl |
 | **Store payments** | Ready: email confirmed, payout method connected, nothing missing | — |
 | **Unlock backend** | `ll-license` edge function ACTIVE (v3: Ramadan pass end dates + yearly plan) | — |
-| **Keep Playing (yearly)** | A$4.99/yr Gumroad membership, DRAFT until published · game shows a Keep Playing screen once a pass ends (13 Mar 2027 for this season) | https://littlelanternsau.gumroad.com/l/zmkwc |
+| **Keep Playing (yearly)** | A$4.99/yr Gumroad membership, LIVE since 18 Dec 2026 (cover: site/assets/keep-cover.png) · game shows a Keep Playing screen once a pass ends (13 Mar 2027 for this season) | https://littlelanternsau.gumroad.com/l/zmkwc |
 | **Backup master key** | Rotated 7 Dec 2026. Only a hash is in the page; the key itself is NOT in this repo (ask Claude / your chat history) | — |
 
 **Pricing (from 18 Dec 2026):**
