@@ -23,7 +23,7 @@ Little Lanterns 🏮 Ramadan for kids
 ```
 The Ramadan game for Muslim kids 🏮
 Countdown to Ramadan · learn to pray & fast · daily deeds, games & duas
-Ages 4–11 · A$9.99 👇
+Ages 4–11 · A$10 👇
 ```
 
 _Alternative, warmer bio:_
@@ -69,7 +69,7 @@ All month:
 
 No app store. No sign-up. It opens in any browser on a phone, tablet or computer.
 
-A$9.99 for the whole family, right through Ramadan and Eid. Tap the link in our bio 👆
+A$10 for the whole family, right through Ramadan and Eid. Tap the link in our bio 👆
 Follow @littlelanternsau for tips, duas and little moments all month.
 
 #Ramadan #RamadanKids #MuslimKids #Ramadan2027 #IslamicKids #MuslimParenting
@@ -107,7 +107,7 @@ Save these as Instagram Highlights so your profile tells the whole story at a gl
 | `hl-game.png` | **The Game** | The carousel + a screen-recording of the countdown ticking |
 | `hl-how.png` | **How It Works** | 3 quick stories: buy → get your key → tap Play & unlock |
 | `hl-inside.png` | **Inside** | Screens of the journey, a story, the duas, a badge/certificate |
-| `hl-faq.png` | **FAQ** | Ages 4–11 · works on any phone · A$9.99 through Ramadan and Eid · no app store |
+| `hl-faq.png` | **FAQ** | Ages 4–11 · works on any phone · A$10 through Ramadan and Eid · no app store |
 
 Tip: the covers look best when the Highlight circle shows just the icon — when you
 pick the cover, pinch-zoom so the gold ring and symbol sit centred.
@@ -130,7 +130,7 @@ It even remembers where your child is up to. 😊
 
 **"How much / how do I get it?"**
 ```
-It's A$9.99 for the whole family, and it runs from today right through Ramadan
+It's A$10 for the whole family, and it runs from today right through Ramadan
 and Eid. Tap the link in our bio → you'll get a key → open the game, pop the key
 in once, and you're unlocked. 🏮
 ```

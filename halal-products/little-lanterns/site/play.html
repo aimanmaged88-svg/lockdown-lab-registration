@@ -972,7 +972,7 @@ function todayKey(){var d=new Date();return ''+d.getFullYear()+pad(d.getMonth()+
 (function(){var sky=$('sky');if(!sky)return;var n=window.innerWidth<420?34:46;var h='';for(var i=0;i<n;i++){var sz=(Math.random()*2+1).toFixed(1);h+='<div class="star" style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+(2+Math.random()*4).toFixed(1)+'s;animation-delay:'+(Math.random()*4).toFixed(1)+'s"></div>';}sky.innerHTML=h;})();
 
 /* ========================================================= LICENSE GATE */
-/* Pricing v2 (Dec 2026): the A$9.99 game is a Ramadan pass. It runs from the day
+/* Pricing v2 (Dec 2026): the A$10 game (was A$9.99 until 20 Dec 2026) is a Ramadan pass. It runs from the day
    it's bought right through the next Ramadan and Eid (the server sends the end
    date). After that the Keep Playing screen offers the A$4.99/yr membership.
    Progress lives in localStorage and is never touched by the lock. */

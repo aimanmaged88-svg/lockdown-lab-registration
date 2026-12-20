@@ -43,7 +43,7 @@ Then:
 re-activate on the new device.
 
 ## Pricing v2 (18 Dec 2026) — Ramadan pass + yearly Keep Playing
-- `ll-license` v3 answers a good key with `{ok, plan, until?}`. `plan:'pass'` = the A$9.99
+- `ll-license` v3 answers a good key with `{ok, plan, until?}`. `plan:'pass'` = the A$10 (A$9.99 until 20 Dec 2026)
   game (`vytocl`), `until` = Eid + a few days of the first Ramadan not yet over at purchase
   time. `plan:'yearly'` = the A$4.99/yr membership (`zmkwc`); refused with `needpass` unless
   the device already holds a pass, and `lapsed` once the membership has ended or failed.
