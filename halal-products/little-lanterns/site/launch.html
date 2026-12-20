@@ -115,9 +115,20 @@ td:first-child{font-weight:900;color:var(--gold);white-space:nowrap;}
     <li>On the <b>second</b> image (the one that says <b>A$9.99</b>), tap its delete / bin icon.</li>
     <li>Keep the A$10 image. Tap <span class="k">Save changes</span>.</li>
   </ol>
-  <details><summary>Rather let the Chrome extension do it?</summary>
-    <p class="why">Open Gumroad in Chrome, open the Claude extension's side panel, and paste this:</p>
-    <div class="copy"><div class="lab">Chrome extension prompt<button type="button" data-copy>Copy</button></div><pre>On gumroad.com, open my product "Little Lanterns · The Ramadan Game for Muslim Kids". In the cover images, delete the SECOND image (the one showing A$9.99), keep the A$10 one, and save. Ask me before clicking any delete button.</pre></div>
+  <details><summary>Let the Chrome extension do all the Gumroad jobs at once</summary>
+    <p class="why">Open gumroad.com in Chrome (signed in), open the Claude extension's side panel, and paste this. It fixes the photo, your shop page and the Keep Playing keys, then tells you how the sales page looks.</p>
+    <div class="copy"><div class="lab">Chrome extension prompt<button type="button" data-copy>Copy</button></div><pre>On gumroad.com, where I'm signed in as Little Lanterns, please do these in order. Ask me before clicking any delete button.
+
+1. Open my product "Little Lanterns · The Ramadan Game for Muslim Kids". In the cover images, delete the SECOND image (the one showing A$9.99), keep the first one (A$10), and save.
+
+2. Open my product "Little Lanterns · Keep Playing (yearly)". Turn on "Generate a unique license key per sale" and save.
+
+3. Go to Profile settings. In Bio, paste this, then click Update profile:
+Beautiful games for little Muslims 🌙 Little Lanterns gets kids aged 4–11 ready for Ramadan with a live countdown, step-by-step lessons on how to pray and fast, and a good deed to do every day of the month.
+
+4. Make my profile page (littlelanternsau.gumroad.com) show the Ramadan game: add a Products section with only "Little Lanterns · The Ramadan Game for Muslim Kids" in it (leave Keep Playing out), and save.
+
+5. Open littlelanternsau.gumroad.com/l/vytocl and tell me how it looks: the price, the first image, and anything that looks wrong.</pre></div>
   </details>
   <button class="donebtn" type="button">Tap when done ✓</button>
 </section>
