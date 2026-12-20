@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Little Lanterns · Launch day</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Hand';src:url('fonts/PatrickHand.ttf');font-display:swap;}
+@font-face{font-family:'Nunito';src:url('fonts/Nunito.ttf');font-weight:100 900;font-display:swap;}
+:root{--navy:#182043;--navy2:#232c57;--card:#1f2850;--line:rgba(255,255,255,.1);--gold:#f2c14e;--gold-d:#d9a330;--teal:#2fa39b;--cream:#fdf7ec;--mut:#aeb8de;--coral:#ef8a6a;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{font-family:'Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--navy);color:var(--cream);line-height:1.5;padding:0 0 60px;
+  background-image:linear-gradient(180deg,#141a3a 0%,#182043 420px);}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px;}
+header{padding:28px 0 8px;text-align:center;}
+.moon{font-size:40px;line-height:1;}
+h1{font-family:'Hand',cursive;font-weight:400;font-size:40px;color:var(--gold);line-height:1.05;margin-top:6px;}
+.lead{color:var(--mut);font-weight:600;margin:8px auto 0;max-width:460px;}
+.prog{position:sticky;top:0;z-index:5;background:rgba(24,32,67,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 16px;margin:14px -16px 6px;border-bottom:1px solid var(--line);}
+.prog .bar{height:10px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;}
+.prog .fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:9px;transition:width .4s;}
+.prog .txt{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--mut);margin-bottom:6px;}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;margin:14px 0;}
+.step.done{border-color:rgba(47,163,155,.55);}
+.step.done .num{background:var(--teal);color:#fff;}
+.sh{display:flex;gap:12px;align-items:flex-start;}
+.num{flex:0 0 36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:900;display:grid;place-items:center;font-size:17px;}
+.sh h2{font-size:19px;line-height:1.25;font-weight:900;}
+.time{font-size:12.5px;color:var(--mut);font-weight:700;}
+.tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;margin-left:4px;vertical-align:2px;}
+.tag.must{background:var(--coral);color:#2a1408;}
+.tag.later{background:rgba(255,255,255,.12);color:var(--mut);}
+.why{margin:10px 0 2px;color:var(--mut);font-size:14.5px;font-weight:600;}
+ol.do{margin:12px 0 4px 0;padding-left:22px;}
+ol.do li{margin:7px 0;font-size:15.5px;}
+ol.do li b{color:var(--gold);}
+.k{display:inline-block;background:rgba(255,255,255,.1);border-radius:6px;padding:0 6px;font-weight:800;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 18px;font:900 15.5px 'Nunito',sans-serif;cursor:pointer;text-decoration:none;min-height:48px;}
+.btn.gold{background:var(--gold);color:var(--navy);}
+.btn.teal{background:var(--teal);color:#fff;}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--cream);border:1px solid var(--line);}
+.btn.full{width:100%;margin-top:12px;}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+.row .btn{flex:1 1 160px;}
+.copy{margin-top:12px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.copy .lab{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);}
+.copy .lab button{border:0;border-radius:10px;background:var(--gold);color:var(--navy);font:900 14px 'Nunito',sans-serif;padding:8px 14px;min-height:38px;cursor:pointer;}
+.copy .lab button.ok{background:var(--teal);color:#fff;}
+.copy pre{white-space:pre-wrap;word-break:break-word;font:600 14px/1.5 'Nunito',sans-serif;padding:12px 14px;color:var(--cream);max-height:230px;overflow:auto;}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;}
+.grid.two{grid-template-columns:repeat(2,1fr);}
+.grid.one{grid-template-columns:minmax(0,180px);}
+.im{position:relative;border-radius:12px;overflow:hidden;background:var(--navy2);border:1px solid var(--line);}
+.im img{display:block;width:100%;height:auto;}
+.im a{display:block;text-align:center;background:rgba(242,193,78,.14);color:var(--gold);font-weight:900;font-size:13.5px;padding:9px 4px;text-decoration:none;border-top:1px solid var(--line);}
+.im .n{position:absolute;top:6px;left:6px;background:var(--gold);color:var(--navy);font-weight:900;font-size:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;}
+.donebtn{margin-top:14px;width:100%;border:1px dashed rgba(255,255,255,.25);background:transparent;color:var(--mut);border-radius:14px;padding:12px;font:900 15px 'Nunito',sans-serif;cursor:pointer;min-height:48px;}
+.step.done .donebtn{border-style:solid;border-color:var(--teal);color:#fff;background:rgba(47,163,155,.25);}
+.tip{margin-top:12px;font-size:14px;color:var(--mut);background:rgba(242,193,78,.08);border-left:3px solid var(--gold);padding:9px 12px;border-radius:0 10px 10px 0;}
+.tip b{color:var(--cream);}
+details{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:0 14px;}
+details summary{cursor:pointer;padding:12px 0;font-weight:900;color:var(--gold);list-style:none;}
+details summary::-webkit-details-marker{display:none;}
+details summary::before{content:'▸ ';}
+details[open] summary::before{content:'▾ ';}
+details > :last-child{margin-bottom:14px;}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;}
+td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;}
+td:first-child{font-weight:900;color:var(--gold);white-space:nowrap;}
+.sec{font-family:'Hand',cursive;font-size:26px;color:var(--gold);margin:30px 0 0;text-align:center;}
+.finale{text-align:center;padding:24px 10px 0;}
+.finale .big{font-family:'Hand',cursive;font-size:32px;color:var(--gold);}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--teal);color:#fff;font-weight:900;padding:12px 20px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .3s;z-index:20;}
+.toast.on{transform:translateX(-50%) translateY(0);}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="moon">🌙🏮</div>
+  <h1>Launch day</h1>
+  <p class="lead">Everything you need, in order. Do one step, tap <b>Done</b>, move to the next. Your ticks are saved on this phone.</p>
+</header>
+
+<div class="prog"><div class="txt"><span id="progTxt">0 of 7 done</span><span>Little Lanterns</span></div><div class="bar"><div class="fill" id="progFill"></div></div></div>
+
+<!-- 1 -->
+<section class="step" data-step="1">
+  <div class="sh"><div class="num">1</div><div><h2>Buy it yourself, for free <span class="tag must">Do first</span></h2><div class="time">About 5 minutes</div></div></div>
+  <p class="why">This proves a real customer's key unlocks the game, before anyone pays.</p>
+  <ol class="do">
+    <li>Open the <b>free test link</b> Claude sent you in the chat. It checks out at <b>A$0</b>.</li>
+    <li>Put in your own email and finish the checkout.</li>
+    <li>On the receipt page, copy your <b>unlock key</b>, then tap <span class="k">Play Little Lanterns</span>.</li>
+    <li>Paste the key into the game and tap <span class="k">Unlock</span>.</li>
+    <li>You should see the countdown to Ramadan. Then tell Claude <b>"bought"</b> so the sale and the unlock get checked.</li>
+  </ol>
+  <div class="tip"><b>Use the phone you'll show the game on.</b> The key unlocks one device.</div>
+  <button class="donebtn" type="button">Tap when done ✓</button>
+</section>
+
+<!-- 2 -->
+<section class="step" data-step="2">
+  <div class="sh"><div class="num">2</div><div><h2>Fix the photo on your sales page</h2><div class="time">About 1 minute</div></div></div>
+  <p class="why">The first picture buyers see still says A$10. Checkout already charges A$9.99.</p>
+  <a class="btn gold full" href="https://gumroad.com/products/vytocl/edit" target="_blank" rel="noopener">Open the Ramadan pass in Gumroad ↗</a>
+  <ol class="do">
+    <li>Sign in if it asks.</li>
+    <li>Find the <b>Cover</b> section near the top.</li>
+    <li>On the <b>first</b> image (the one that says <b>A$10</b>), tap its delete / bin icon.</li>
+    <li>Keep the A$9.99 image. Tap <span class="k">Save changes</span>.</li>
+  </ol>
+  <details><summary>Rather let the Chrome extension do it?</summary>
+    <p class="why">Open Gumroad in Chrome, open the Claude extension's side panel, and paste this:</p>
+    <div class="copy"><div class="lab">Chrome extension prompt<button type="button" data-copy>Copy</button></div><pre>On gumroad.com, open my product "Little Lanterns · The Ramadan Game for Muslim Kids". In the cover images, delete the FIRST image (the one showing A$10), keep the A$9.99 one, and save. Ask me before clicking any delete button.</pre></div>
+  </details>
+  <button class="donebtn" type="button">Tap when done ✓</button>
+</section>
+
+<!-- 3 -->
+<section class="step" data-step="3">
+  <div class="sh"><div class="num">3</div><div><h2>Set up your Instagram profile</h2><div class="time">About 3 minutes</div></div></div>
+  <ol class="do">
+    <li>Open Instagram as <b>@littlelanternsau</b> → your profile → <span class="k">Edit profile</span>.</li>
+    <li><b>Name:</b> copy and paste the line below.</li>
+    <li><b>Bio:</b> copy and paste the bio below.</li>
+    <li><b>Links</b> → <span class="k">Add external link</span> → paste the link below → title it "Get the game".</li>
+    <li>Tap <span class="k">Done</span> / ✓ to save.</li>
+  </ol>
+  <div class="copy"><div class="lab">Name<button type="button" data-copy>Copy</button></div><pre>Little Lanterns 🏮 Ramadan for kids</pre></div>
+  <div class="copy"><div class="lab">Bio<button type="button" data-copy>Copy</button></div><pre>The Ramadan game for Muslim kids 🏮
+Countdown to Ramadan · learn to pray &amp; fast · daily deeds, games &amp; duas
+Ages 4–11 · A$9.99 👇</pre></div>
+  <div class="copy"><div class="lab">Link in bio<button type="button" data-copy>Copy</button></div><pre>https://little-lanterns-tnxx.netlify.app</pre></div>
+  <button class="donebtn" type="button">Tap when done ✓</button>
+</section>
+
+<!-- 4 -->
+<section class="step" data-step="4">
+  <div class="sh"><div class="num">4</div><div><h2>Post the launch carousel</h2><div class="time">About 5 minutes</div></div></div>
+  <p class="why">Save the 6 slides to your phone first.</p>
+  <button class="btn teal full" type="button" data-saveall="slide-1,slide-2,slide-3,slide-4,slide-5,slide-6">⬇ Save all 6 slides</button>
+  <div class="grid" id="slides"></div>
+  <ol class="do">
+    <li>In Instagram tap <span class="k">＋</span> → <span class="k">Post</span>.</li>
+    <li>Tap the <b>select multiple</b> icon (two squares), then pick the slides <b>in order, 1 to 6</b>.</li>
+    <li>Tap <span class="k">Next</span> → <span class="k">Next</span>.</li>
+    <li>Copy the caption below and paste it in.</li>
+    <li>Tap <span class="k">Share</span>. 🎉</li>
+  </ol>
+  <div class="copy"><div class="lab">Carousel caption<button type="button" data-copy>Copy</button></div><pre>Ramadan is less than 8 weeks away. Start the countdown with your kids today. 🏮
+
+Little Lanterns is a Ramadan game for Muslim kids aged 4–11. It gets them ready before the month starts, then turns every day of Ramadan into something they look forward to.
+
+Before Ramadan:
+🌙 a live countdown to the first day of Ramadan
+🕌 learn to make wudu, pray step by step and fast, with Al-Fatihah shown line by line in Arabic, transliteration and English
+🎧 listen to Al-Fatihah and Al-Ikhlas recited by Sheikh Saad Al-Ghamdi
+✅ a "Get Ramadan Ready" checklist, and a badge when they finish it
+
+All month:
+⏳ a glowing countdown to iftar (with a practice-fast mode for little ones)
+🕌 prayer times for your city
+🏮 a 30-day lantern journey, one good deed a day
+🌍 build your suhoor and iftar with real dishes from 24 countries
+🎮 games, stories, duas and badges, plus a certificate with their name on it at Eid
+
+No app store. No sign-up. It opens in any browser on a phone, tablet or computer.
+
+A$9.99 for the whole family, right through Ramadan and Eid. Tap the link in our bio 👆
+Follow @littlelanternsau for tips, duas and little moments all month.
+
+#Ramadan #RamadanKids #MuslimKids #Ramadan2027 #IslamicKids #MuslimParenting #Ramadhan #MuslimFamily #IslamForKids #RamadanCountdown #HalalKids #Deen #MuslimMom #IslamicEducation #RamadanActivities</pre></div>
+  <button class="donebtn" type="button">Tap when done ✓</button>
+</section>
+
+<!-- 5 -->
+<section class="step" data-step="5">
+  <div class="sh"><div class="num">5</div><div><h2>Post the story with a link</h2><div class="time">About 2 minutes</div></div></div>
+  <div class="grid one" id="storyImg"></div>
+  <ol class="do">
+    <li>Save the story image above.</li>
+    <li>In Instagram tap <span class="k">＋</span> → <span class="k">Story</span> → pick the image.</li>
+    <li>Tap the <b>sticker</b> icon → <span class="k">Link</span> → paste the link below → set the sticker text to "Get the game".</li>
+    <li>Tap the sticker icon again → <span class="k">Poll</span> → paste the question and the two answers below.</li>
+    <li>Tap <span class="k">Your story</span>.</li>
+  </ol>
+  <div class="copy"><div class="lab">Link sticker<button type="button" data-copy>Copy</button></div><pre>https://little-lanterns-tnxx.netlify.app</pre></div>
+  <div class="copy"><div class="lab">Poll question<button type="button" data-copy>Copy</button></div><pre>Getting the kids ready for Ramadan?</pre></div>
+  <div class="row">
+    <div class="copy" style="flex:1 1 200px;margin-top:0"><div class="lab">Answer 1<button type="button" data-copy>Copy</button></div><pre>✨ Already counting down</pre></div>
+    <div class="copy" style="flex:1 1 200px;margin-top:0"><div class="lab">Answer 2<button type="button" data-copy>Copy</button></div><pre>🙌 Need all the help</pre></div>
+  </div>
+  <button class="donebtn" type="button">Tap when done ✓</button>
+</section>
+
+<!-- 6 -->
+<section class="step" data-step="6">
+  <div class="sh"><div class="num">6</div><div><h2>Make your highlights</h2><div class="time">About 3 minutes</div></div></div>
+  <p class="why">These are the round icons under your bio. Save the 4 covers first.</p>
+  <button class="btn teal full" type="button" data-saveall="hl-game,hl-how,hl-inside,hl-faq">⬇ Save all 4 covers</button>
+  <div class="grid two" id="hls"></div>
+  <ol class="do">
+    <li>Once your story is up, go to your profile and tap <span class="k">＋ New</span> under the bio.</li>
+    <li>Pick today's story → <span class="k">Next</span> → name it <b>The Game</b>.</li>
+    <li>Tap <span class="k">Edit cover</span> → the gallery icon → pick the <b>The Game</b> cover. Pinch so the gold ring sits in the middle → <span class="k">Done</span>.</li>
+    <li>Make the other three the same way as you post more stories this week:</li>
+  </ol>
+  <table>
+    <tr><td>The Game</td><td>The carousel, plus a screen recording of the countdown ticking</td></tr>
+    <tr><td>How It Works</td><td>3 quick stories: buy → get your key → tap Play and unlock</td></tr>
+    <tr><td>Inside</td><td>Screens of the journey, a story, the duas, a badge or the certificate</td></tr>
+    <tr><td>FAQ</td><td>Ages 4–11 · any phone · A$9.99 through Ramadan and Eid · no app store</td></tr>
+  </table>
+  <button class="donebtn" type="button">Tap when done ✓</button>
+</section>
+
+<!-- 7 -->
+<section class="step" data-step="7">
+  <div class="sh"><div class="num">7</div><div><h2>Send it to people you know</h2><div class="time">About 5 minutes</div></div></div>
+  <p class="why">Your first sales usually come from people who already know you. Send this to family, friends and parent groups (where sharing is allowed).</p>
+  <div class="copy"><div class="lab">WhatsApp message<button type="button" data-copy>Copy</button></div><pre id="waText">Assalamu alaikum! 🌙 I've made something for our kids this Ramadan: Little Lanterns, a game for Muslim kids aged 4–11.
+
+It counts down to Ramadan, teaches them how to make wudu, pray and fast (with Al-Fatihah recited by Sheikh Saad Al-Ghamdi), and turns every day of Ramadan into a good-deed adventure.
+
+It plays on any phone, no app needed. A$9.99, right through Ramadan and Eid:
+https://little-lanterns-tnxx.netlify.app
+
+Would mean a lot if you shared it with other parents 💛</pre></div>
+  <div class="row">
+    <a class="btn gold" id="waBtn" href="#" target="_blank" rel="noopener">Open WhatsApp ↗</a>
+    <button class="btn ghost" type="button" id="shareBtn">Share another way</button>
+  </div>
+  <button class="donebtn" type="button">Tap when done ✓</button>
+</section>
+
+<h3 class="sec">Keep handy</h3>
+
+<section class="step">
+  <div class="sh"><div class="num">💬</div><div><h2>Replies for comments and DMs</h2><div class="time">Copy, paste, send</div></div></div>
+  <div class="copy"><div class="lab">"What age is it for?"<button type="button" data-copy>Copy</button></div><pre>It's built for kids 4–11 🏮 There are three age modes, so it grows with them: simpler for the littlies, a bit more for the older ones.</pre></div>
+  <div class="copy"><div class="lab">"Does it work on my phone?"<button type="button" data-copy>Copy</button></div><pre>Yes! It opens right in your browser on iPhone or Android, no app store and no sign-up. It even remembers where your child is up to. 😊</pre></div>
+  <div class="copy"><div class="lab">"How much / how do I get it?"<button type="button" data-copy>Copy</button></div><pre>It's A$9.99 for the whole family, and it runs from today right through Ramadan and Eid. Tap the link in our bio → you'll get a key → open the game, pop the key in once, and you're unlocked. 🏮</pre></div>
+  <div class="copy"><div class="lab">"What happens after Ramadan?"<button type="button" data-copy>Copy</button></div><pre>If your family wants to keep playing all year, it's A$4.99 a year, and every star, badge and lantern stays saved. If not, no worries: the game just pauses and you're never charged. 🌙</pre></div>
+  <div class="copy"><div class="lab">"I changed phones / my key won't work"<button type="button" data-copy>Copy</button></div><pre>So sorry about that! Send us the email you bought with and we'll move your key to your new phone straight away. 💛</pre></div>
+</section>
+
+<section class="step">
+  <div class="sh"><div class="num">📅</div><div><h2>Before 13 March 2027 <span class="tag later">Later</span></h2><div class="time">1 minute, any time before the pass ends</div></div></div>
+  <p class="why">When the Ramadan pass ends, the game offers families "Keep playing" for A$4.99 a year. Those buyers need a key, so switch keys on before then.</p>
+  <a class="btn ghost full" href="https://gumroad.com/products/zmkwc/edit" target="_blank" rel="noopener">Open Keep Playing in Gumroad ↗</a>
+  <ol class="do">
+    <li>Find the setting <b>"Generate a unique license key per sale"</b> and switch it on.</li>
+    <li>Tap <span class="k">Save changes</span>, then tell Claude it's done.</li>
+  </ol>
+</section>
+
+<div class="finale"><div class="big">Bismillah. You're live. 🏮</div><p class="lead">Tell Claude in a few days and it'll check your sales and page views.</p></div>
+</div>
+
+<div class="toast" id="toast">Copied ✓</div>
+
+<script>
+(function(){
+  var IMG={ 'slide-1':'Slide 1','slide-2':'Slide 2','slide-3':'Slide 3','slide-4':'Slide 4','slide-5':'Slide 5','slide-6':'Slide 6',
+    'story':'Story','hl-game':'The Game','hl-how':'How It Works','hl-inside':'Inside','hl-faq':'FAQ' };
+  function url(n){return 'launch/'+n+'.jpg';}
+  function file(n){return 'little-lanterns-'+n+'.jpg';}
+  function tile(n,num){
+    var d=document.createElement('div');d.className='im';
+    d.innerHTML=(num?'<span class="n">'+num+'</span>':'')+'<img loading="lazy" alt="'+IMG[n]+'" src="'+url(n)+'"><a href="'+url(n)+'" download="'+file(n)+'">⬇ Save</a>';
+    d.querySelector('a').addEventListener('click',function(e){ if(shareFiles([n],e)) e.preventDefault(); });
+    return d;
+  }
+  ['slide-1','slide-2','slide-3','slide-4','slide-5','slide-6'].forEach(function(n,i){document.getElementById('slides').appendChild(tile(n,i+1));});
+  document.getElementById('storyImg').appendChild(tile('story'));
+  ['hl-game','hl-how','hl-inside','hl-faq'].forEach(function(n){document.getElementById('hls').appendChild(tile(n));});
+
+  var toastT;
+  function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},1800);}
+
+  // Phones: share sheet lets you "Save images" straight to the camera roll. Else: plain downloads.
+  var canFiles=false;
+  try{ canFiles=!!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.jpg',{type:'image/jpeg'})]})); }catch(e){}
+  function shareFiles(names,e){
+    if(!canFiles) return false;
+    Promise.all(names.map(function(n){return fetch(url(n)).then(function(r){return r.blob();}).then(function(b){return new File([b],file(n),{type:'image/jpeg'});});}))
+      .then(function(files){ return navigator.share({files:files}); })
+      .catch(function(err){ if(err&&err.name==='AbortError') return; names.forEach(dl); });
+    return true;
+  }
+  function dl(n){var a=document.createElement('a');a.href=url(n);a.download=file(n);document.body.appendChild(a);a.click();a.remove();}
+  document.querySelectorAll('[data-saveall]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var names=b.getAttribute('data-saveall').split(',');
+      if(shareFiles(names)) return;
+      names.forEach(function(n,i){setTimeout(function(){dl(n);},i*450);});
+      toast('Saving '+names.length+' images…');
+    });
+  });
+
+  // Copy buttons
+  function copyText(t,btn){
+    function ok(){btn.textContent='Copied ✓';btn.classList.add('ok');toast('Copied ✓');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('ok');},1800);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){fallback(t);ok();});}
+    else{fallback(t);ok();}
+  }
+  function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();}
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){copyText(b.closest('.copy').querySelector('pre').textContent,b);});
+  });
+
+  // WhatsApp + share
+  var wa=document.getElementById('waText').textContent;
+  document.getElementById('waBtn').href='https://wa.me/?text='+encodeURIComponent(wa);
+  var sb=document.getElementById('shareBtn');
+  if(navigator.share){ sb.addEventListener('click',function(){navigator.share({text:wa}).catch(function(){});}); }
+  else { sb.textContent='Copy message'; sb.addEventListener('click',function(){copyText(wa,sb);}); }
+
+  // Done ticks
+  var KEY='ll_launch_done', done={};
+  try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+  var steps=[].slice.call(document.querySelectorAll('.step[data-step]'));
+  function paint(){
+    var n=0;
+    steps.forEach(function(s){var on=!!done[s.dataset.step];s.classList.toggle('done',on);s.querySelector('.donebtn').textContent=on?'Done ✓ (tap to undo)':'Tap when done ✓';if(on)n++;});
+    document.getElementById('progTxt').textContent=n+' of '+steps.length+' done';
+    document.getElementById('progFill').style.width=(n/steps.length*100)+'%';
+  }
+  steps.forEach(function(s){
+    s.querySelector('.donebtn').addEventListener('click',function(){
+      var id=s.dataset.step; if(done[id]) delete done[id]; else { done[id]=1; }
+      try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}
+      paint();
+      if(done[id]){ var nx=steps[steps.indexOf(s)+1]; if(nx&&!done[nx.dataset.step]) setTimeout(function(){nx.scrollIntoView({behavior:'smooth',block:'start'});},250); else if(Object.keys(done).length===steps.length) toast('All done. Bismillah! 🏮'); }
+    });
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
