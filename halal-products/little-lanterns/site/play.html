@@ -15,7 +15,7 @@
 :root{--navy:#182043;--navy2:#232c57;--gold:#f2c14e;--gold-d:#d9a330;--teal:#2fa39b;--coral:#ef8a6a;--cream:#fdf7ec;--ink:#1f2750;}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;}
-body{font-family:'Body','Ar',sans-serif;background:linear-gradient(170deg,#141a38,#232c57 70%,#2d376b);color:#fff;min-height:100%;
+body{font-family:'Body','Ar',sans-serif;background:#1c2349;color:#fff;min-height:100%;
   display:flex;flex-direction:column;align-items:center;padding:20px 16px 110px;overflow-x:hidden;}
 h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
 .wrap{width:100%;max-width:470px;position:relative;z-index:1;}
@@ -46,7 +46,8 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
 .btn:disabled{opacity:.55;}
 
 /* ---------- starry sky ---------- */
-.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+/* the night-sky gradient lives on this one fixed, full-screen layer: on body it repeated every screen height and left a hard line when scrolling */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(170deg,#141a38,#232c57 70%,#2d376b);}
 .star{position:absolute;background:#fff;border-radius:50%;opacity:.5;animation:twinkle linear infinite;}
 /* texture: a faint eight-point-star lattice (khatam) + soft film grain behind everything */
 .sky::before{content:"";position:absolute;inset:-40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23f2c14e' stroke-width='1'%3E%3Crect x='23' y='23' width='26' height='26'/%3E%3Crect x='23' y='23' width='26' height='26' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3Cpath d='M0 36h17.6M54.4 36H72M36 0v17.6M36 54.4V72M0 0l13 13M72 0L59 13M0 72l13-13M72 72L59 59'/%3E%3C/g%3E%3C/svg%3E");background-size:72px 72px;opacity:.055;
