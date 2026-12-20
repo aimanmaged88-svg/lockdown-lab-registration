@@ -451,9 +451,9 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
 .modeopt .mt .b{font-size:12.5px;color:#aeb6e0;margin-top:1px;line-height:1.35;}
 
 /* ---------- toast ---------- */
-.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-120%);background:linear-gradient(120deg,#2fa39b,#1d8178);
-  color:#fff;font-family:'Hand';font-size:18px;padding:12px 20px;border-radius:40px;z-index:90;box-shadow:0 12px 30px rgba(0,0,0,.4);transition:transform .4s cubic-bezier(.2,1.3,.4,1);max-width:90vw;text-align:center;}
-.toast.on{transform:translateX(-50%) translateY(0);}
+.toast{position:fixed;left:50%;top:max(18px,env(safe-area-inset-top));transform:translateX(-50%) translateY(calc(-100% - 60px));opacity:0;background:linear-gradient(120deg,#2fa39b,#1d8178);
+  color:#fff;font-family:'Hand';font-size:18px;padding:12px 20px;border-radius:40px;z-index:90;box-shadow:0 12px 30px rgba(0,0,0,.4);transition:transform .4s cubic-bezier(.2,1.3,.4,1),opacity .25s;max-width:90vw;text-align:center;}
+.toast.on{transform:translateX(-50%) translateY(0);opacity:1;} /* fully hidden when off: it used to peek out as a teal sliver at the top */
 
 /* ---------- gate ---------- */
 .gate{position:fixed;inset:0;background:linear-gradient(170deg,#141a38,#232c57 70%,#2d376b);z-index:100;
