@@ -18,9 +18,9 @@ THE PRODUCT
 - What it is: a Ramadan game for Muslim kids aged 4–11 that plays in any web browser on
   a phone, tablet or computer. No app store, no sign-up.
 - Price: A$10 (Australian dollars) for a "Ramadan pass" that runs from the day you buy
-  it right through Ramadan and a few days of Eid (until 13 March 2027). After that,
-  families can choose to keep playing for A$4.99 a year, with all progress saved. If
-  they don't, nothing is charged. Never say "free" and never show any other price.
+  it right through Ramadan and a few days of Eid (until 13 March 2027). One payment,
+  no subscription, nothing renews. After 13 March the game closes. Never promise it
+  will come back, never say "free" and never show any other price.
 - Ramadan 2027 is expected to begin around Monday 8 February 2027 (moon sighting can
   move it a day).
 - Where to buy: the link in our bio → https://little-lanterns-tnxx.netlify.app

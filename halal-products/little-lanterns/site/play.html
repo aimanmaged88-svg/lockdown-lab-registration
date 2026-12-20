@@ -490,8 +490,7 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
   <p id="gateP">Enter the <b>unlock key</b> from your purchase to open the game. You'll find it on your Gumroad download page and in your receipt email.</p>
   <div class="keepbox" id="keepBox" style="display:none">
     <div class="keepstats" id="keepStats"></div>
-    <button class="btn" id="keepBuy" style="max-width:320px;width:100%;">Keep playing · A$4.99 a year</button>
-    <div class="keepor">Got your yearly key? Pop it in here 👇</div>
+    <div class="keepor">Got a new Little Lanterns key? Pop it in here 👇</div>
   </div>
   <input id="gateCode" placeholder="your unlock key" autocomplete="off" autocapitalize="characters">
   <div class="err" id="gateErr"></div>
@@ -975,14 +974,15 @@ function todayKey(){var d=new Date();return ''+d.getFullYear()+pad(d.getMonth()+
 /* ========================================================= LICENSE GATE */
 /* Pricing v2 (Dec 2026): the A$10 game (was A$9.99 until 20 Dec 2026) is a Ramadan pass. It runs from the day
    it's bought right through the next Ramadan and Eid (the server sends the end
-   date). After that the Keep Playing screen offers the A$4.99/yr membership.
+   date). After that the game shows a thank-you screen with their saved progress
+   (the A$4.99/yr Keep Playing plan was dropped on 20 Dec 2026, before any sales;
+   the server still knows the 'yearly' plan but nothing sells it).
    Progress lives in localStorage and is never touched by the lock. */
 (function(){
   // Backup/demo master key: only its salted SHA-256 lives here, never the key
   // itself (this page and the repo are public). Rotate by swapping the hash.
   var MASTER_SHA='e2c78284960b76e8c45e5c07d59e2987263fd61a76a0c31f5976be7165b4728e';
   var LICENSE_URL='https://ymuwuhvqqftgpxwhzoub.supabase.co/functions/v1/ll-license';
-  var KEEP_URL='https://littlelanternsau.gumroad.com/l/zmkwc';
   var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InltdXd1aHZxcWZ0Z3B4d2h6b3ViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NjUyMzgsImV4cCI6MjA5OTI0MTIzOH0.sOkWQpulWj_ZSqMNSV7YP55T70UFSm2mP5e5xapQyQo';
   var RECHECK_MS=7*86400000;              // a yearly plan is re-checked about once a week
   var norm=function(s){return (s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');};
@@ -1009,19 +1009,18 @@ function todayKey(){var d=new Date();return ''+d.getFullYear()+pad(d.getMonth()+
   }
   function idle(){btn.disabled=false;btn.textContent=mode==='renew'?'Unlock with my key 🌙':'Unlock the game 🌙';}
 
-  // Keep Playing screen — shows what's saved so nobody worries it's lost
+  // Pass-finished screen — shows what's saved so nobody worries it's lost
   function showRenew(why){
     mode='renew';gate.classList.add('renew');
     $('gateIco').textContent='🌙';
-    $('gateH').textContent='Keep your lanterns glowing';
-    $('gateP').innerHTML=(why==='lapsed'?'Your yearly plan has finished.':'Your Ramadan pass has finished. Eid Mubarak! 🎉')+
-      ' Everything is still saved on this device:';
+    $('gateH').textContent='Thank you for a beautiful Ramadan';
+    $('gateP').innerHTML='Your Ramadan pass has finished. Eid Mubarak! 🎉 Everything your family earned is still saved on this device:';
     var stars=+(LS('ll_play_stars','0')||0),lit=jget('ll_play_days',[]).length,badges=jget('ll_play_badges',[]).length;
     $('keepStats').innerHTML='<div><b>'+stars+'</b><span>⭐ stars</span></div><div><b>'+lit+'</b><span>🏮 lanterns</span></div><div><b>'+badges+'</b><span>🏅 badges</span></div>';
     $('keepBox').style.display='';
     btn.className='btn ghost';idle();
-    $('gateCode').placeholder='your yearly key';
-    $('gateSm').innerHTML='Ask a grown-up to keep it going: <b>A$4.99 a year</b> to carry on playing, with all your progress. It renews once a year and can be cancelled any time.';
+    $('gateCode').placeholder='your new key';
+    $('gateSm').innerHTML='Follow <b>@littlelanternsau</b> on Instagram. If Little Lanterns comes back for next Ramadan, that\'s where we\'ll tell families first 🌙';
     gate.style.display='flex';document.body.style.overflow='hidden';
   }
 
@@ -1037,8 +1036,8 @@ function todayKey(){var d=new Date();return ''+d.getFullYear()+pad(d.getMonth()+
     var r=d&&d.reason;
     if(r==='inuse')return "This key is already open on another device. If that was your old phone, DM @littlelanternsau and we'll free it up.";
     if(r==='refunded')return "This purchase was refunded, so the key is no longer active.";
-    if(r==='lapsed')return "This yearly plan has finished. Renew it on Gumroad to carry on 🌙";
-    if(r==='needpass')return "This yearly key keeps an existing game going, so it opens on the device that already has Little Lanterns. New here? Start with the game itself at little-lanterns-tnxx.netlify.app 🌙";
+    if(r==='lapsed')return "This key has finished 🌙";
+    if(r==='needpass')return "This key only opens on the device that already has Little Lanterns 🌙";
     return "That key didn't match. Check your Gumroad receipt 🌙";
   }
   // ask the server about a key; quiet=true for background re-checks (no button changes)
@@ -1061,9 +1060,9 @@ function todayKey(){var d=new Date();return ''+d.getFullYear()+pad(d.getMonth()+
   }
   function accept(res){
     remember(res);
-    if(access()==='renew'){ // e.g. the old Ramadan pass key typed on the Keep Playing screen
+    if(access()==='renew'){ // e.g. the old Ramadan pass key typed again after it finished
       showRenew('pass');
-      errEl.textContent='That key is your Ramadan pass, which has finished. The yearly key is a new one, on your Keep Playing receipt 🌙';
+      errEl.textContent='That key is your Ramadan pass, which has finished. Thank you for playing 🌙';
       return;
     }
     open();
@@ -1082,7 +1081,7 @@ function todayKey(){var d=new Date();return ''+d.getFullYear()+pad(d.getMonth()+
       else if(res.reason==='lapsed'||res.reason==='refunded'){LSet('ll_play_lapsed','1');showRenew('lapsed');}
     },true);
   }
-  // a tab left open past the end date still gets the Keep Playing screen
+  // a tab left open past the end date still gets the pass-finished screen
   setInterval(function(){if(mode!=='renew'&&already()&&access()==='renew')showRenew(LS('ll_play_plan','')==='pass'?'pass':'lapsed');},60000);
 
   // boot
@@ -1099,7 +1098,6 @@ function todayKey(){var d=new Date();return ''+d.getFullYear()+pad(d.getMonth()+
     if(k){claim(k,function(res){if(res.ok){try{history.replaceState({},'',location.pathname);}catch(e){}accept(res);}else{errEl.textContent=res.msg;}});}
   }
   btn.onclick=tryInput;
-  $('keepBuy').onclick=function(){window.open(KEEP_URL,'_blank','noopener');};
   $('gateCode').addEventListener('keydown',function(e){if(e.key==='Enter')tryInput();});
 })();
 

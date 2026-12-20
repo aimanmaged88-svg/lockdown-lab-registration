@@ -137,9 +137,10 @@ in once, and you're unlocked. 🏮
 
 **"What happens after Ramadan?"**
 ```
-If your family wants to keep playing all year, it's A$4.99 a year, and every
-star, badge and lantern stays saved. If not, no worries: the game just pauses
-and you're never charged. 🌙
+Your A$10 pass runs right through Ramadan and Eid, until 13 March 2027, and
+that's when the game closes. Everything your kids earn stays saved on your
+device. If Little Lanterns grows enough, we hope to bring it back for next
+Ramadan, and we'll tell everyone here first. 🌙
 ```
 
 ---
