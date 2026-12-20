@@ -57,6 +57,7 @@ Before Ramadan:
 🌙 a live countdown to the first day of Ramadan
 🕌 learn to make wudu, pray step by step and fast, with Al-Fatihah shown line by
 line in Arabic, transliteration and English
+🎧 listen to Al-Fatihah and Al-Ikhlas recited by Sheikh Saad Al-Ghamdi
 ✅ a "Get Ramadan Ready" checklist, and a badge when they finish it
 
 All month:
