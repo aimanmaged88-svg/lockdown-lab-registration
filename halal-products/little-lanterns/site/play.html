@@ -8,15 +8,26 @@
 <meta name="description" content="Little Lanterns — a 30-day Ramadan game for Muslim kids: a glowing fast-breaking countdown, prayer times, daily deeds, duas, Allah's names, and gentle lessons about Ramadan.">
 <link rel="icon" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<!-- "Make it an app": iPhone/iPad/Mac Safari use these tags + the page's current URL;
+     Chrome/Edge/Samsung/Firefox get the manifest. Safari-family home-screen apps keep their
+     OWN storage, so the guide hands the key + stars across in the URL (see APP GUIDE). -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lanterns">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>(function(){var ua=navigator.userAgent||'',ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+macSafari=!ios&&/Macintosh/.test(ua)&&/Safari\//.test(ua)&&!/Chrome|Chromium|Edg|OPR|Firefox/.test(ua);
+window.__llWebkit=ios||macSafari;window.__llIOS=ios;
+if(!window.__llWebkit){var l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);}})();</script>
 <style>
 @font-face{font-family:'Hand';src:url('fonts/PatrickHand.ttf');}
 @font-face{font-family:'Body';src:url('fonts/Nunito.ttf');font-weight:100 900;}
 @font-face{font-family:'Ar';src:url('fonts/Amiri.ttf');font-weight:400;}
 :root{--navy:#182043;--navy2:#232c57;--gold:#f2c14e;--gold-d:#d9a330;--teal:#2fa39b;--coral:#ef8a6a;--cream:#fdf7ec;--ink:#1f2750;}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html,body{height:100%;}
+html{height:100%;}body{min-height:100%;} /* min-height, not height: a fixed-height body cut its bottom padding off, so the footer hid under the menu */
 body{font-family:'Body','Ar',sans-serif;background:#1c2349;color:#fff;min-height:100%;
-  display:flex;flex-direction:column;align-items:center;padding:20px 16px 110px;overflow-x:hidden;}
+  display:flex;flex-direction:column;align-items:center;padding:max(20px,env(safe-area-inset-top)) 16px 110px;overflow-x:hidden;}
 h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
 .wrap{width:100%;max-width:470px;position:relative;z-index:1;}
 .top{text-align:center;margin-bottom:12px;}
@@ -384,9 +395,35 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
 .cert .seal{font-size:30px;margin-top:8px;}
 .locked{margin-top:18px;text-align:center;color:#8a93c0;font-size:13.5px;line-height:1.5;padding:18px;border:1px dashed rgba(242,193,78,.3);border-radius:16px;}
 
+/* ---------- make it an app ---------- */
+.appcard{position:relative;cursor:pointer;border:1px solid rgba(47,163,155,.55);padding:16px 44px 16px 16px;display:flex;gap:12px;align-items:center;}
+.appcard .ai{font-size:30px;flex:none;}
+.appcard .at .a{font-family:'Hand';font-size:20px;color:#fff;line-height:1.1;}
+.appcard .at .b{font-size:12.5px;color:#aeb6e0;margin-top:3px;line-height:1.35;}
+.appcard .ax{position:absolute;top:8px;right:10px;background:none;border:none;color:#8a93c0;font-size:16px;cursor:pointer;padding:4px;}
+.appsheet{text-align:left;}
+.appsheet .pi,.appsheet h3,.appsheet>.mn{text-align:center;}
+.appwarn{background:rgba(239,138,106,.14);border:1px solid rgba(239,138,106,.55);border-radius:14px;padding:11px 13px;margin-top:12px;font-size:13.5px;line-height:1.45;color:#ffe3d8;}
+.appok{background:rgba(47,163,155,.15);border:1px solid rgba(47,163,155,.5);border-radius:14px;padding:10px 13px;margin-top:12px;font-size:13px;line-height:1.45;color:#d6f5f1;}
+.apptabs{display:flex;gap:6px;margin-top:14px;}
+.apptabs .chip{flex:1;text-align:center;padding:8px 2px;font-size:13.5px;white-space:nowrap;}
+.sheet.appsheet .appopt,.sheet.appsheet .appwarn,.sheet.appsheet .appok{text-align:left;}
+.appopt{margin-top:10px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.04);overflow:hidden;}
+.appopt summary{list-style:none;cursor:pointer;padding:11px 13px;font-family:'Hand';font-size:18px;color:#fff;display:flex;justify-content:space-between;align-items:center;}
+.appopt summary::-webkit-details-marker{display:none;}
+.appopt summary::after{content:'+';color:var(--gold);font-size:20px;}
+.appopt[open] summary::after{content:'–';}
+.appopt .you{font-family:'Body';font-size:11px;font-weight:800;color:#141a38;background:var(--gold);border-radius:20px;padding:2px 8px;margin-left:8px;letter-spacing:.03em;}
+.appopt ol{margin:0 14px 12px 30px;color:#dde1f2;font-size:14px;line-height:1.5;}
+.appopt li{margin-top:5px;}
+.appopt li b{color:#fff;}
+.appopt .tip{margin:0 14px 12px;font-size:12.5px;color:#aeb6e0;line-height:1.45;}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:12.5px;color:#fff;vertical-align:-4px;font-weight:800;}
+.kbd svg{width:14px;height:14px;}
+
 /* ---------- bottom nav ---------- */
 .nav{position:fixed;left:0;right:0;bottom:0;margin-inline:auto;max-width:470px;background:rgba(20,26,56,.92);
-  backdrop-filter:blur(10px);border-top:1px solid rgba(242,193,78,.25);display:flex;padding:8px 4px 14px;z-index:40;}
+  backdrop-filter:blur(10px);border-top:1px solid rgba(242,193,78,.25);display:flex;padding:8px 4px max(14px,env(safe-area-inset-bottom));z-index:40;}
 .nav button{flex:1;background:none;border:none;color:#8a93c0;font-family:'Body';font-weight:700;font-size:10.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;}
 .nav button .ni{font-size:21px;transition:transform .15s;}
 .nav button.on{color:var(--gold);}
@@ -556,6 +593,25 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
   </div>
 </div>
 
+<!-- ===================== MAKE IT AN APP ===================== -->
+<div class="pop" id="appPop">
+  <div class="sheet appsheet">
+    <div class="pi">📲</div>
+    <h3>Make it an app</h3>
+    <div class="mn">Put Little Lanterns on your home screen. It opens full screen like a real app, with a lantern icon. Free, and no app store needed.</div>
+    <div id="appWarn"></div>
+    <button class="btn" id="appInstall" style="display:none">Install Little Lanterns ✨</button>
+    <div class="apptabs" id="appTabs">
+      <button class="chip" data-os="ios">📱 iPhone/iPad</button>
+      <button class="chip" data-os="android">🤖 Android</button>
+      <button class="chip" data-os="pc">💻 Computer</button>
+    </div>
+    <div id="appSteps"></div>
+    <div class="appok" id="appCarry" style="display:none">🔑 Keep this box open while you do the steps. Your key and your stars come with you to the new icon.</div>
+    <button class="btn ghost" id="appClose">Close</button>
+  </div>
+</div>
+
 <!-- ===================== FASTING SHEET ===================== -->
 <div class="pop" id="fastSheet">
   <div class="sheet">
@@ -704,6 +760,13 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
     </div>
 
     <!-- Get Ramadan Ready checklist -->
+    <!-- make it an app (hidden once it's on the home screen) -->
+    <div class="card appcard" id="appCard" style="display:none">
+      <div class="ai">📲</div>
+      <div class="at"><div class="a">Make it an app</div><div class="b" id="appCardB">Put Little Lanterns on your home screen so it opens like a real app. It's free and takes 20 seconds.</div></div>
+      <button class="ax" id="appCardX" title="Hide">✕</button>
+    </div>
+
     <div class="card readycard" id="readyCard">
       <div class="rdhead">
         <div class="rdtitle">Get Ramadan ready 🏮<small>Learn it, practise it, tick it off!</small></div>
@@ -884,7 +947,7 @@ h1,h2,h3,.hand{font-family:'Hand','Ar',sans-serif;font-weight:400;}
 
   <div class="foot">
     Little Lanterns · The Ramadan Game 🌙<br>
-    <a href="/">About Little Lanterns</a> · @littlelanternsau
+    <a href="#" id="appFoot">📲 Add to home screen</a> · <a href="/">About Little Lanterns</a> · @littlelanternsau
   </div>
 </div>
 
@@ -905,6 +968,24 @@ function $(id){return document.getElementById(id);}
 function LS(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
 function LSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 function jget(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+
+/* APP GUIDE hand-over. iPhone/iPad/Mac Safari give a home-screen app its own empty storage, and
+   in-app browsers (Instagram etc.) keep theirs. While the guide is open the page URL carries
+   ?app=<key + stars>, so the new icon (or "Open in browser") starts with the same device + key.
+   It's only taken by a device that isn't unlocked yet, and only within 24 hours. */
+function llIsApp(){try{return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}catch(e){return false;}}
+(function(){
+  try{
+    var m=/[?&]app=([^&#]+)/.exec(location.search);if(!m)return;
+    var b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+    var o=JSON.parse(decodeURIComponent(escape(atob(b))));
+    if(o&&o.v===1&&o.ls&&Math.abs(Date.now()-(+o.t||0))<86400000&&localStorage.getItem('ll_play_unlocked')!=='1'){
+      Object.keys(o.ls).forEach(function(k){if(/^ll_play_/.test(k)&&typeof o.ls[k]==='string')localStorage.setItem(k,o.ls[k]);});
+      window.__llHandedOver=true;
+    }
+  }catch(e){}
+  try{var q=new URLSearchParams(location.search);q.delete('app');var qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);}catch(e){}
+})();
 function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
 function buzz(ms){if(navigator.vibrate)try{navigator.vibrate(ms);}catch(e){}}
@@ -1034,7 +1115,8 @@ function todayKey(){var d=new Date();return ''+d.getFullYear()+pad(d.getMonth()+
   }
   function msgFor(d){
     var r=d&&d.reason;
-    if(r==='inuse')return "This key is already open on another device. If that was your old phone, DM @littlelanternsau and we'll free it up.";
+    if(r==='inuse'&&window.__llWebkit&&llIsApp())return "This key is already open in your browser on this device. Open Little Lanterns there, tap 📲 Make it an app and add it from that screen: your key and stars come with you. Then you can delete this icon.";
+    if(r==='inuse')return "This key is already open on another device (or another browser). If that was your old phone, DM @littlelanternsau and we'll free it up.";
     if(r==='refunded')return "This purchase was refunded, so the key is no longer active.";
     if(r==='lapsed')return "This key has finished 🌙";
     if(r==='needpass')return "This key only opens on the device that already has Little Lanterns 🌙";
@@ -1466,6 +1548,129 @@ $('iftarClose').onclick=function(){$('iftarPop').classList.remove('on');};
 ['iftarPop','missionPop','locSheet','fastSheet','badgePop'].forEach(function(id){
   var el=$(id); if(el) el.addEventListener('click',function(e){ if(e.target===el) el.classList.remove('on'); });
 });
+
+/* ---------- APP GUIDE: "Make it an app" (home-screen shortcut, every phone + computer) ---------- */
+(function(){
+  var ua=navigator.userAgent||'';
+  var inApp=/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance|Snapchat|Line\/|GSA\/|Twitter|; wv\)/.test(ua);
+  var ios=!!window.__llIOS, android=/Android/i.test(ua);
+  var os=ios?'ios':android?'android':'pc';
+  var who=ios?(/CriOS/.test(ua)?'ioschrome':/FxiOS|EdgiOS|OPiOS/.test(ua)?'iosother':'safari')
+         :android?(/SamsungBrowser/.test(ua)?'samsung':/Firefox/.test(ua)?'afirefox':/EdgA/.test(ua)?'achrome':'achrome')
+         :(/Edg\//.test(ua)?'edge':/Firefox/.test(ua)?'pcfirefox':window.__llWebkit?'macsafari':'pcchrome');
+  var ipad=ios&&!/iPhone|iPod/.test(ua);
+  var SHARE='<span class="kbd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg></span>';
+  var K=function(t){return '<span class="kbd">'+t+'</span>';};
+  var OPT={
+    ios:[
+      {id:'safari',t:'Safari',s:[
+        'Tap the Share button '+SHARE+' '+(ipad?'at the <b>top right</b>.':'at the <b>bottom</b> of the screen. (New iPhones: tap '+K('⋯')+' first, then <b>Share</b>.)'),
+        'Scroll down and tap <b>Add to Home Screen</b>. (Can\'t see it? Tap <b>View More</b> or <b>Edit Actions</b>.)',
+        'Leave <b>Open as Web App</b> switched on, then tap <b>Add</b>.',
+        'Open Little Lanterns from the new 🏮 lantern icon on your home screen.'],
+        tip:'Works on every iPhone and iPad. This is the best way on Apple.'},
+      {id:'ioschrome',t:'Chrome on iPhone',s:[
+        'Tap the Share button '+SHARE+' in the address bar (top right).',
+        'Tap <b>Add to Home Screen</b>, then <b>Add</b>.',
+        'Open it from the lantern icon.'],
+        tip:'No Add to Home Screen? Open this page in Safari instead and follow the Safari steps.'},
+      {id:'iosother',t:'Other iPhone browsers',s:[
+        'Open the browser menu and tap <b>Share</b> '+SHARE+'.',
+        'Tap <b>Add to Home Screen</b>, then <b>Add</b>.'],
+        tip:'If your browser doesn\'t offer it, open this page in Safari, it always works there.'}
+    ],
+    android:[
+      {id:'achrome',t:'Chrome',s:[
+        'Tap the '+K('⋮')+' menu at the top right.',
+        'Tap <b>Add to Home screen</b> (or <b>Install app</b>).',
+        'Tap <b>Install</b> (or <b>Add</b>). The lantern icon lands on your home screen.'],
+        tip:'You might also see an install pop-up at the bottom of the screen. Tapping it does the same thing.'},
+      {id:'samsung',t:'Samsung Internet',s:[
+        'Tap the '+K('☰')+' menu at the bottom right.',
+        'Tap <b>Add page to</b> → <b>Home screen</b>.',
+        'Tap <b>Add</b>.'],
+        tip:'See a little download/install icon in the address bar? Tapping it installs it too.'},
+      {id:'afirefox',t:'Firefox',s:[
+        'Tap the '+K('⋮')+' menu.',
+        'Tap <b>Add to Home screen</b> (or <b>Install</b>).',
+        'Tap <b>Add</b>.'],
+        tip:'Any Android browser works. Look for "Add to Home screen" or "Install" in its menu.'}
+    ],
+    pc:[
+      {id:'pcchrome',t:'Chrome (Windows, Mac, Chromebook)',s:[
+        'Look for the install icon '+K('⊕')+' at the right end of the address bar and click it, then <b>Install</b>.',
+        'No icon? Click '+K('⋮')+' → <b>Cast, save and share</b> → <b>Install page as app</b>.',
+        'Little Lanterns opens in its own window and gets a desktop / Start menu shortcut.'],
+        tip:'You can pin it to the taskbar or Dock afterwards.'},
+      {id:'edge',t:'Microsoft Edge',s:[
+        'Click the '+K('⋯')+' menu at the top right.',
+        'Click <b>Apps</b> → <b>Install this site as an app</b>.',
+        'Click <b>Install</b>.'],
+        tip:'Edge can also pin it to the taskbar and Start menu for you.'},
+      {id:'macsafari',t:'Safari on Mac',s:[
+        'Click <b>File</b> in the menu bar (or the Share button '+SHARE+').',
+        'Click <b>Add to Dock</b>, then <b>Add</b>.',
+        'It opens from the Dock like any other app.'],
+        tip:'Needs macOS Sonoma or newer. On an older Mac, use Chrome or just bookmark the page.'},
+      {id:'pcfirefox',t:'Firefox',s:[
+        'Firefox on a computer can\'t install web apps.',
+        'Bookmark this page (Ctrl+D, or ⌘+D on Mac), or open it in Chrome or Edge to install it.'],
+        tip:''}
+    ]
+  };
+  var cur=os, defer=null;
+  function standalone(){return llIsApp();}
+  function paint(){
+    $('appTabs').querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-os')===cur);});
+    var list=OPT[cur].slice(), mine=-1;
+    list.forEach(function(o,i){if(o.id===who)mine=i;});
+    if(mine>0){list.unshift(list.splice(mine,1)[0]);}
+    $('appSteps').innerHTML=list.map(function(o,i){
+      var me=o.id===who;
+      return '<details class="appopt"'+((me||(mine<0&&i===0))?' open':'')+'><summary><span>'+o.t+(me?'<span class="you">YOU\'RE HERE</span>':'')+'</span></summary><ol>'+
+        o.s.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>'+(o.tip?'<div class="tip">💡 '+o.tip+'</div>':'')+'</details>';
+    }).join('');
+  }
+  function carry(){
+    var ls={},n=0;
+    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^ll_play_/.test(k)){ls[k]=localStorage.getItem(k);}}}catch(e){}
+    function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify({v:1,t:Date.now(),ls:o})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+    var e=enc(ls);
+    if(e.length>12000){var keep={};['device','unlocked','plan','until','key','checked','lapsed','name','named','age','stars','badges','days','world'].forEach(function(k){k='ll_play_'+k;if(ls[k]!=null)keep[k]=ls[k];});e=enc(keep);}
+    return e;
+  }
+  var needsCarry=(window.__llWebkit||inApp)&&!standalone();
+  function open(){
+    cur=os; paint();
+    var w='';
+    if(inApp) w='<div class="appwarn">⚠️ <b>You\'re inside '+(/Instagram/.test(ua)?'Instagram\'s':/FBAN|FBAV|FB_IAB/.test(ua)?'Facebook\'s':/TikTok|musical_ly|Bytedance/.test(ua)?'TikTok\'s':'an app\'s')+' browser.</b> It can\'t add apps. Tap '+K('⋯')+' (top or bottom corner) → <b>Open in '+(ios?'Safari':'browser')+'</b> first, then come back to this box. Your key and your stars come with you.</div>';
+    $('appWarn').innerHTML=w;
+    $('appInstall').style.display=defer?'block':'none';
+    if(needsCarry){try{history.replaceState(null,'',location.pathname+'?app='+carry());}catch(e){}}
+    $('appCarry').style.display=needsCarry&&!inApp?'block':'none';
+    $('appPop').classList.add('on'); buzz(15);
+  }
+  function close(){
+    $('appPop').classList.remove('on');
+    if(/[?&]app=/.test(location.search)){try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}}
+  }
+  window.llOpenAppGuide=open;
+  $('appTabs').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;cur=c.getAttribute('data-os');paint();});
+  $('appClose').onclick=close;
+  $('appPop').addEventListener('click',function(e){if(e.target===$('appPop'))close();});
+  $('appFoot').onclick=function(e){e.preventDefault();open();};
+  $('appCard').addEventListener('click',function(e){if(e.target.id==='appCardX')return;open();});
+  $('appCardX').onclick=function(e){e.stopPropagation();LSet('ll_play_appcard_hide','1');$('appCard').style.display='none';toast('You can always find it at the bottom of the page 📲');};
+  if(inApp)$('appCardB').textContent="You're inside another app's browser. Tap here to open it properly and put it on your home screen.";
+  function showCard(){$('appCard').style.display=(!standalone()&&(inApp||LS('ll_play_appcard_hide','')!=='1'))?'flex':'none';
+    if(standalone()){var f=$('appFoot');if(f){f.nextSibling&&f.nextSibling.nodeType===3&&(f.nextSibling.textContent=f.nextSibling.textContent.replace(/^ · /,''));f.remove();}}}
+  showCard();
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();defer=e;if($('appPop').classList.contains('on'))$('appInstall').style.display='block';});
+  $('appInstall').onclick=function(){if(!defer)return;defer.prompt();var d=defer;defer=null;
+    (d.userChoice||Promise.resolve({})).then(function(r){if(r&&r.outcome==='accepted'){close();}else{$('appInstall').style.display='none';}});};
+  window.addEventListener('appinstalled',function(){LSet('ll_play_appcard_hide','1');$('appCard').style.display='none';close();toast('Little Lanterns is on your home screen 🎉');});
+  if(window.__llHandedOver)setTimeout(function(){toast('Welcome to the app! Your key and stars came with you 🌙');},900);
+})();
 
 /* ---------- Ramadan countdown (pre-Ramadan + during the month) ---------- */
 /* Estimated first-day dates (moon-sighting may shift a day). Auto-advances year to year. */
