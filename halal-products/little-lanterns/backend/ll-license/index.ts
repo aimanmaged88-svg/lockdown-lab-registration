@@ -150,8 +150,8 @@ Deno.serve(async (req) => {
   // 2) bind to at most `seats` devices
   const seats: number = v.seats || 1;
   const rowsOf = async () => {
-    const { data, error } = await sb.from("ll_licenses").select("device_id,created_at")
-      .eq("license_key", key).order("created_at", { ascending: true }).order("device_id", { ascending: true });
+    const { data, error } = await sb.from("ll_licenses").select("device_id,claimed_at")
+      .eq("license_key", key).order("claimed_at", { ascending: true }).order("device_id", { ascending: true });
     return { rows: (data ?? []) as { device_id: string }[], error };
   };
   const first = await rowsOf();
