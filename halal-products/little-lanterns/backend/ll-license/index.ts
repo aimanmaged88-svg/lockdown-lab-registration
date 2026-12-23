@@ -1,7 +1,9 @@
 // Little Lanterns — license gate (Supabase Edge Function)
-// Strict 1-device-per-key. Verifies the key is a real Gumroad purchase,
-// then binds it to the first device that claims it. A shared key will not
-// open on any other device.
+// One device per copy bought. Verifies the key is a real Gumroad purchase,
+// then binds it to the first N devices that claim it, where N is the order's
+// quantity (a 3-copy order opens on 3 devices). Any further device is refused.
+// v4 (23 Dec 2026): seats = purchase quantity; ll_licenses key is now
+// (license_key, device_id), one row per device.
 //
 // Pricing (v2, 18 Dec 2026):
 //   'pass'   — the A$9.99 game (Gumroad vytocl). Runs from purchase right through
@@ -95,6 +97,9 @@ async function findPurchase(key: string, prod: { id: string; permalink: string }
   return { found: false, p: null as any, threw };
 }
 
+// devices a key may open: the number of copies in the order (1..20)
+const seatsOf = (p: any) => Math.min(20, Math.max(1, parseInt(clean(p?.quantity), 10) || 1));
+
 const past = (t: unknown) => { const n = Date.parse(clean(t)); return !isNaN(n) && n <= Date.now(); };
 
 async function verifyWithGumroad(key: string) {
@@ -103,14 +108,14 @@ async function verifyWithGumroad(key: string) {
     const p = pass.p;
     if (p.refunded || p.chargebacked || p.disputed) return { ok: false, reason: "refunded" };
     const sold = new Date(clean(p.sale_timestamp) || clean(p.created_at) || Date.now());
-    return { ok: true, plan: "pass", until: passUntil(isNaN(sold.getTime()) ? new Date() : sold), email: clean(p.email) };
+    return { ok: true, plan: "pass", until: passUntil(isNaN(sold.getTime()) ? new Date() : sold), email: clean(p.email), seats: seatsOf(p) };
   }
   const yr = await findPurchase(key, YEARLY);
   if (yr.found) {
     const p = yr.p;
     if (p.refunded || p.chargebacked || p.disputed) return { ok: false, reason: "refunded" };
     if (past(p.subscription_ended_at) || clean(p.subscription_failed_at)) return { ok: false, reason: "lapsed" };
-    return { ok: true, plan: "yearly", email: clean(p.email) };
+    return { ok: true, plan: "yearly", email: clean(p.email), seats: seatsOf(p) };
   }
   return { ok: false, reason: pass.threw || yr.threw ? "gumroad_unreachable" : "badkey" };
 }
@@ -142,30 +147,37 @@ Deno.serve(async (req) => {
   if (!v.ok) return json({ ok: false, reason: v.reason });
   const good = (status: string) => json({ ok: true, status, plan: v.plan, ...(v.until ? { until: v.until } : {}) });
 
-  // 2) bind strictly to one device
-  const { data: row } = await sb.from("ll_licenses").select("device_id").eq("license_key", key).maybeSingle();
-  if (!row) {
-    // a yearly key renews a game this device already has
-    if (v.plan === "yearly") {
-      const { data: had } = await sb.from("ll_licenses").select("license_key")
-        .eq("device_id", device).eq("plan", "pass").limit(1).maybeSingle();
-      if (!had) return json({ ok: false, reason: "needpass" });
-    }
-    const { error } = await sb.from("ll_licenses").insert({
-      license_key: key, device_id: device, buyer_email: v.email || null, plan: v.plan,
-    });
-    // if two devices race, the loser gets a unique-violation -> re-read below
-    if (error) {
-      const { data: r2 } = await sb.from("ll_licenses").select("device_id").eq("license_key", key).maybeSingle();
-      if (r2?.device_id === device) return good("ok");
-      return json({ ok: false, reason: "inuse" });
-    }
-    return good("activated");
-  }
-  if (row.device_id === device) {
-    await sb.from("ll_licenses").update({ last_seen: new Date().toISOString() }).eq("license_key", key);
+  // 2) bind to at most `seats` devices
+  const seats: number = v.seats || 1;
+  const rowsOf = async () => {
+    const { data, error } = await sb.from("ll_licenses").select("device_id,created_at")
+      .eq("license_key", key).order("created_at", { ascending: true }).order("device_id", { ascending: true });
+    return { rows: (data ?? []) as { device_id: string }[], error };
+  };
+  const first = await rowsOf();
+  if (first.error) return json({ ok: false, reason: "server" });
+  if (first.rows.some((r) => r.device_id === device)) {
+    await sb.from("ll_licenses").update({ last_seen: new Date().toISOString() })
+      .eq("license_key", key).eq("device_id", device);
     return good("ok");
   }
-  // bound to a different device -> strict refuse
-  return json({ ok: false, reason: "inuse" });
+  if (first.rows.length >= seats) return json({ ok: false, reason: "inuse" });
+  // a yearly key renews a game this device already has
+  if (v.plan === "yearly") {
+    const { data: had } = await sb.from("ll_licenses").select("license_key")
+      .eq("device_id", device).eq("plan", "pass").limit(1).maybeSingle();
+    if (!had) return json({ ok: false, reason: "needpass" });
+  }
+  const { error } = await sb.from("ll_licenses").insert({
+    license_key: key, device_id: device, buyer_email: v.email || null, plan: v.plan,
+  });
+  // re-read: if devices raced past the seat count, the latest arrivals give their seat back
+  const after = await rowsOf();
+  const idx = after.rows.findIndex((r) => r.device_id === device);
+  if (idx < 0) return json({ ok: false, reason: error ? "inuse" : "server" });
+  if (idx >= seats) {
+    await sb.from("ll_licenses").delete().eq("license_key", key).eq("device_id", device);
+    return json({ ok: false, reason: "inuse" });
+  }
+  return good(error ? "ok" : "activated");
 });
